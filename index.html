@@ -135,11 +135,11 @@
                         <a href="#stack" data-i18n="nav_stack" class="hover:text-crimson transition-colors px-3 py-2 text-sm font-medium">Stack</a>
                         <a href="#projects" data-i18n="nav_projects" class="hover:text-crimson transition-colors px-3 py-2 text-sm font-medium">Projects</a>
                         <a href="#contact" data-i18n="nav_connect" class="border border-crimson/50 text-crimson hover:bg-crimson hover:text-white transition-all px-4 py-2 rounded-md text-sm font-mono">Connect</a>
-                        <select id="lang-switch-desktop" onchange="changeLanguage(this.value)" class="bg-card text-gray-300 text-sm border border-white/10 rounded-md focus:ring-crimson focus:border-crimson p-2 cursor-pointer outline-none">
-                            <option value="en">English</option>
-                            <option value="te">తెలుగు</option>
-                            <option value="ja">日本語</option>
-                        </select>
+                        <div class="flex items-center space-x-1 border border-white/10 rounded-md p-1 bg-card/50">
+                            <button onclick="changeLanguage('en')" class="lang-btn-en px-2 py-1 text-xs font-medium rounded transition-colors text-white bg-crimson">EN</button>
+                            <button onclick="changeLanguage('ja')" class="lang-btn-ja px-2 py-1 text-xs font-medium rounded transition-colors text-gray-400 hover:text-white hover:bg-white/5">日本語</button>
+                            <button onclick="changeLanguage('te')" class="lang-btn-te px-2 py-1 text-xs font-medium rounded transition-colors text-gray-400 hover:text-white hover:bg-white/5">తెలుగు</button>
+                        </div>
                     </div>
                 </div>
                 <!-- Mobile menu button -->
@@ -157,11 +157,11 @@
                 <a href="#stack" data-i18n="nav_stack" class="block hover:text-crimson px-3 py-2 rounded-md text-base font-medium">Stack</a>
                 <a href="#projects" data-i18n="nav_projects" class="block hover:text-crimson px-3 py-2 rounded-md text-base font-medium">Projects</a>
                 <a href="#contact" data-i18n="nav_connect" class="block hover:text-crimson px-3 py-2 rounded-md text-base font-medium">Connect</a>
-                <select id="lang-switch-mobile" onchange="changeLanguage(this.value)" class="mt-2 w-full bg-card text-gray-300 text-base border border-white/10 rounded-md focus:ring-crimson focus:border-crimson p-2 cursor-pointer outline-none">
-                    <option value="en">English</option>
-                    <option value="te">తెలుగు</option>
-                    <option value="ja">日本語</option>
-                </select>
+                <div class="mt-2 flex items-center justify-center space-x-2 border border-white/10 rounded-md p-1 bg-card/50">
+                    <button onclick="changeLanguage('en')" class="lang-btn-en flex-1 px-2 py-2 text-sm font-medium rounded transition-colors text-white bg-crimson">EN</button>
+                    <button onclick="changeLanguage('ja')" class="lang-btn-ja flex-1 px-2 py-2 text-sm font-medium rounded transition-colors text-gray-400 hover:text-white hover:bg-white/5">日本語</button>
+                    <button onclick="changeLanguage('te')" class="lang-btn-te flex-1 px-2 py-2 text-sm font-medium rounded transition-colors text-gray-400 hover:text-white hover:bg-white/5">తెలుగు</button>
+                </div>
             </div>
         </div>
     </nav>
@@ -428,36 +428,36 @@
                 phrases: ["IoT Undergraduate", "Physical AI Researcher", "Robotics Engineer", "Edge Automation Dev"]
             },
             te: {
-                nav_about: "నా గురించి", nav_stack: "సాంకేతికత", nav_projects: "ప్రాజెక్ట్‌లు", nav_connect: "సంప్రదించండి",
-                hero_tag: "ఫిజికల్ AI & రోబోటిక్స్", hero_hi: "నమస్కారం, నేను", hero_desc: "భౌతిక ప్రపంచంతో ఇంటరాక్ట్ అయ్యే ఇంటెలిజెంట్ సిస్టమ్‌లను నేను నిర్మిస్తాను. సాధారణ ఎంటర్‌ప్రైజ్ కోడ్ రాయడానికి కాదు—నా అభిరుచి హార్డ్‌వేర్, రియల్-టైమ్ ఆపరేటింగ్ సిస్టమ్స్ మరియు ఎడ్జ్ AI ల కలయికలో ఉంది.",
+                nav_about: "నా గురించి", nav_stack: "టెక్ స్టాక్", nav_projects: "ప్రాజెక్టులు", nav_connect: "సంప్రదించండి",
+                hero_tag: "ఫిజికల్ AI & రోబోటిక్స్", hero_hi: "నమస్కారం, నేను", hero_desc: "భౌతిక ప్రపంచంతో ఇంటరాక్ట్ అయ్యే ఇంటెలిజెంట్ సిస్టమ్స్‌ను నేను నిర్మిస్తాను. నేను రొటీన్ సాఫ్ట్‌వేర్ కోడ్ రాయడానికి ఇక్కడ లేను—నా ఆసక్తి అంతా హార్డ్‌వేర్, రియల్-టైమ్ ఆపరేటింగ్ సిస్టమ్స్ (RTOS) మరియు ఎడ్జ్ AI కలిసే రంగంపైనే.",
                 hero_btn_code: "హార్డ్‌వేర్/కోడ్ చూడండి", hero_btn_github: "GitHub ప్రొఫైల్",
-                stack_title_1: "కోర్", stack_title_2: "ఆర్కిటెక్చర్", stack_subtitle: "సిలికాన్ మరియు మేధస్సు మధ్య అంతరాన్ని తగ్గించడానికి నేను ఉపయోగించే సాధనాలు.",
-                stack_cat_1: "సిస్టమ్స్ & OS", stack_cat_2: "భాషలు", stack_cat_3: "హార్డ్‌వేర్ & రోబోట్స్", stack_cat_4: "ఫిజికల్ AI",
+                stack_title_1: "కోర్", stack_title_2: "ఆర్కిటెక్చర్", stack_subtitle: "హార్డ్‌వేర్ మరియు ఇంటెలిజెన్స్ మధ్య అంతరాన్ని తగ్గించడానికి నేను ఉపయోగించే టూల్స్.",
+                stack_cat_1: "సిస్టమ్స్ & OS", stack_cat_2: "ప్రోగ్రామింగ్ లాంగ్వేజెస్", stack_cat_3: "హార్డ్‌వేర్ & రోబోట్స్", stack_cat_4: "ఫిజికల్ AI",
                 proj_title_1: "ఇంజనీరింగ్", proj_title_2: "వర్క్‌బెంచ్",
-                proj_1_desc: "సాఫ్ట్‌వేర్ టెస్టింగ్ మరియు భౌతిక PLC/హార్డ్‌వేర్ అమలు మధ్య అంతరాన్ని తగ్గించే పారిశ్రామిక ఆటోమేషన్ పర్యావరణ అనుకరణ.",
-                proj_2_desc: "సెన్సార్ డేటా స్ట్రీమ్‌లను నిజ సమయంలో విశ్లేషించడానికి, వైఫల్యం సంభవించే ముందే హార్డ్‌వేర్ క్షీణతను అంచనా వేయడానికి రూపొందించబడిన ఎడ్జ్ ML అమలు.",
-                proj_3_badge: "అభివృద్ధిలో ఉంది", proj_3_desc: "రోబోటిక్స్, RTOS ఇంటిగ్రేషన్‌లు మరియు ఎడ్జ్ హార్డ్‌వేర్ విస్తరణ కోసం అత్యంత ఆప్టిమైజ్ చేయబడిన డెబియన్ ఆధారిత కస్టమ్ ఆపరేటింగ్ సిస్టమ్ ఆర్కిటెక్చర్.",
-                proj_4_desc: "సిమ్-టు-రియల్ రోబోటిక్ మోడళ్లను మెరుగుపరచడం ద్వారా భౌతిక మానిప్యులేషన్ డేటాను సేకరించేందుకు AI MCPని ఉపయోగించి ROS2 MCAP ఫైల్‌ల ఇంటెలిజెంట్ విశ్లేషణ.",
-                proj_all: "టెర్మినల్‌లో అన్ని రిపోజిటరీలను వీక్షించండి",
-                contact_title_1: "కనెక్షన్‌ని", contact_title_2: "ప్రారంభించండి", contact_seeking: "> రోబోటిక్స్, ఫిజికల్ AI మరియు ఎడ్జ్ ఆర్కిటెక్చర్‌లో సహకారం కోసం చూస్తున్నాను.",
-                contact_rights: "&copy; 2026 యమ నరేంద్ర రెడ్డి (ఇంద్ర). సర్వ హక్కులు ప్రత్యేకించబడినవి.", contact_status: "సిస్టమ్ స్థితి:", contact_online: "ఆన్‌లైన్",
-                phrases: ["IoT విద్యార్థి", "ఫిజికల్ AI పరిశోధకుడు", "రోబోటిక్స్ ఇంజనీర్", "ఎడ్జ్ ఆటోమేషన్ డెవలపర్"]
+                proj_1_desc: "సాఫ్ట్‌వేర్ టెస్టింగ్ మరియు రియల్ టైమ్ హార్డ్‌వేర్/PLC ఇంప్లిమెంటేషన్ మధ్య గ్యాప్‌ని తగ్గించే ఇండస్ట్రియల్ ఆటోమేషన్ ఎన్విరాన్‌మెంట్ సిమ్యులేటర్.",
+                proj_2_desc: "రియల్ టైమ్‌లో సెన్సార్ డేటాను విశ్లేషించి, హార్డ్‌వేర్ ఫెయిల్యూర్ జరగకముందే దాన్ని పసిగట్టేందుకు రూపొందించబడిన ఎడ్జ్ మెషిన్ లెర్నింగ్ ప్రాజెక్ట్.",
+                proj_3_badge: "డెవలప్‌మెంట్‌లో ఉంది", proj_3_desc: "రోబోటిక్స్, RTOS ఇంటిగ్రేషన్‌ మరియు ఎడ్జ్ హార్డ్‌వేర్ కోసం ప్రత్యేకంగా ఆప్టిమైజ్ చేయబడిన డెబియన్ (Debian) ఆధారిత కస్టమ్ ఆపరేటింగ్ సిస్టమ్.",
+                proj_4_desc: "Sim-to-Real రోబోటిక్ మోడల్స్‌ను మెరుగుపరచడానికి, ఫిజికల్ డేటాను ఎక్స్‌ట్రాక్ట్ చేసేలా AI ఉపయోగించి ROS2 MCAP ఫైల్స్‌ను విశ్లేషించే సిస్టమ్.",
+                proj_all: "నా రిపోజిటరీలన్నింటిని టెర్మినల్‌లో చూడండి",
+                contact_title_1: "కనెక్షన్‌ను", contact_title_2: "ప్రారంభించండి", contact_seeking: "> రోబోటిక్స్, ఫిజికల్ AI మరియు ఎడ్జ్ ఆర్కిటెక్చర్‌లో కలిసి పనిచేయడానికి నేను ఆసక్తిగా ఉన్నాను.",
+                contact_rights: "&copy; 2026 యమ నరేంద్ర రెడ్డి (Indra). సర్వ హక్కులు ప్రత్యేకించబడినవి.", contact_status: "సిస్టమ్ స్టేటస్:", contact_online: "ఆన్‌లైన్",
+                phrases: ["IoT స్టూడెంట్", "ఫిజికల్ AI రీసెర్చర్", "రోబోటిక్స్ ఇంజనీర్", "ఎడ్జ్ ఆటోమేషన్ డెవలపర్"]
             },
             ja: {
-                nav_about: "概要", nav_stack: "技術スタック", nav_projects: "プロジェクト", nav_connect: "連絡先",
-                hero_tag: "物理AI＆ロボティクス", hero_hi: "こんにちは、私は", hero_desc: "物理世界と相互作用するインテリジェントシステムを構築しています。ありきたりなエンタープライズの定型コードを書くためではなく、ハードウェア、リアルタイムOS、エッジAIの交差点に私の情熱はあります。",
+                nav_about: "私について", nav_stack: "技術スタック", nav_projects: "プロジェクト", nav_connect: "コンタクト",
+                hero_tag: "フィジカルAI & ロボティクス", hero_hi: "はじめまして、", hero_desc: "私は現実世界と直接相互作用するインテリジェントシステムの構築に取り組んでいます。ありきたりなエンタープライズ開発ではなく、ハードウェア、リアルタイムOS、そしてエッジAIが交差する領域にこそ、私の情熱があります。",
                 hero_btn_code: "ハードウェア/コードを見る", hero_btn_github: "GitHubプロフィール",
-                stack_title_1: "コア", stack_title_2: "アーキテクチャ", stack_subtitle: "シリコンと知能のギャップを埋めるために使用しているツール。",
-                stack_cat_1: "システム＆OS", stack_cat_2: "言語", stack_cat_3: "ハードウェア＆ロボット", stack_cat_4: "物理AI",
+                stack_title_1: "コア", stack_title_2: "アーキテクチャ", stack_subtitle: "シリコンと知能の境界を繋ぐためのツール群",
+                stack_cat_1: "システム＆OS", stack_cat_2: "プログラミング言語", stack_cat_3: "ハードウェア＆ロボット", stack_cat_4: "フィジカルAI",
                 proj_title_1: "エンジニアリング", proj_title_2: "ワークベンチ",
-                proj_1_desc: "ソフトウェアテストと物理的なPLC/ハードウェア実装の間のギャップを埋める産業用自動化環境シミュレーション。",
-                proj_2_desc: "障害が発生する前にハードウェアの劣化を予測し、センサーデータストリームをリアルタイムで分析するように設計されたエッジML実装。",
-                proj_3_badge: "開発中", proj_3_desc: "ロボット工学、RTOS統合、エッジハードウェア展開に最適化された、Debianベースのカスタムオペレーティングシステムアーキテクチャ。",
-                proj_4_desc: "AI MCPを使用したROS2 MCAPファイルのインテリジェントな分析により、物理的な操作データを抽出し、Sim-to-Realロボットモデルを改善します。",
+                proj_1_desc: "ソフトウェアのテスト環境と物理的なPLCやハードウェア実装間のギャップを埋める、産業用オートメーション環境のシミュレーター。",
+                proj_2_desc: "センサーデータストリームをリアルタイムで分析し、障害が発生する前にハードウェアの劣化を予測するエッジML（機械学習）の実装。",
+                proj_3_badge: "開発中", proj_3_desc: "ロボティクス、RTOSの統合、エッジデバイスへの展開に特化して最適化された、DebianベースのカスタムOSアーキテクチャ。",
+                proj_4_desc: "AIを用いたROS2 MCAPファイルの高度な解析により、物理的な操作データを抽出し、Sim-to-Realのロボットモデルを改善。",
                 proj_all: "ターミナルですべてのリポジトリを表示",
-                contact_title_1: "接続を", contact_title_2: "初期化", contact_seeking: "> ロボティクス、物理AI、エッジアーキテクチャでのコラボレーションを求めています。",
-                contact_rights: "&copy; 2026 Yama Narendra Reddy (Indra). 無断転載を禁じます。", contact_status: "システムステータス:", contact_online: "オンライン",
-                phrases: ["IoT 学部生", "物理AI研究者", "ロボティクスエンジニア", "エッジオートメーション開発者"]
+                contact_title_1: "コネクションを", contact_title_2: "確立する", contact_seeking: "> ロボティクス、フィジカルAI、エッジアーキテクチャ分野での共同プロジェクトを募集しています。",
+                contact_rights: "&copy; 2026 Yama Narendra Reddy (Indra). All rights reserved.", contact_status: "システムステータス:", contact_online: "オンライン",
+                phrases: ["IoT 専攻学生", "フィジカルAI リサーチャー", "ロボティクス・エンジニア", "エッジオートメーション開発者"]
             }
         };
         let currentLang = 'en';
@@ -470,8 +470,19 @@
                     el.innerHTML = translations[lang][key];
                 }
             });
-            document.getElementById('lang-switch-desktop').value = lang;
-            document.getElementById('lang-switch-mobile').value = lang;
+            // Update button styles
+            const langs = ['en', 'ja', 'te'];
+            langs.forEach(l => {
+                document.querySelectorAll('.lang-btn-' + l).forEach(btn => {
+                    if (l === lang) {
+                        btn.classList.remove('text-gray-400', 'hover:text-white', 'hover:bg-white/5');
+                        btn.classList.add('text-white', 'bg-crimson');
+                    } else {
+                        btn.classList.remove('text-white', 'bg-crimson');
+                        btn.classList.add('text-gray-400', 'hover:text-white', 'hover:bg-white/5');
+                    }
+                });
+            });
             
             // Adjust typewriter text if needed
             const currentPhrases = getPhrases();
