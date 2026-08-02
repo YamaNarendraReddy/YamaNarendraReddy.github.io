@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indra | Physical AI & Robotics</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: JetBrains Mono for tech vibe, Inter for readability -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        darker: '#050505',
+                        dark: '#0a0a0a',
+                        card: '#111111',
+                        crimson: '#D92D20', // Matching the red from your avatar
+                        crimsonHover: '#B42318',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for specialized styling -->
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        
+        /* Interactive IoT Canvas Background */
+        #network-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        /* Glassmorphism for cards and nav */
+        .glass {
+            background: rgba(17, 17, 17, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Terminal typing cursor */
+        .cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: #D92D20;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #888888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .red-gradient {
+            background: linear-gradient(to right, #D92D20, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Project Card Hover Effect */
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(217, 45, 32, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(217, 45, 32, 0.2);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D92D20; 
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white">
+
+    <!-- Network Canvas Background -->
+    <canvas id="network-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="#" class="font-mono text-xl font-bold tracking-tighter hover:text-crimson transition-colors">
+                        <span class="text-crimson">></span>Indra<span class="animate-pulse">_</span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#about" class="hover:text-crimson transition-colors px-3 py-2 text-sm font-medium">About</a>
+                        <a href="#stack" class="hover:text-crimson transition-colors px-3 py-2 text-sm font-medium">Stack</a>
+                        <a href="#projects" class="hover:text-crimson transition-colors px-3 py-2 text-sm font-medium">Projects</a>
+                        <a href="#contact" class="border border-crimson/50 text-crimson hover:bg-crimson hover:text-white transition-all px-4 py-2 rounded-md text-sm font-mono">Connect</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/5 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block hover:text-crimson px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#stack" class="block hover:text-crimson px-3 py-2 rounded-md text-base font-medium">Stack</a>
+                <a href="#projects" class="block hover:text-crimson px-3 py-2 rounded-md text-base font-medium">Projects</a>
+                <a href="#contact" class="block hover:text-crimson px-3 py-2 rounded-md text-base font-medium">Connect</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Text Content -->
+                <div class="text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border-crimson/30 text-crimson text-xs font-mono mb-6">
+                        <i class="fas fa-microchip"></i> Physical AI & Robotics
+                    </div>
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4">
+                        Hi, I'm <br/>
+                        <span class="text-gradient">Yama Narendra Reddy</span>
+                    </h1>
+                    <h2 class="text-2xl sm:text-3xl font-mono text-gray-400 mb-6 h-8">
+                        <span id="typewriter" class="cursor text-crimson"></span>
+                    </h2>
+                    <p class="text-lg text-gray-400 mb-8 max-w-xl leading-relaxed">
+                        I build intelligent systems that interact with the physical world. Not here to write enterprise boilerplate—my passion lies at the intersection of hardware, real-time operating systems, and edge AI.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="bg-crimson hover:bg-crimsonHover text-white font-medium py-3 px-6 rounded-md transition-all shadow-[0_0_15px_rgba(217,45,32,0.4)]">
+                            View Hardware/Code
+                        </a>
+                        <a href="https://github.com/YamaNarendraReddy" target="_blank" class="glass hover:bg-white/5 text-white font-medium py-3 px-6 rounded-md transition-all flex items-center gap-2">
+                            <i class="fab fa-github text-xl"></i> GitHub Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visual Element / Avatar Placeholder -->
+                <div class="relative flex justify-center lg:justify-end">
+                    <!-- Tech Ring Animation -->
+                    <div class="absolute w-72 h-72 lg:w-96 lg:h-96 border border-crimson/20 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                    <div class="absolute w-80 h-80 lg:w-[26rem] lg:h-[26rem] border border-dashed border-gray-700 rounded-full animate-[spin_20s_linear_infinite_reverse]"></div>
+                    
+                    <!-- Profile Image (Using a stylized placeholder or they can swap src later) -->
+                    <div class="relative w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-card shadow-[0_0_30px_rgba(217,45,32,0.2)] z-10 bg-darker">
+                        <!-- REPLACE "profile.jpg" WITH THE PATH TO YOUR ACTUAL AVATAR IMAGE -->
+                        <img src="logo.png" alt="Indra Avatar" class="w-full h-full object-cover" id="profile-img">
+                        
+                        <!-- Overlay gradient to blend it -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-darker to-transparent opacity-60"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="stack" class="py-20 relative border-t border-white/5 glass z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Core <span class="red-gradient">Architecture</span></h2>
+                <div class="w-20 h-1 bg-crimson mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-400 max-w-2xl mx-auto">The tools I use to bridge the gap between silicon and intelligence.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Systems & OS -->
+                <div class="p-6 rounded-xl bg-card border border-white/5 hover:border-crimson/30 transition-colors">
+                    <div class="text-crimson text-3xl mb-4"><i class="fas fa-server"></i></div>
+                    <h3 class="text-xl font-bold mb-4 font-mono">Systems & OS</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2"><i class="fab fa-linux w-5 text-center"></i> Linux / Debian</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-microchip w-5 text-center"></i> RTOS Architectures</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-terminal w-5 text-center"></i> Neovim</li>
+                    </ul>
+                </div>
+
+                <!-- Languages -->
+                <div class="p-6 rounded-xl bg-card border border-white/5 hover:border-crimson/30 transition-colors">
+                    <div class="text-crimson text-3xl mb-4"><i class="fas fa-code"></i></div>
+                    <h3 class="text-xl font-bold mb-4 font-mono">Languages</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2"><i class="text-[10px] fas fa-circle w-5 text-center"></i> C / C++</li>
+                        <li class="flex items-center gap-2"><i class="fab fa-rust w-5 text-center"></i> Rust</li>
+                        <li class="flex items-center gap-2"><i class="fab fa-python w-5 text-center"></i> Python</li>
+                    </ul>
+                </div>
+
+                <!-- Hardware & Robotics -->
+                <div class="p-6 rounded-xl bg-card border border-white/5 hover:border-crimson/30 transition-colors">
+                    <div class="text-crimson text-3xl mb-4"><i class="fas fa-robot"></i></div>
+                    <h3 class="text-xl font-bold mb-4 font-mono">Hardware & Bots</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2"><i class="fas fa-network-wired w-5 text-center"></i> ROS / ROS2</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-memory w-5 text-center"></i> ESP32 / ESP-IDF</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-cogs w-5 text-center"></i> Sim-to-Real</li>
+                    </ul>
+                </div>
+
+                <!-- AI & Machine Learning -->
+                <div class="p-6 rounded-xl bg-card border border-white/5 hover:border-crimson/30 transition-colors">
+                    <div class="text-crimson text-3xl mb-4"><i class="fas fa-brain"></i></div>
+                    <h3 class="text-xl font-bold mb-4 font-mono">Physical AI</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2"><i class="fas fa-bolt w-5 text-center"></i> CUDA</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-project-diagram w-5 text-center"></i> PyTorch / TF</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-eye w-5 text-center"></i> OpenCV</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Engineering <span class="red-gradient">Workbench</span></h2>
+                <div class="w-20 h-1 bg-crimson mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group">
+                    <div class="h-2 bg-gradient-to-r from-crimson to-gray-800"></div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold font-mono group-hover:text-crimson transition-colors">smart-factory-simulator</h3>
+                            <a href="#" class="text-gray-500 hover:text-white"><i class="fab fa-github text-xl"></i></a>
+                        </div>
+                        <p class="text-gray-400 mb-6 flex-grow">
+                            Industrial automation environment simulation bridging the gap between software testing and physical PLC/hardware implementation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">C++</span>
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">IoT Architecture</span>
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">Sim-to-Real</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group">
+                    <div class="h-2 bg-gradient-to-r from-crimson to-gray-800"></div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold font-mono group-hover:text-crimson transition-colors">AI-for-IoT-Predictive-Maintenance</h3>
+                            <a href="#" class="text-gray-500 hover:text-white"><i class="fab fa-github text-xl"></i></a>
+                        </div>
+                        <p class="text-gray-400 mb-6 flex-grow">
+                            Edge ML implementation designed to analyze sensor data streams in real-time, predicting hardware degradation before failure occurs.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">Python</span>
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">PyTorch</span>
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">Edge AI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group">
+                    <div class="h-2 bg-gradient-to-r from-crimson to-gray-800"></div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold font-mono group-hover:text-crimson transition-colors flex items-center gap-2">
+                                IndraOS-debian <span class="text-[10px] bg-crimson/20 text-crimson px-2 py-1 rounded uppercase tracking-wider">In Dev</span>
+                            </h3>
+                            <a href="#" class="text-gray-500 hover:text-white"><i class="fab fa-github text-xl"></i></a>
+                        </div>
+                        <p class="text-gray-400 mb-6 flex-grow">
+                            Custom operating system architecture based on Debian, highly optimized for robotics, RTOS integrations, and edge hardware deployment.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">Linux</span>
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">Debian</span>
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">Systems</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group">
+                    <div class="h-2 bg-gradient-to-r from-crimson to-gray-800"></div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold font-mono group-hover:text-crimson transition-colors">ROS2 MCAP Analysis</h3>
+                            <a href="#" class="text-gray-500 hover:text-white"><i class="fab fa-github text-xl"></i></a>
+                        </div>
+                        <p class="text-gray-400 mb-6 flex-grow">
+                            Intelligent analysis of ROS2 MCAP files using AI MCP to extract physical manipulation data, improving sim-to-real robotic models.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-auto">
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">ROS2</span>
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">C++ / Rust</span>
+                            <span class="px-2 py-1 bg-darker border border-gray-800 rounded text-xs font-mono text-gray-300">Robotics</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://github.com/YamaNarendraReddy" target="_blank" class="inline-flex items-center gap-2 text-gray-400 hover:text-crimson font-mono transition-colors">
+                    View all repositories in the terminal <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" class="border-t border-white/5 bg-darker pt-16 pb-8 relative z-10 glass">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Initialize <span class="text-crimson">Connection</span></h2>
+            <p class="text-gray-400 mb-8 font-mono">
+                $ ping -c 1 indra.network<br>
+                > Seeking collaborations in robotics, physical AI, and edge architecture.
+            </p>
+            
+            <div class="flex justify-center space-x-6 mb-12">
+                <a href="https://github.com/YamaNarendraReddy" target="_blank" class="w-12 h-12 rounded-full bg-card border border-white/5 flex items-center justify-center text-xl text-gray-400 hover:text-white hover:border-crimson hover:shadow-[0_0_15px_rgba(217,45,32,0.4)] transition-all">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/yama-narendra-reddy-047531395/?skipRedirect=true" target="_blank" class="w-12 h-12 rounded-full bg-card border border-white/5 flex items-center justify-center text-xl text-gray-400 hover:text-white hover:border-crimson hover:shadow-[0_0_15px_rgba(217,45,32,0.4)] transition-all">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="mailto:narendrayama602@gmail.com" class="w-12 h-12 rounded-full bg-card border border-white/5 flex items-center justify-center text-xl text-gray-400 hover:text-white hover:border-crimson hover:shadow-[0_0_15px_rgba(217,45,32,0.4)] transition-all">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            
+            <div class="border-t border-white/5 pt-8 text-gray-600 text-sm font-mono flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 Yama Narendra Reddy (Indra). All rights reserved.</p>
+                <p class="mt-2 md:mt-0">System Status: <span class="text-green-500"><i class="fas fa-circle text-[8px] align-middle"></i> Online</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // 2. Typewriter Effect
+        const phrases = [
+            "IoT Undergraduate",
+            "Physical AI Researcher",
+            "Robotics Engineer",
+            "Edge Automation Dev"
+        ];
+        let currentPhrase = 0;
+        let isDeleting = false;
+        let text = '';
+        let typingSpeed = 100;
+        const typewriterElement = document.getElementById('typewriter');
+
+        function type() {
+            const fullPhrase = phrases[currentPhrase];
+            
+            if (isDeleting) {
+                text = fullPhrase.substring(0, text.length - 1);
+                typingSpeed = 50;
+            } else {
+                text = fullPhrase.substring(0, text.length + 1);
+                typingSpeed = 100;
+            }
+
+            typewriterElement.innerHTML = `> ${text}`;
+
+            if (!isDeleting && text === fullPhrase) {
+                typingSpeed = 2000; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && text === '') {
+                isDeleting = false;
+                currentPhrase = (currentPhrase + 1) % phrases.length;
+                typingSpeed = 500; // Pause before new word
+            }
+
+            setTimeout(type, typingSpeed);
+        }
+        
+        // Start typing effect on load
+        window.onload = function() {
+            type();
+            initCanvas();
+        };
+
+        // 3. Interactive IoT Node Network Canvas Background
+        function initCanvas() {
+            const canvas = document.getElementById('network-canvas');
+            const ctx = canvas.getContext('2d');
+            let particlesArray;
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let mouse = {
+                x: null,
+                y: null,
+                radius: (canvas.height/80) * (canvas.width/80)
+            }
+
+            window.addEventListener('mousemove',
+                function(event) {
+                    mouse.x = event.x;
+                    mouse.y = event.y;
+                }
+            );
+            
+            window.addEventListener('mouseout',
+                function() {
+                    mouse.x = undefined;
+                    mouse.y = undefined;
+                }
+            )
+
+            // Create Node Particle
+            class Particle {
+                constructor(x, y, directionX, directionY, size, color) {
+                    this.x = x;
+                    this.y = y;
+                    this.directionX = directionX;
+                    this.directionY = directionY;
+                    this.size = size;
+                    this.color = color;
+                }
+                
+                // Draw node
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+                
+                // Move node and check collisions
+                update() {
+                    if (this.x > canvas.width || this.x < 0) {
+                        this.directionX = -this.directionX;
+                    }
+                    if (this.y > canvas.height || this.y < 0) {
+                        this.directionY = -this.directionY;
+                    }
+
+                    // Collision detection - mouse position / node push
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx*dx + dy*dy);
+                    
+                    if (distance < mouse.radius + this.size){
+                        if (mouse.x < this.x && this.x < canvas.width - this.size * 10) {
+                            this.x += 2;
+                        }
+                        if (mouse.x > this.x && this.x > this.size * 10) {
+                            this.x -= 2;
+                        }
+                        if (mouse.y < this.y && this.y < canvas.height - this.size * 10) {
+                            this.y += 2;
+                        }
+                        if (mouse.y > this.y && this.y > this.size * 10) {
+                            this.y -= 2;
+                        }
+                    }
+                    this.x += this.directionX;
+                    this.y += this.directionY;
+                    this.draw();
+                }
+            }
+
+            // Create array of nodes
+            function init() {
+                particlesArray = [];
+                let numberOfParticles = (canvas.height * canvas.width) / 12000;
+                for (let i = 0; i < numberOfParticles; i++) {
+                    let size = (Math.random() * 2) + 1;
+                    let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                    let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                    let directionX = (Math.random() * 1) - 0.5;
+                    let directionY = (Math.random() * 1) - 0.5;
+                    // Reddish / Gray colors matching theme
+                    let color = Math.random() > 0.8 ? '#D92D20' : '#444444';
+                    
+                    particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+                }
+            }
+
+            // Connect lines between nearby nodes
+            function connect() {
+                let opacityValue = 1;
+                for (let a = 0; a < particlesArray.length; a++) {
+                    for (let b = a; b < particlesArray.length; b++) {
+                        let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                        + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                        
+                        if (distance < (canvas.width/7) * (canvas.height/7)) {
+                            opacityValue = 1 - (distance/10000);
+                            ctx.strokeStyle = 'rgba(100, 100, 100, ' + opacityValue/5 + ')';
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+                ctx.clearRect(0, 0, innerWidth, innerHeight);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                }
+                connect();
+            }
+
+            // Handle Resize
+            window.addEventListener('resize',
+                function() {
+                    canvas.width = innerWidth;
+                    canvas.height = innerHeight;
+                    mouse.radius = ((innerHeight/80) * (innerWidth/80));
+                    init();
+                }
+            );
+
+            init();
+            animate();
+        }
+    </script>
+</body>
+</html>
