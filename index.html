@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indra | Physical AI & Robotics</title>
+    <title>Indra | Physical AI, Systems & Robotics</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -27,7 +27,7 @@
                         darker: '#050505',
                         dark: '#0a0a0a',
                         card: '#111111',
-                        crimson: '#D92D20', // Matching the red from your avatar
+                        crimson: '#D92D20',
                         crimsonHover: '#B42318',
                     },
                     animation: {
@@ -96,7 +96,7 @@
         .project-card:hover {
             transform: translateY(-5px);
             border-color: rgba(217, 45, 32, 0.5);
-            box-shadow: 0 10px 30px -10px rgba(217, 45, 32, 0.2);
+            box-shadow: 0 10px 30px -10px rgba(217, 45, 32, 0.25);
         }
         
         /* Custom Scrollbar */
@@ -135,7 +135,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- Network Canvas Background -->
     <canvas id="network-canvas"></canvas>
@@ -189,14 +188,14 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center">
+    <section id="about" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 
                 <!-- Text Content -->
                 <div class="text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border-crimson/30 text-crimson text-xs font-mono mb-6">
-                        <i class="fas fa-microchip"></i> <span data-i18n="hero_tag">Physical AI & Robotics</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-crimson/30 text-crimson text-xs font-mono mb-6">
+                        <i class="fas fa-microchip"></i> <span data-i18n="hero_tag">Physical AI, Systems & Robotics</span>
                     </div>
                     <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4">
                         <span data-i18n="hero_hi">Hi, I'm</span> <br/>
@@ -206,11 +205,11 @@
                         <span id="typewriter" class="cursor text-crimson"></span>
                     </h2>
                     <p class="text-lg text-gray-400 mb-8 max-w-xl leading-relaxed"><span data-i18n="hero_desc">
-                        I build intelligent systems that interact with the physical world. Not here to write enterprise boilerplate—my passion lies at the intersection of hardware, real-time operating systems, and edge AI.
+                        I build intelligent systems that interact with the physical world. Not here to write enterprise boilerplate—my passion lies at the intersection of custom operating systems, compilers, hard real-time architectures, and edge intelligence.
                     </span></p>
                     <div class="flex flex-wrap gap-4">
                         <a href="#projects" class="bg-crimson hover:bg-crimsonHover text-white font-medium py-3 px-6 rounded-md transition-all shadow-[0_0_15px_rgba(217,45,32,0.4)]">
-                            <span data-i18n="hero_btn_code">View Hardware/Code</span>
+                            <span data-i18n="hero_btn_code">View Systems & Code</span>
                         </a>
                         <a href="https://github.com/YamaNarendraReddy" target="_blank" class="glass hover:bg-white/5 text-white font-medium py-3 px-6 rounded-md transition-all flex items-center gap-2">
                             <i class="fab fa-github text-xl"></i> <span data-i18n="hero_btn_github">GitHub Profile</span>
@@ -224,12 +223,9 @@
                     <div class="absolute w-72 h-72 lg:w-96 lg:h-96 border border-crimson/20 rounded-full animate-[spin_10s_linear_infinite]"></div>
                     <div class="absolute w-80 h-80 lg:w-[26rem] lg:h-[26rem] border border-dashed border-gray-700 rounded-full animate-[spin_20s_linear_infinite_reverse]"></div>
                     
-                    <!-- Profile Image (Using a stylized placeholder or they can swap src later) -->
+                    <!-- Profile Image -->
                     <div class="relative w-64 h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-card shadow-[0_0_30px_rgba(217,45,32,0.2)] z-10 bg-darker">
-                        <!-- REPLACE "profile.jpg" WITH THE PATH TO YOUR ACTUAL AVATAR IMAGE -->
                         <img src="logo.png" alt="Indra Avatar" class="w-full h-full object-cover" id="profile-img">
-                        
-                        <!-- Overlay gradient to blend it -->
                         <div class="absolute inset-0 bg-gradient-to-t from-darker to-transparent opacity-60"></div>
                     </div>
                 </div>
@@ -253,31 +249,31 @@
                     <div class="text-crimson text-3xl mb-4"><i class="fas fa-server"></i></div>
                     <h3 class="text-xl font-bold mb-4 font-mono" data-i18n="stack_cat_1">Programming & Systems</h3>
                     <ul class="space-y-2 text-gray-400 text-sm">
-                        <li class="flex items-center gap-2"><i class="fas fa-code w-5 text-center"></i> Embedded C/C++, Python, Bash</li>
-                        <li class="flex items-center gap-2"><i class="fab fa-linux w-5 text-center"></i> Linux Sys Admin</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-microchip w-5 text-center"></i> CUDA & Networking</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-code w-5 text-center text-crimson"></i> Embedded C/C++, Rust, Python</li>
+                        <li class="flex items-center gap-2"><i class="fab fa-linux w-5 text-center text-crimson"></i> Linux Kernel & OS Dev</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-microchip w-5 text-center text-crimson"></i> CUDA, PTY & Systems IPC</li>
                     </ul>
                 </div>
 
-                <!-- Machine Learning -->
+                <!-- Machine Learning & Vision -->
                 <div class="p-6 rounded-xl bg-card border border-white/5 hover:border-crimson/30 transition-colors">
                     <div class="text-crimson text-3xl mb-4"><i class="fas fa-brain"></i></div>
                     <h3 class="text-xl font-bold mb-4 font-mono" data-i18n="stack_cat_2">Machine Learning</h3>
                     <ul class="space-y-2 text-gray-400 text-sm">
-                        <li class="flex items-center gap-2"><i class="fas fa-robot w-5 text-center"></i> CV & Edge ML</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-language w-5 text-center"></i> Basic NLP (C++/Py)</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-square-root-variable w-5 text-center"></i> Maths for ML & SLMs</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-eye w-5 text-center text-crimson"></i> Multilingual OCR & Vision</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-robot w-5 text-center text-crimson"></i> Edge ML & SLMs on SSD</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-square-root-variable w-5 text-center text-crimson"></i> VLA (Vision-Language-Action)</li>
                     </ul>
                 </div>
 
                 <!-- Hardware & Robotics -->
                 <div class="p-6 rounded-xl bg-card border border-white/5 hover:border-crimson/30 transition-colors">
-                    <div class="text-crimson text-3xl mb-4"><i class="fas fa-microchip"></i></div>
+                    <div class="text-crimson text-3xl mb-4"><i class="fas fa-robot"></i></div>
                     <h3 class="text-xl font-bold mb-4 font-mono" data-i18n="stack_cat_3">Hardware & Robotics</h3>
                     <ul class="space-y-2 text-gray-400 text-sm">
-                        <li class="flex items-center gap-2"><i class="fas fa-network-wired w-5 text-center"></i> ROS2 (RViz2, Gazebo)</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-memory w-5 text-center"></i> IoT: ESP, RPi 4, STM32</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-cogs w-5 text-center"></i> Sim-to-Real & VLA</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-network-wired w-5 text-center text-crimson"></i> ROS2 (RViz2, Gazebo, MCAP)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-memory w-5 text-center text-crimson"></i> ESP32, ESP-IDF, RPi, STM32</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-cogs w-5 text-center text-crimson"></i> Sim-to-Real Dexterity</li>
                     </ul>
                 </div>
 
@@ -286,9 +282,9 @@
                     <div class="text-crimson text-3xl mb-4"><i class="fas fa-tools"></i></div>
                     <h3 class="text-xl font-bold mb-4 font-mono" data-i18n="stack_cat_4">Protocols & Tools</h3>
                     <ul class="space-y-2 text-gray-400 text-sm">
-                        <li class="flex items-center gap-2"><i class="fas fa-plug w-5 text-center"></i> CAN, SPI, USB</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-wifi w-5 text-center"></i> MQTT, CoAP</li>
-                        <li class="flex items-center gap-2"><i class="fab fa-docker w-5 text-center"></i> Docker & Git</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-car-battery w-5 text-center text-crimson"></i> CAN Bus, SPI, UART, I2C</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-shield-halved w-5 text-center text-crimson"></i> Security Analysis & Manifest V3</li>
+                        <li class="flex items-center gap-2"><i class="fab fa-git-alt w-5 text-center text-crimson"></i> Docker, Vite, TypeScript</li>
                     </ul>
                 </div>
 
@@ -296,210 +292,281 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 relative z-10">
+    <!-- Engineering Workbench Showcase Section -->
+    <section id="projects" class="py-24 relative z-10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
+            <div class="text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-bold mb-4"><span data-i18n="proj_title_1">Engineering</span> <span class="red-gradient" data-i18n="proj_title_2">Workbench</span></h2>
-                <div class="w-20 h-1 bg-crimson mx-auto rounded-full"></div>
+                <div class="w-20 h-1 bg-crimson mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-400 text-sm max-w-xl mx-auto mb-8 font-mono" data-i18n="proj_subtitle">Featured operating systems, diagnostic compilers, robotics architectures, and security-verified software.</p>
+                
+                <!-- Modern Interactive Category Filter -->
+                <div class="flex flex-wrap justify-center gap-2.5">
+                    <button onclick="filterProjects('all', this)" class="proj-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-mono border transition-all text-white bg-crimson border-crimson shadow-[0_0_15px_rgba(217,45,32,0.3)]">
+                        <i class="fas fa-layer-group mr-1.5"></i> <span data-i18n="filter_all">All Systems (8)</span>
+                    </button>
+                    <button onclick="filterProjects('systems', this)" class="proj-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-mono border transition-all text-gray-400 bg-card border-white/5 hover:text-white hover:border-crimson/50">
+                        <i class="fas fa-server mr-1.5 text-crimson"></i> <span data-i18n="filter_systems">Systems & Compilers</span>
+                    </button>
+                    <button onclick="filterProjects('robotics', this)" class="proj-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-mono border transition-all text-gray-400 bg-card border-white/5 hover:text-white hover:border-crimson/50">
+                        <i class="fas fa-robot mr-1.5 text-emerald-400"></i> <span data-i18n="filter_robotics">Physical AI & Robotics</span>
+                    </button>
+                    <button onclick="filterProjects('tools', this)" class="proj-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-mono border transition-all text-gray-400 bg-card border-white/5 hover:text-white hover:border-crimson/50">
+                        <i class="fas fa-terminal mr-1.5 text-cyan-400"></i> <span data-i18n="filter_tools">Developer Tools & Security</span>
+                    </button>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 8 Curated Project Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
                 
-                <!-- Project 1 -->
-                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group">
-                    <div class="h-2 bg-gradient-to-r from-crimson to-gray-800"></div>
+                <!-- 1. Vid CLI -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="tools systems">
+                    <div class="h-1.5 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600"></div>
                     <div class="p-6 flex flex-col flex-grow">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold font-mono group-hover:text-crimson transition-colors flex flex-col gap-1">
-                                IndraOS <span class="text-[10px] bg-crimson/20 text-crimson px-2 py-1 rounded uppercase tracking-wider w-max" data-i18n="badge_dev">In Dev</span>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-cyan-400 transition-colors flex items-center gap-2">
+                                <i class="fas fa-terminal text-cyan-400 text-base"></i> Vid CLI
                             </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                                <span data-i18n="badge_vid">v0.2.0 • Active</span>
+                            </span>
                         </div>
-                        <p class="text-gray-400 mb-6 flex-grow text-sm">
-                            <span data-i18n="proj_1_desc">Custom operating system architecture focusing on HDD optimization and Small Language Models (SLMs) on SSD for robotics.</span>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_vid_desc">
+                            Autonomous multi-model coding assistant with verification-driven routing, real interactive PTY shell execution, and 15+ LLM providers.
                         </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Python</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">PTY ConPTY</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Multi-Model</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Verification</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">Local Terminal Agent</span>
+                            <a href="https://github.com/YamaNarendraReddy" target="_blank" class="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 transition-colors">
+                                <span>Architecture</span> <i class="fas fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 2 -->
-                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group">
-                    <div class="h-2 bg-gradient-to-r from-gray-600 to-gray-800"></div>
+                <!-- 2. WeDo Browser Extension -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="tools">
+                    <div class="h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500"></div>
                     <div class="p-6 flex flex-col flex-grow">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold font-mono group-hover:text-white transition-colors flex flex-col gap-1">
-                                Sim-to-Real Dexterity <span class="text-[10px] bg-gray-800 text-gray-400 px-2 py-1 rounded uppercase tracking-wider w-max" data-i18n="badge_planned">Planned</span>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-blue-400 transition-colors flex items-center gap-2">
+                                <i class="fas fa-shield-halved text-blue-400 text-base"></i> WeDo
                             </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+                                <span data-i18n="badge_wedo">MV3 Extension</span>
+                            </span>
                         </div>
-                        <p class="text-gray-400 mb-6 flex-grow text-sm">
-                            <span data-i18n="proj_2_desc">Vision-Language-Action (VLA) models making robot hands perfect by training purely on simulation. Targeted for Amazon and Fanuc integrations.</span>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_wedo_desc">
+                            Security-focused web downloader (Chrome/Firefox MV3) featuring Google Safe Browsing, VirusTotal SHA-256 checks, and local static malware scanning before save.
                         </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">TypeScript</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Manifest V3</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">VirusTotal</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Vite</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">Web Security</span>
+                            <a href="https://github.com/YamaNarendraReddy" target="_blank" class="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 transition-colors">
+                                <span>Security Specs</span> <i class="fas fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 3 -->
-                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group">
-                    <div class="h-2 bg-gradient-to-r from-gray-600 to-gray-800"></div>
+                <!-- 3. Tarka-C -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="systems">
+                    <div class="h-1.5 bg-gradient-to-r from-crimson via-red-600 to-amber-600"></div>
                     <div class="p-6 flex flex-col flex-grow">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold font-mono group-hover:text-white transition-colors flex flex-col gap-1">
-                                Self-Healing Auto <span class="text-[10px] bg-gray-800 text-gray-400 px-2 py-1 rounded uppercase tracking-wider w-max" data-i18n="badge_planned">Planned</span>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-crimson transition-colors flex items-center gap-2">
+                                <i class="fas fa-microchip text-crimson text-base"></i> Tarka-C
                             </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-crimson/10 text-crimson border border-crimson/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse"></span>
+                                <span data-i18n="badge_tarka">Open Source</span>
+                            </span>
                         </div>
-                        <p class="text-gray-400 mb-6 flex-grow text-sm">
-                            <span data-i18n="proj_3_desc">Robotic cell that dynamically rewrites its own PLC code or pathing in real-time when it encounters an unexpected physical anomaly.</span>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_tarka_desc">
+                            Named after Tarka-shastra (Indian science of logic), a diagnostic compiler that acts as a teacher proving memory safety and formal logic before execution.
                         </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">C</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Compiler</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Formal Logic</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Static Proofs</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">Compiler Architecture</span>
+                            <a href="https://github.com/YamaNarendraReddy/Tarka-C" target="_blank" class="inline-flex items-center gap-1.5 text-crimson hover:text-red-400 transition-colors">
+                                <span>GitHub Repo</span> <i class="fab fa-github"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 4 -->
-                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group">
-                    <div class="h-2 bg-gradient-to-r from-gray-600 to-gray-800"></div>
+                <!-- 4. Telugu-Japanese OCR -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="robotics tools">
+                    <div class="h-1.5 bg-gradient-to-r from-amber-500 via-yellow-500 to-crimson"></div>
                     <div class="p-6 flex flex-col flex-grow">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold font-mono group-hover:text-white transition-colors flex flex-col gap-1">
-                                MCAP File Analysis <span class="text-[10px] bg-gray-800 text-gray-400 px-2 py-1 rounded uppercase tracking-wider w-max" data-i18n="badge_planned">Planned</span>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-amber-400 transition-colors flex items-center gap-2">
+                                <i class="fas fa-language text-amber-400 text-base"></i> Multilingual OCR
                             </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                                <span data-i18n="badge_ocr">Open Source</span>
+                            </span>
                         </div>
-                        <p class="text-gray-400 mb-6 flex-grow text-sm">
-                            <span data-i18n="proj_4_desc">Intelligent analysis of ROS2 MCAP files using AI (MCP) to extract manipulation data.</span>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_ocr_desc">
+                            Multilingual OCR application and neural translation pipeline extracting and translating complex Telugu and Japanese scripts from images.
                         </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Python</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">PyTorch</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">OpenCV</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Multilingual</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">Neural Vision Pipeline</span>
+                            <a href="https://github.com/YamaNarendraReddy/Telugu-Japanese-OCR" target="_blank" class="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300 transition-colors">
+                                <span>GitHub Repo</span> <i class="fab fa-github"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 5 -->
-                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group">
-                    <div class="h-2 bg-gradient-to-r from-gray-600 to-gray-800"></div>
+                <!-- 5. IndraOS -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="systems robotics">
+                    <div class="h-1.5 bg-gradient-to-r from-crimson via-purple-600 to-indigo-600"></div>
                     <div class="p-6 flex flex-col flex-grow">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold font-mono group-hover:text-white transition-colors flex flex-col gap-1">
-                                RTOS for EV & CAC <span class="text-[10px] bg-gray-800 text-gray-400 px-2 py-1 rounded uppercase tracking-wider w-max" data-i18n="badge_planned">Planned</span>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-crimson transition-colors flex items-center gap-2">
+                                <i class="fas fa-server text-crimson text-base"></i> IndraOS
                             </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-crimson/20 text-crimson border border-crimson/40 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse"></span>
+                                <span data-i18n="badge_dev">In Dev</span>
+                            </span>
                         </div>
-                        <p class="text-gray-400 mb-6 flex-grow text-sm">
-                            <span data-i18n="proj_5_desc">Specialized Real-Time Operating System designed for Connected Autonomous Cars (CAC) and Electric Vehicles.</span>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_indra_desc">
+                            Custom operating system architecture focusing on HDD optimization and Small Language Models (SLMs) on SSD for edge robotics.
                         </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">OS Dev</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Debian Kernel</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">SLM on SSD</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Robotics</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">Custom Kernel Architecture</span>
+                            <span class="text-crimson/80"><i class="fas fa-microchip mr-1"></i> Core Spec</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Project 6 -->
-                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group">
-                    <div class="h-2 bg-gradient-to-r from-gray-600 to-gray-800"></div>
+                <!-- 6. Sim-to-Real Dexterity -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="robotics">
+                    <div class="h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"></div>
                     <div class="p-6 flex flex-col flex-grow">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold font-mono group-hover:text-white transition-colors flex flex-col gap-1">
-                                ML Ecosystem <span class="text-[10px] bg-gray-800 text-gray-400 px-2 py-1 rounded uppercase tracking-wider w-max" data-i18n="badge_planned">Planned</span>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-emerald-400 transition-colors flex items-center gap-2">
+                                <i class="fas fa-robot text-emerald-400 text-base"></i> Sim-to-Real
                             </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span data-i18n="badge_research">Research</span>
+                            </span>
                         </div>
-                        <p class="text-gray-400 mb-6 flex-grow text-sm">
-                            <span data-i18n="proj_6_desc">Custom ML algorithms, SLM-based chatbots, automated prompt context processing, and dynamic custom GUIs.</span>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_sim2real_desc">
+                            Vision-Language-Action (VLA) models making robotic hands dexterous by training purely on physics simulation for industrial pick-and-place.
                         </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">ROS2</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">VLA Models</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Isaac Sim</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Dexterity</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">Amazon / Fanuc Target</span>
+                            <span class="text-emerald-400/80"><i class="fas fa-hand-holding-hand mr-1"></i> Manipulation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. RTOS for EV & CAC -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="systems">
+                    <div class="h-1.5 bg-gradient-to-r from-purple-600 via-pink-600 to-crimson"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-purple-400 transition-colors flex items-center gap-2">
+                                <i class="fas fa-car-battery text-purple-400 text-base"></i> RTOS for EV
+                            </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-purple-500/10 text-purple-400 border border-purple-500/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+                                <span data-i18n="badge_dev">In Dev</span>
+                            </span>
+                        </div>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_rtos_desc">
+                            Hard Real-Time Operating System designed for Connected Autonomous Cars (CAC) and Electric Vehicles with deterministic interrupt latency.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">RTOS</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Embedded C++</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">CAN Bus</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Deterministic</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">Automotive Embedded</span>
+                            <span class="text-purple-400/80"><i class="fas fa-bolt mr-1"></i> Low-Latency</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. MCAP File Analysis -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="robotics tools">
+                    <div class="h-1.5 bg-gradient-to-r from-teal-500 via-cyan-500 to-blue-500"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-teal-400 transition-colors flex items-center gap-2">
+                                <i class="fas fa-chart-line text-teal-400 text-base"></i> MCAP Analysis
+                            </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-teal-500/10 text-teal-400 border border-teal-500/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+                                <span data-i18n="badge_dev">In Dev</span>
+                            </span>
+                        </div>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_mcap_desc">
+                            Intelligent telemetry analysis of ROS2 MCAP recordings using AI Model Context Protocol (MCP) to extract kinematic manipulation data.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">ROS2</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">MCAP</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">AI MCP</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Kinematics</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">Robotics Telemetry</span>
+                            <span class="text-teal-400/80"><i class="fas fa-wave-square mr-1"></i> Data Pipeline</span>
+                        </div>
                     </div>
                 </div>
 
             </div>
             
-            <div class="text-center mt-12">
-                <a href="https://github.com/YamaNarendraReddy" target="_blank" class="inline-flex items-center gap-2 text-gray-400 hover:text-crimson font-mono transition-colors">
-                    <span data-i18n="proj_all">View all repositories in the terminal</span> <i class="fas fa-arrow-right"></i>
+            <!-- Terminal Link / GitHub Profile CTA -->
+            <div class="text-center mt-14">
+                <a href="https://github.com/YamaNarendraReddy" target="_blank" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg glass border border-white/10 hover:border-crimson text-gray-300 hover:text-white font-mono text-sm transition-all shadow-[0_0_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_20px_rgba(217,45,32,0.3)]">
+                    <span class="text-crimson">$</span> <span data-i18n="proj_all">gh repo list YamaNarendraReddy --public</span> <i class="fas fa-arrow-right text-xs text-crimson"></i>
                 </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Open Source Section -->
-    <section id="opensource" class="py-20 relative z-10 bg-darker/50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4"><span data-i18n="os_title_1">Open Source</span> <span class="text-gray-400" data-i18n="os_title_2">Contributions</span></h2>
-                <div class="w-20 h-1 bg-gray-600 mx-auto rounded-full"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <!-- OS Proj 1 -->
-                <div class="p-6 bg-card border border-white/5 rounded-xl hover:border-gray-500 transition-colors group flex flex-col h-full">
-                    <div class="flex justify-between items-start mb-3">
-                        <h3 class="text-lg font-bold font-mono group-hover:text-white transition-colors">smart-factory-simulator</h3>
-                        <a href="https://github.com/YamaNarendraReddy/smart-factory-simulator" target="_blank" class="text-gray-500 hover:text-white"><i class="fab fa-github text-lg"></i></a>
-                    </div>
-                    <p class="text-gray-400 text-sm mb-4 flex-grow" data-i18n="os_1_desc">
-                        Industrial automation environment simulation bridging the gap between software testing and physical PLC implementation.
-                    </p>
-                    <div class="flex gap-2 text-xs font-mono text-gray-500">
-                        <span><i class="fas fa-circle text-[8px] text-blue-400"></i> C++</span>
-                    </div>
-                </div>
-
-                <!-- OS Proj 2 -->
-                <div class="p-6 bg-card border border-white/5 rounded-xl hover:border-gray-500 transition-colors group flex flex-col h-full">
-                    <div class="flex justify-between items-start mb-3">
-                        <h3 class="text-lg font-bold font-mono group-hover:text-white transition-colors">AI-for-IoT-Predictive-Maintenance</h3>
-                        <a href="https://github.com/YamaNarendraReddy/AI-for-IoT-Predictive-Maintenance" target="_blank" class="text-gray-500 hover:text-white"><i class="fab fa-github text-lg"></i></a>
-                    </div>
-                    <p class="text-gray-400 text-sm mb-4 flex-grow" data-i18n="os_2_desc">
-                        Edge ML implementation designed to analyze sensor data streams in real-time, predicting hardware degradation.
-                    </p>
-                    <div class="flex gap-2 text-xs font-mono text-gray-500">
-                        <span><i class="fas fa-circle text-[8px] text-yellow-400"></i> Python</span>
-                    </div>
-                </div>
-
-                <!-- OS Proj 3 -->
-                <div class="p-6 bg-card border border-white/5 rounded-xl hover:border-gray-500 transition-colors group flex flex-col h-full">
-                    <div class="flex justify-between items-start mb-3">
-                        <h3 class="text-lg font-bold font-mono group-hover:text-white transition-colors">Telugu-Japanese-OCR</h3>
-                        <a href="https://github.com/YamaNarendraReddy/Telugu-Japanese-OCR" target="_blank" class="text-gray-500 hover:text-white"><i class="fab fa-github text-lg"></i></a>
-                    </div>
-                    <p class="text-gray-400 text-sm mb-4 flex-grow" data-i18n="os_3_desc">
-                        Optical Character Recognition system capable of processing and translating between Telugu and Japanese scripts.
-                    </p>
-                    <div class="flex gap-2 text-xs font-mono text-gray-500">
-                        <span><i class="fas fa-circle text-[8px] text-yellow-400"></i> Python</span>
-                    </div>
-                </div>
-
-                <!-- OS Proj 4 -->
-                <div class="p-6 bg-card border border-white/5 rounded-xl hover:border-gray-500 transition-colors group flex flex-col h-full">
-                    <div class="flex justify-between items-start mb-3">
-                        <h3 class="text-lg font-bold font-mono group-hover:text-white transition-colors">Tarka-C</h3>
-                        <a href="https://github.com/YamaNarendraReddy/Tarka-C" target="_blank" class="text-gray-500 hover:text-white"><i class="fab fa-github text-lg"></i></a>
-                    </div>
-                    <p class="text-gray-400 text-sm mb-4 flex-grow" data-i18n="os_4_desc">
-                        Custom language tools and logical evaluation systems built entirely in C for high performance.
-                    </p>
-                    <div class="flex gap-2 text-xs font-mono text-gray-500">
-                        <span><i class="fas fa-circle text-[8px] text-gray-400"></i> C</span>
-                    </div>
-                </div>
-
-                <!-- OS Proj 5 -->
-                <div class="p-6 bg-card border border-white/5 rounded-xl hover:border-gray-500 transition-colors group flex flex-col h-full">
-                    <div class="flex justify-between items-start mb-3">
-                        <h3 class="text-lg font-bold font-mono group-hover:text-white transition-colors">Air-Quality-Monitoring-System</h3>
-                        <a href="https://github.com/YamaNarendraReddy/Air-Quality-Monitoring-System" target="_blank" class="text-gray-500 hover:text-white"><i class="fab fa-github text-lg"></i></a>
-                    </div>
-                    <p class="text-gray-400 text-sm mb-4 flex-grow" data-i18n="os_5_desc">
-                        IoT based environmental monitoring system that tracks air quality metrics and logs data for analysis.
-                    </p>
-                    <div class="flex gap-2 text-xs font-mono text-gray-500">
-                        <span><i class="fas fa-circle text-[8px] text-blue-400"></i> C++</span>
-                    </div>
-                </div>
-
-                <!-- OS Proj 6 -->
-                <div class="p-6 bg-card border border-white/5 rounded-xl hover:border-gray-500 transition-colors group flex flex-col h-full">
-                    <div class="flex justify-between items-start mb-3">
-                        <h3 class="text-lg font-bold font-mono group-hover:text-white transition-colors">smart_agri_monitoring_system</h3>
-                        <a href="https://github.com/YamaNarendraReddy/smart_agri_monitoring_system" target="_blank" class="text-gray-500 hover:text-white"><i class="fab fa-github text-lg"></i></a>
-                    </div>
-                    <p class="text-gray-400 text-sm mb-4 flex-grow" data-i18n="os_6_desc">
-                        Smart agriculture IoT solution for monitoring soil moisture, temperature, and automating irrigation.
-                    </p>
-                    <div class="flex gap-2 text-xs font-mono text-gray-500">
-                        <span><i class="fas fa-circle text-[8px] text-blue-400"></i> C++</span>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
@@ -541,85 +608,99 @@
             menu.classList.toggle('hidden');
         });
 
-        // 2. Typewriter Effect
+        // 2. Interactive Category Filter
+        function filterProjects(category, btnElement) {
+            document.querySelectorAll('.proj-filter-btn').forEach(b => {
+                b.classList.remove('text-white', 'bg-crimson', 'border-crimson', 'shadow-[0_0_15px_rgba(217,45,32,0.3)]');
+                b.classList.add('text-gray-400', 'bg-card', 'border-white/5');
+            });
+            btnElement.classList.remove('text-gray-400', 'bg-card', 'border-white/5');
+            btnElement.classList.add('text-white', 'bg-crimson', 'border-crimson', 'shadow-[0_0_15px_rgba(217,45,32,0.3)]');
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                const cat = card.getAttribute('data-category') || '';
+                if (category === 'all' || cat.includes(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Multi-Language Internationalization (English, Telugu, Japanese)
         const translations = {
             en: {
                 nav_about: "About", nav_stack: "Stack", nav_projects: "Projects", nav_connect: "Connect",
-                hero_tag: "Physical AI & Robotics", hero_hi: "Hi, I'm", hero_desc: "I build intelligent systems that interact with the physical world. Not here to write enterprise boilerplate—my passion lies at the intersection of hardware, real-time operating systems, and edge AI.",
-                hero_btn_code: "View Hardware/Code", hero_btn_github: "GitHub Profile",
+                hero_tag: "Physical AI, Systems & Robotics", hero_hi: "Hi, I'm",
+                hero_desc: "I build intelligent systems that interact with the physical world. Not here to write enterprise boilerplate—my passion lies at the intersection of custom operating systems, compilers, hard real-time architectures, and edge intelligence.",
+                hero_btn_code: "View Systems & Code", hero_btn_github: "GitHub Profile",
                 stack_title_1: "Core", stack_title_2: "Architecture", stack_subtitle: "The tools I use to bridge the gap between silicon and intelligence.",
                 stack_cat_1: "Programming & Systems", stack_cat_2: "Machine Learning", stack_cat_3: "Hardware & Robotics", stack_cat_4: "Protocols & Tools",
                 proj_title_1: "Engineering", proj_title_2: "Workbench",
-                badge_dev: "In Dev", badge_planned: "Planned",
-                proj_1_desc: "Custom operating system architecture focusing on HDD optimization and Small Language Models (SLMs) on SSD for robotics.",
-                proj_2_desc: "Vision-Language-Action (VLA) models making robot hands perfect by training purely on simulation. Targeted for Amazon and Fanuc integrations.",
-                proj_3_desc: "Robotic cell that dynamically rewrites its own PLC code or pathing in real-time when it encounters an unexpected physical anomaly.",
-                proj_4_desc: "Intelligent analysis of ROS2 MCAP files using AI (MCP) to extract manipulation data.",
-                proj_5_desc: "Specialized Real-Time Operating System designed for Connected Autonomous Cars (CAC) and Electric Vehicles.",
-                proj_6_desc: "Custom ML algorithms, SLM-based chatbots, automated prompt context processing, and dynamic custom GUIs.",
-                proj_all: "View all repositories in the terminal",
-                os_title_1: "Open Source", os_title_2: "Contributions",
-                os_1_desc: "Industrial automation environment simulation bridging the gap between software testing and physical PLC implementation.",
-                os_2_desc: "Edge ML implementation designed to analyze sensor data streams in real-time, predicting hardware degradation.",
-                os_3_desc: "Optical Character Recognition system capable of processing and translating between Telugu and Japanese scripts.",
-                os_4_desc: "Custom language tools and logical evaluation systems built entirely in C for high performance.",
-                os_5_desc: "IoT based environmental monitoring system that tracks air quality metrics and logs data for analysis.",
-                os_6_desc: "Smart agriculture IoT solution for monitoring soil moisture, temperature, and automating irrigation.",
+                proj_subtitle: "Featured operating systems, diagnostic compilers, robotics architectures, and security-verified software.",
+                filter_all: "All Systems (8)", filter_systems: "Systems & Compilers", filter_robotics: "Physical AI & Robotics", filter_tools: "Developer Tools & Security",
+                badge_dev: "In Dev", badge_research: "Research", badge_vid: "v0.2.0 • Active", badge_wedo: "MV3 Extension", badge_tarka: "Open Source", badge_ocr: "Open Source",
+                proj_vid_desc: "Autonomous multi-model coding assistant with verification-driven routing, real interactive PTY shell execution, and 15+ LLM providers.",
+                proj_wedo_desc: "Security-focused web downloader (Chrome/Firefox MV3) featuring Google Safe Browsing, VirusTotal SHA-256 checks, and local static malware scanning before save.",
+                proj_tarka_desc: "Named after Tarka-shastra (Indian science of logic), a diagnostic compiler that acts as a teacher proving memory safety and formal logic before execution.",
+                proj_ocr_desc: "Multilingual OCR application and neural translation pipeline extracting and translating complex Telugu and Japanese scripts from images.",
+                proj_indra_desc: "Custom operating system architecture focusing on HDD optimization and Small Language Models (SLMs) on SSD for edge robotics.",
+                proj_sim2real_desc: "Vision-Language-Action (VLA) models making robotic hands dexterous by training purely on physics simulation for industrial pick-and-place.",
+                proj_rtos_desc: "Hard Real-Time Operating System designed for Connected Autonomous Cars (CAC) and Electric Vehicles with deterministic interrupt latency.",
+                proj_mcap_desc: "Intelligent telemetry analysis of ROS2 MCAP recordings using AI Model Context Protocol (MCP) to extract kinematic manipulation data.",
+                proj_all: "gh repo list YamaNarendraReddy --public",
                 contact_title_1: "Initialize", contact_title_2: "Connection", contact_seeking: "> Seeking collaborations in robotics, physical AI, and edge architecture.",
                 contact_rights: "&copy; 2026 Yama Narendra Reddy (Indra). All rights reserved.", contact_status: "System Status:", contact_online: "Online",
-                phrases: ["IoT Undergraduate", "Physical AI Researcher", "Robotics Engineer", "Edge Automation Dev"]
+                phrases: ["IoT Undergraduate", "Physical AI Researcher", "Robotics Systems Engineer", "Compiler & RTOS Dev"]
             },
             te: {
                 nav_about: "నా గురించి", nav_stack: "టెక్ స్టాక్", nav_projects: "ప్రాజెక్టులు", nav_connect: "సంప్రదించండి",
-                hero_tag: "ఫిజికల్ AI & రోబోటిక్స్", hero_hi: "నమస్కారం, నేను", hero_desc: "భౌతిక ప్రపంచంతో ఇంటరాక్ట్ అయ్యే ఇంటెలిజెంట్ సిస్టమ్స్‌ను నేను నిర్మిస్తాను. నేను రొటీన్ సాఫ్ట్‌వేర్ కోడ్ రాయడానికి ఇక్కడ లేను—నా ఆసక్తి అంతా హార్డ్‌వేర్, రియల్-టైమ్ ఆపరేటింగ్ సిస్టమ్స్ (RTOS) మరియు ఎడ్జ్ AI కలిసే రంగంపైనే.",
-                hero_btn_code: "హార్డ్‌వేర్/కోడ్ చూడండి", hero_btn_github: "GitHub ప్రొఫైల్",
+                hero_tag: "ఫిజికల్ AI, సిస్టమ్స్ & రోబోటిక్స్", hero_hi: "నమస్కారం, నేను",
+                hero_desc: "భౌతిక ప్రపంచంతో ఇంటరాక్ట్ అయ్యే ఇంటెలిజెంట్ సిస్టమ్స్‌ను నేను నిర్మిస్తాను. నేను రొటీన్ సాఫ్ట్‌వేర్ కోడ్ రాయడానికి ఇక్కడ లేను—నా ఆసక్తి అంతా కస్టమ్ ఆపరేటింగ్ సిస్టమ్స్, కంపైలర్లు, రియల్-టైమ్ ఆర్కిటెక్చర్ మరియు ఎడ్జ్ AI కలిసే రంగంపైనే.",
+                hero_btn_code: "సిస్టమ్స్ & కోడ్ చూడండి", hero_btn_github: "GitHub ప్రొఫైల్",
                 stack_title_1: "కోర్", stack_title_2: "ఆర్కిటెక్చర్", stack_subtitle: "హార్డ్‌వేర్ మరియు ఇంటెలిజెన్స్ మధ్య అంతరాన్ని తగ్గించడానికి నేను ఉపయోగించే టూల్స్.",
                 stack_cat_1: "ప్రోగ్రామింగ్ & సిస్టమ్స్", stack_cat_2: "మెషిన్ లెర్నింగ్", stack_cat_3: "హార్డ్‌వేర్ & రోబోటిక్స్", stack_cat_4: "ప్రోటోకాల్స్ & టూల్స్",
                 proj_title_1: "ఇంజనీరింగ్", proj_title_2: "వర్క్‌బెంచ్",
-                badge_dev: "డెవలప్‌మెంట్‌లో ఉంది", badge_planned: "ప్రణాళికలో ఉంది",
-                proj_1_desc: "రోబోటిక్స్ కోసం ప్రత్యేకంగా రూపొందించిన కస్టమ్ ఆపరేటింగ్ సిస్టమ్, HDD ఆప్టిమైజేషన్ మరియు SSD పై SLMs తో.",
-                proj_2_desc: "సిమ్యులేషన్ ద్వారా మాత్రమే శిక్షణ పొందిన Vision-Language-Action (VLA) మోడల్స్, రోబోట్ చేతులను ఖచ్చితంగా మార్చడానికి. అమెజాన్ మరియు ఫానుక్ లక్ష్యంగా.",
-                proj_3_desc: "అనుకోని భౌతిక సమస్య ఎదురైనప్పుడు రియల్ టైమ్‌లో దానంతట అదే PLC కోడ్ లేదా పాతింగ్‌ను మార్చుకునే రోబోటిక్ సెల్.",
-                proj_4_desc: "కదలికల డేటాను సేకరించేందుకు AI (MCP) ఉపయోగించి ROS2 MCAP ఫైల్స్ విశ్లేషణ.",
-                proj_5_desc: "కనెక్టెడ్ అటానమస్ కార్స్ (CAC) మరియు ఎలక్ట్రిక్ వెహికల్స్ కోసం ప్రత్యేక రియల్-టైమ్ ఆపరేటింగ్ సిస్టమ్.",
-                proj_6_desc: "కస్టమ్ ML అల్గారిథమ్‌లు, SLM-ఆధారిత చాట్‌బాట్‌లు, ఆటోమేటెడ్ ప్రాంప్ట్ ప్రాసెసింగ్ మరియు కస్టమ్ GUIలు.",
-                proj_all: "నా రిపోజిటరీలన్నింటిని టెర్మినల్‌లో చూడండి",
-                os_title_1: "ఓపెన్ సోర్స్", os_title_2: "కంట్రిబ్యూషన్స్",
-                os_1_desc: "సాఫ్ట్‌వేర్ టెస్టింగ్ మరియు రియల్ టైమ్ PLC ఇంప్లిమెంటేషన్ మధ్య గ్యాప్‌ని తగ్గించే ఇండస్ట్రియల్ ఆటోమేషన్ ఎన్విరాన్‌మెంట్ సిమ్యులేటర్.",
-                os_2_desc: "రియల్ టైమ్‌లో సెన్సార్ డేటాను విశ్లేషించి, హార్డ్‌వేర్ ఫెయిల్యూర్ జరగకముందే దాన్ని పసిగట్టేందుకు రూపొందించబడిన ఎడ్జ్ మెషిన్ లెర్నింగ్ ప్రాజెక్ట్.",
-                os_3_desc: "తెలుగు మరియు జపనీస్ లిపుల మధ్య విశ్లేషించడానికి మరియు అనువదించడానికి ఆప్టికల్ క్యారెక్టర్ రికగ్నిషన్ (OCR) సిస్టమ్.",
-                os_4_desc: "అధిక పనితీరు కోసం పూర్తిగా C లో నిర్మించిన కస్టమ్ లాంగ్వేజ్ టూల్స్ మరియు లాజికల్ ఎవాల్యుయేషన్ సిస్టమ్స్.",
-                os_5_desc: "గాలి నాణ్యత మెట్రిక్స్‌ను ట్రాక్ చేసి, విశ్లేషణ కోసం డేటాను రికార్డ్ చేసే IoT ఆధారిత ఎన్విరాన్‌మెంటల్ మానిటరింగ్ సిస్టమ్.",
-                os_6_desc: "మట్టి తేమ, ఉష్ణోగ్రతను పర్యవేక్షించడానికి మరియు నీటి పారుదలను ఆటోమేట్ చేయడానికి స్మార్ట్ వ్యవసాయ IoT పరిష్కారం.",
+                proj_subtitle: "కస్టమ్ ఆపరేటింగ్ సిస్టమ్స్, డయాగ్నస్టిక్ కంపైలర్లు, రోబోటిక్స్ మరియు సెక్యూరిటీ సాఫ్ట్‌వేర్ షోకేస్.",
+                filter_all: "అన్ని సిస్టమ్స్ (8)", filter_systems: "సిస్టమ్స్ & కంపైలర్లు", filter_robotics: "ఫిజికల్ AI & రోబోటిక్స్", filter_tools: "డెవలపర్ టూల్స్ & సెక్యూరిటీ",
+                badge_dev: "డెవలప్‌మెంట్‌లో ఉంది", badge_research: "పరిశోధన", badge_vid: "v0.2.0 • యాక్టివ్", badge_wedo: "MV3 ఎక్స్‌టెన్షన్", badge_tarka: "ఓపెన్ సోర్స్", badge_ocr: "ఓపెన్ సోర్స్",
+                proj_vid_desc: "వెరిఫికేషన్-ఆధారిత రూటింగ్, రియల్ PTY టెర్మినల్ ఎగ్జిక్యూషన్ మరియు 15+ LLM ప్రొవైడర్లతో కూడిన అటానమస్ కోడింగ్ అసిస్టెంట్.",
+                proj_wedo_desc: "ఫైల్స్‌ను సేవ్ చేయడానికి ముందే గూగుల్ సేఫ్ బ్రౌజింగ్, వైరస్‌టోటల్ మరియు మాల్వేర్ స్కానింగ్ నిర్వహించే భద్రతా ఆధారిత వెబ్ డౌన్‌లోడర్.",
+                proj_tarka_desc: "భారతీయ తర్కశాస్త్రం స్ఫూర్తితో రూపొందించబడిన డయాగ్నస్టిక్ కంపైలర్; ఎగ్జిక్యూషన్‌కు ముందే మెమరీ భద్రతను రుజువు చేసే వినూత్న వ్యవస్థ.",
+                proj_ocr_desc: "చిత్రాల నుండి సంక్లిష్టమైన తెలుగు మరియు జపనీస్ అక్షరాలను గుర్తించి, అనువదించే బహుభాషా న్యూరల్ OCR అప్లికేషన్.",
+                proj_indra_desc: "రోబోటిక్స్ కోసం ప్రత్యేకంగా రూపొందించిన కస్టమ్ ఆపరేటింగ్ సిస్టమ్, HDD ఆప్టిమైజేషన్ మరియు SSD పై SLMs తో.",
+                proj_sim2real_desc: "సిమ్యులేషన్ ద్వారా మాత్రమే శిక్షణ పొందిన Vision-Language-Action (VLA) మోడల్స్, రోబోట్ చేతులను ఖచ్చితంగా మార్చడానికి.",
+                proj_rtos_desc: "కనెక్టెడ్ అటానమస్ కార్స్ (CAC) మరియు ఎలక్ట్రిక్ వెహికల్స్ కోసం ప్రత్యేక డిటర్మినిస్టిక్ రియల్-టైమ్ ఆపరేటింగ్ సిస్టమ్.",
+                proj_mcap_desc: "కదలికల డేటాను సేకరించేందుకు AI (MCP) ఉపయోగించి ROS2 MCAP ఫైల్స్ విశ్లేషణ.",
+                proj_all: "gh repo list YamaNarendraReddy --public",
                 contact_title_1: "కనెక్షన్‌ను", contact_title_2: "ప్రారంభించండి", contact_seeking: "> రోబోటిక్స్, ఫిజికల్ AI మరియు ఎడ్జ్ ఆర్కిటెక్చర్‌లో కలిసి పనిచేయడానికి నేను ఆసక్తిగా ఉన్నాను.",
                 contact_rights: "&copy; 2026 యమ నరేంద్ర రెడ్డి (Indra). సర్వ హక్కులు ప్రత్యేకించబడినవి.", contact_status: "సిస్టమ్ స్టేటస్:", contact_online: "ఆన్‌లైన్",
-                phrases: ["IoT స్టూడెంట్", "ఫిజికల్ AI రీసెర్చర్", "రోబోటిక్స్ ఇంజనీర్", "ఎడ్జ్ ఆటోమేషన్ డెవలపర్"]
+                phrases: ["IoT స్టూడెంట్", "ఫిజికల్ AI రీసెర్చర్", "రోబోటిక్స్ ఇంజనీర్", "కంపైలర్ & RTOS డెవలపర్"]
             },
             ja: {
                 nav_about: "私について", nav_stack: "技術スタック", nav_projects: "プロジェクト", nav_connect: "コンタクト",
-                hero_tag: "フィジカルAI & ロボティクス", hero_hi: "はじめまして、", hero_desc: "私は現実世界と直接相互作用するインテリジェントシステムの構築に取り組んでいます。ありきたりなエンタープライズ開発ではなく、ハードウェア、リアルタイムOS、そしてエッジAIが交差する領域にこそ、私の情熱があります。",
-                hero_btn_code: "ハードウェア/コードを見る", hero_btn_github: "GitHubプロフィール",
+                hero_tag: "フィジカルAI・システム・ロボティクス", hero_hi: "はじめまして、",
+                hero_desc: "私は現実世界と直接相互作用するインテリジェントシステムの構築に取り組んでいます。ありきたりなエンタープライズ開発ではなく、カスタムOS、コンパイラ、ハードリアルタイムアーキテクチャ、そしてエッジ知能の交差領域に私の情熱があります。",
+                hero_btn_code: "システム＆コードを見る", hero_btn_github: "GitHubプロフィール",
                 stack_title_1: "コア", stack_title_2: "アーキテクチャ", stack_subtitle: "シリコンと知能の境界を繋ぐためのツール群",
                 stack_cat_1: "プログラミング＆システム", stack_cat_2: "機械学習 (ML)", stack_cat_3: "ハードウェア＆ロボティクス", stack_cat_4: "プロトコル＆ツール",
                 proj_title_1: "エンジニアリング", proj_title_2: "ワークベンチ",
-                badge_dev: "開発中", badge_planned: "計画中",
-                proj_1_desc: "ロボティクス向けにHDD最適化とSSD上のSLM（小規模言語モデル）に焦点を当てたカスタムOSアーキテクチャ。",
-                proj_2_desc: "シミュレーションのみで学習し、ロボットハンドの完璧な操作を実現するVision-Language-Action (VLA) モデル。AmazonおよびFanuc向け。",
-                proj_3_desc: "物理的な異常に直面した際、リアルタイムでPLCコードや経路を動的に書き換える自己修復型ロボットセル。",
-                proj_4_desc: "AI (MCP) を用いたROS2 MCAPファイルの高度な解析により、物理的な操作データを抽出。",
-                proj_5_desc: "コネクテッド自動運転車 (CAC) および電気自動車 (EV) 向けに特化したリアルタイムOS。",
-                proj_6_desc: "カスタムMLアルゴリズム、SLMベースのチャットボット、プロンプトの自動コンテキスト処理、動的カスタムGUI。",
-                proj_all: "ターミナルですべてのリポジトリを表示",
-                os_title_1: "オープンソース", os_title_2: "貢献",
-                os_1_desc: "ソフトウェアのテスト環境と物理的なPLC実装間のギャップを埋める、産業用オートメーション環境のシミュレーター。",
-                os_2_desc: "センサーデータストリームをリアルタイムで分析し、障害が発生する前にハードウェアの劣化を予測するエッジMLの実装。",
-                os_3_desc: "テルグ語と日本語の文字を処理し、相互に翻訳できる光学式文字認識（OCR）システム。",
-                os_4_desc: "高いパフォーマンスを実現するためにすべてC言語で構築された、カスタム言語ツールおよび論理評価システム。",
-                os_5_desc: "空気の質の指標を追跡し、分析のためにデータをログに記録するIoTベースの環境モニタリングシステム。",
-                os_6_desc: "土壌の水分や温度を監視し、灌漑を自動化するスマート農業向けIoTソリューション。",
+                proj_subtitle: "独自開発OS、診断コンパイラ、ロボティクスアーキテクチャ、およびセキュリティ検証済みソフトウェア。",
+                filter_all: "全システム (8)", filter_systems: "システム＆コンパイラ", filter_robotics: "フィジカルAI＆ロボティクス", filter_tools: "開発ツール＆セキュリティ",
+                badge_dev: "開発中", badge_research: "研究開発", badge_vid: "v0.2.0 • 公開中", badge_wedo: "MV3 拡張機能", badge_tarka: "オープンソース", badge_ocr: "オープンソース",
+                proj_vid_desc: "検証駆動型ルーティング、リアル対話型PTYシェル実行、15以上のLLMプロバイダーを統合した自律型コーディングアシスタント。",
+                proj_wedo_desc: "保存前にGoogle Safe Browsing、VirusTotal、ローカル静的解析でマルウェアを検知するセキュリティ特化型Webダウンローダー。",
+                proj_tarka_desc: "インド論理学（タルカ・シャーストラ）にちなんで名付けられた、実行前にメモリ安全性と形式論理を検証する診断コンパイラ。",
+                proj_ocr_desc: "画像からテルグ文字と日本語（漢字・仮名）を高精度に抽出し相互翻訳するマルチリンガルOCRシステム。",
+                proj_indra_desc: "ロボティクス向けにHDD最適化とSSD上のSLM（小規模言語モデル）に焦点を当てたカスタムOSアーキテクチャ。",
+                proj_sim2real_desc: "シミュレーションのみで学習し、ロボットハンドの精密な器用さを実現するVision-Language-Action (VLA) モデル。",
+                proj_rtos_desc: "コネクテッド自動運転車（CAC）および電気自動車（EV）向けに確定的な低遅延を保証するリアルタイムOS。",
+                proj_mcap_desc: "AI (MCP) を用いたROS2 MCAPファイルの高度な解析により、ロボット操作のキネマティクスデータを抽出。",
+                proj_all: "gh repo list YamaNarendraReddy --public",
                 contact_title_1: "コネクションを", contact_title_2: "確立する", contact_seeking: "> ロボティクス、フィジカルAI、エッジアーキテクチャ分野での共同プロジェクトを募集しています。",
                 contact_rights: "&copy; 2026 Yama Narendra Reddy (Indra). All rights reserved.", contact_status: "システムステータス:", contact_online: "オンライン",
-                phrases: ["IoT 専攻学生", "フィジカルAI リサーチャー", "ロボティクス・エンジニア", "エッジオートメーション開発者"]
+                phrases: ["IoT 専攻学生", "フィジカルAI リサーチャー", "ロボティクス・システムエンジニア", "コンパイラ・RTOS 開発者"]
             }
         };
         let currentLang = 'en';
@@ -628,7 +709,7 @@
             currentLang = lang;
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) {
+                if (translations[lang] && translations[lang][key]) {
                     el.innerHTML = translations[lang][key];
                 }
             });
@@ -652,11 +733,10 @@
                 toast.style.display = 'none';
             }
 
-            // Adjust typewriter text if needed
+            // Adjust typewriter text
             const currentPhrases = getPhrases();
             if(currentPhrase >= currentPhrases.length) currentPhrase = 0;
-            // Optionally, we could force a quick reset of the typewriter here, but continuing is fine.
-            isDeleting = true; // force it to backspace and retype in new language
+            isDeleting = true;
         }
 
         const getPhrases = () => translations[currentLang].phrases;
@@ -680,24 +760,23 @@
             typewriterElement.innerHTML = `> ${text}`;
 
             if (!isDeleting && text === fullPhrase) {
-                typingSpeed = 2000; // Pause at end
+                typingSpeed = 2000;
                 isDeleting = true;
             } else if (isDeleting && text === '') {
                 isDeleting = false;
                 currentPhrase = (currentPhrase + 1) % getPhrases().length;
-                typingSpeed = 500; // Pause before new word
+                typingSpeed = 500;
             }
 
             setTimeout(type, typingSpeed);
         }
         
-        // Start typing effect on load
         window.onload = function() {
             type();
             initCanvas();
         };
 
-        // 3. Interactive IoT Node Network Canvas Background
+        // 4. Interactive IoT Node Network Canvas Background
         function initCanvas() {
             const canvas = document.getElementById('network-canvas');
             const ctx = canvas.getContext('2d');
@@ -712,21 +791,16 @@
                 radius: (canvas.height/80) * (canvas.width/80)
             }
 
-            window.addEventListener('mousemove',
-                function(event) {
-                    mouse.x = event.x;
-                    mouse.y = event.y;
-                }
-            );
+            window.addEventListener('mousemove', function(event) {
+                mouse.x = event.x;
+                mouse.y = event.y;
+            });
             
-            window.addEventListener('mouseout',
-                function() {
-                    mouse.x = undefined;
-                    mouse.y = undefined;
-                }
-            )
+            window.addEventListener('mouseout', function() {
+                mouse.x = undefined;
+                mouse.y = undefined;
+            });
 
-            // Create Node Particle
             class Particle {
                 constructor(x, y, directionX, directionY, size, color) {
                     this.x = x;
@@ -737,7 +811,6 @@
                     this.color = color;
                 }
                 
-                // Draw node
                 draw() {
                     ctx.beginPath();
                     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
@@ -745,7 +818,6 @@
                     ctx.fill();
                 }
                 
-                // Move node and check collisions
                 update() {
                     if (this.x > canvas.width || this.x < 0) {
                         this.directionX = -this.directionX;
@@ -754,7 +826,6 @@
                         this.directionY = -this.directionY;
                     }
 
-                    // Collision detection - mouse position / node push
                     let dx = mouse.x - this.x;
                     let dy = mouse.y - this.y;
                     let distance = Math.sqrt(dx*dx + dy*dy);
@@ -779,7 +850,6 @@
                 }
             }
 
-            // Create array of nodes
             function init() {
                 particlesArray = [];
                 let numberOfParticles = (canvas.height * canvas.width) / 12000;
@@ -789,14 +859,12 @@
                     let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
                     let directionX = (Math.random() * 1) - 0.5;
                     let directionY = (Math.random() * 1) - 0.5;
-                    // Reddish / Gray colors matching theme
                     let color = Math.random() > 0.8 ? '#D92D20' : '#444444';
                     
                     particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
                 }
             }
 
-            // Connect lines between nearby nodes
             function connect() {
                 let opacityValue = 1;
                 for (let a = 0; a < particlesArray.length; a++) {
@@ -817,7 +885,6 @@
                 }
             }
 
-            // Animation Loop
             function animate() {
                 requestAnimationFrame(animate);
                 ctx.clearRect(0, 0, innerWidth, innerHeight);
@@ -827,15 +894,12 @@
                 connect();
             }
 
-            // Handle Resize
-            window.addEventListener('resize',
-                function() {
-                    canvas.width = innerWidth;
-                    canvas.height = innerHeight;
-                    mouse.radius = ((innerHeight/80) * (innerWidth/80));
-                    init();
-                }
-            );
+            window.addEventListener('resize', function() {
+                canvas.width = innerWidth;
+                canvas.height = innerHeight;
+                mouse.radius = ((innerHeight/80) * (innerWidth/80));
+                init();
+            });
 
             init();
             animate();
