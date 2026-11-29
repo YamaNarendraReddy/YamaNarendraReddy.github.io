@@ -408,9 +408,9 @@
                     <div class="text-crimson text-3xl mb-4"><i class="fas fa-robot"></i></div>
                     <h3 class="text-xl font-bold mb-4 font-mono" data-i18n="stack_cat_3">Hardware & Robotics</h3>
                     <ul class="space-y-2 text-gray-400 text-sm">
-                        <li class="flex items-center gap-2"><i class="fas fa-network-wired w-5 text-center text-crimson"></i> ROS2 (RViz2, Gazebo, MCAP)</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-memory w-5 text-center text-crimson"></i> ESP32, ESP-IDF, RPi, STM32</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-cogs w-5 text-center text-crimson"></i> Sim-to-Real Dexterity</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-network-wired w-5 text-center text-crimson"></i> ROS2 Jazzy (RViz2, TF2, MCAP)</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-memory w-5 text-center text-crimson"></i> ESP32, Zephyr RTOS, RPi, STM32</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-cogs w-5 text-center text-crimson"></i> Sim-to-Real & Edge CV (V4L2)</li>
                     </ul>
                 </div>
 
@@ -419,9 +419,9 @@
                     <div class="text-crimson text-3xl mb-4"><i class="fas fa-tools"></i></div>
                     <h3 class="text-xl font-bold mb-4 font-mono" data-i18n="stack_cat_4">Protocols & Tools</h3>
                     <ul class="space-y-2 text-gray-400 text-sm">
-                        <li class="flex items-center gap-2"><i class="fas fa-car-battery w-5 text-center text-crimson"></i> CAN Bus, SPI, UART, I2C</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-shield-halved w-5 text-center text-crimson"></i> Security Analysis & Manifest V3</li>
-                        <li class="flex items-center gap-2"><i class="fab fa-git-alt w-5 text-center text-crimson"></i> Docker, Vite, TypeScript</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-car-battery w-5 text-center text-crimson"></i> CAN, SPI, I2C, UART, BLE, MQTT</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-shield-halved w-5 text-center text-crimson"></i> Static Analysis & Security MV3</li>
+                        <li class="flex items-center gap-2"><i class="fab fa-git-alt w-5 text-center text-crimson"></i> CMake, GDB, Docker, Git</li>
                     </ul>
                 </div>
 
@@ -440,7 +440,7 @@
                 <!-- Modern Interactive Category Filter -->
                 <div class="flex flex-wrap justify-center gap-2.5">
                     <button onclick="filterProjects('all', this)" class="proj-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-mono border transition-all text-white bg-crimson border-crimson shadow-[0_0_15px_rgba(217,45,32,0.3)]">
-                        <i class="fas fa-layer-group mr-1.5"></i> <span data-i18n="filter_all">All Systems (8)</span>
+                        <i class="fas fa-layer-group mr-1.5"></i> <span data-i18n="filter_all">All Systems (10)</span>
                     </button>
                     <button onclick="filterProjects('systems', this)" class="proj-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-mono border transition-all text-gray-400 bg-card border-white/5 hover:text-white hover:border-crimson/50">
                         <i class="fas fa-server mr-1.5 text-crimson"></i> <span data-i18n="filter_systems">Systems & Compilers</span>
@@ -533,13 +533,13 @@
                             </span>
                         </div>
                         <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_tarka_desc">
-                            Named after Tarka-shastra (Indian science of logic), a diagnostic compiler that acts as a teacher proving memory safety and formal logic before execution.
+                            Named after Tarka-shastra (Indian science of logic), a logical diagnostic compiler and static analyzer designed to find optimization bugs, memory bugs, and undefined behavior in any C/C++ program.
                         </p>
                         <div class="flex flex-wrap gap-1.5 mb-5">
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">C</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Compiler</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Formal Logic</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Static Proofs</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">C / C++</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Static Analysis</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Memory Safety</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Opt Bugs</span>
                         </div>
                         <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
                             <span class="text-gray-500">Compiler Architecture</span>
@@ -697,6 +697,64 @@
                     </div>
                 </div>
 
+                <!-- 9. Autonomous Home Patrol & BLE Health Telemetry Robot -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="robotics">
+                    <div class="h-1.5 bg-gradient-to-r from-emerald-500 via-cyan-500 to-blue-600"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-emerald-400 transition-colors flex items-center gap-2">
+                                <i class="fas fa-heart-pulse text-emerald-400 text-base"></i> Home Patrol &amp; BLE Robot
+                            </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span data-i18n="badge_proto">ROS 2 + BLE</span>
+                            </span>
+                        </div>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_patrol_desc">
+                            Domestic patrol robot fusing ultrasonic and ToF LiDAR obstacle avoidance with C++ V4L2 video streaming, BLE GATT health telemetry (SpO2/BP) over MQTT, and ROS 2 TF2 tracking.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">ROS 2 Jazzy</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">C++ / V4L2</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">BLE GATT</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">ToF LiDAR</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">Domestic Care Robotics</span>
+                            <span class="text-emerald-400/80"><i class="fas fa-video mr-1"></i> Edge Vision</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Smart Home Assistant & Secure Medication Dispenser -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="robotics systems">
+                    <div class="h-1.5 bg-gradient-to-r from-amber-500 via-crimson to-purple-600"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-crimson transition-colors flex items-center gap-2">
+                                <i class="fas fa-capsules text-crimson text-base"></i> Smart Med Dispenser
+                            </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-crimson/15 text-crimson border border-crimson/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse"></span>
+                                <span data-i18n="badge_zephyr">Zephyr RTOS</span>
+                            </span>
+                        </div>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_dispenser_desc">
+                            ESP32 Zephyr RTOS elder-care compartment featuring stepper glide &amp; MOSFET 12V solenoid lock, biometric/RFID access, INA219 anti-lockout power guard, and MQTT smart-plug automation.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Zephyr RTOS</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">ESP32</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">MQTT / INA219</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">RFID / Stepper</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">Embedded Actuation</span>
+                            <span class="text-crimson/80"><i class="fas fa-lock mr-1"></i> Fail-Safe</span>
+                        </div>
+                    </div>
+                </div>
+
             </div>
             
             <!-- Terminal Link / GitHub Profile CTA -->
@@ -721,11 +779,14 @@
                 <a href="https://github.com/YamaNarendraReddy" target="_blank" class="w-12 h-12 rounded-full bg-card border border-white/5 flex items-center justify-center text-xl text-gray-400 hover:text-white hover:border-crimson hover:shadow-[0_0_15px_rgba(217,45,32,0.4)] transition-all">
                     <i class="fab fa-github"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/yama-narendra-reddy-047531395/?skipRedirect=true" target="_blank" class="w-12 h-12 rounded-full bg-card border border-white/5 flex items-center justify-center text-xl text-gray-400 hover:text-white hover:border-crimson hover:shadow-[0_0_15px_rgba(217,45,32,0.4)] transition-all">
+                <a href="https://www.linkedin.com/in/yama-narendra-reddy/" target="_blank" class="w-12 h-12 rounded-full bg-card border border-white/5 flex items-center justify-center text-xl text-gray-400 hover:text-white hover:border-crimson hover:shadow-[0_0_15px_rgba(217,45,32,0.4)] transition-all">
                     <i class="fab fa-linkedin-in"></i>
                 </a>
-                <a href="mailto:narendrayama602@gmail.com" class="w-12 h-12 rounded-full bg-card border border-white/5 flex items-center justify-center text-xl text-gray-400 hover:text-white hover:border-crimson hover:shadow-[0_0_15px_rgba(217,45,32,0.4)] transition-all">
+                <a href="mailto:y.narendrareddy@zohomail.in" class="w-12 h-12 rounded-full bg-card border border-white/5 flex items-center justify-center text-xl text-gray-400 hover:text-white hover:border-crimson hover:shadow-[0_0_15px_rgba(217,45,32,0.4)] transition-all">
                     <i class="fas fa-envelope"></i>
+                </a>
+                <a href="tel:+916300904248" class="w-12 h-12 rounded-full bg-card border border-white/5 flex items-center justify-center text-xl text-gray-400 hover:text-white hover:border-crimson hover:shadow-[0_0_15px_rgba(217,45,32,0.4)] transition-all">
+                    <i class="fas fa-phone"></i>
                 </a>
             </div>
             
@@ -776,16 +837,18 @@
                 stack_cat_1: "Programming & Systems", stack_cat_2: "Machine Learning", stack_cat_3: "Hardware & Robotics", stack_cat_4: "Protocols & Tools",
                 proj_title_1: "Engineering", proj_title_2: "Workbench",
                 proj_subtitle: "Featured operating systems, diagnostic compilers, robotics architectures, and security-verified software.",
-                filter_all: "All Systems (8)", filter_systems: "Systems & Compilers", filter_robotics: "Physical AI & Robotics", filter_tools: "Developer Tools & Security",
-                badge_dev: "In Dev", badge_research: "Research", badge_vid: "v0.2.0 • Active", badge_wedo: "MV3 Extension", badge_tarka: "Open Source", badge_ocr: "Open Source",
+                filter_all: "All Systems (10)", filter_systems: "Systems & Compilers", filter_robotics: "Physical AI & Robotics", filter_tools: "Developer Tools & Security",
+                badge_dev: "In Dev", badge_research: "Research", badge_vid: "v0.2.0 • Active", badge_wedo: "MV3 Extension", badge_tarka: "Open Source", badge_ocr: "Open Source", badge_proto: "ROS 2 + BLE", badge_zephyr: "Zephyr RTOS",
                 proj_vid_desc: "Autonomous multi-model coding assistant with verification-driven routing, real interactive PTY shell execution, and 15+ LLM providers.",
                 proj_wedo_desc: "Security-focused web downloader (Chrome/Firefox MV3) featuring Google Safe Browsing, VirusTotal SHA-256 checks, and local static malware scanning before save.",
-                proj_tarka_desc: "Named after Tarka-shastra (Indian science of logic), a diagnostic compiler that acts as a teacher proving memory safety and formal logic before execution.",
+                proj_tarka_desc: "Named after Tarka-shastra (Indian science of logic), a logical diagnostic compiler and static analyzer designed to find optimization bugs, memory bugs, and undefined behavior in any C/C++ program.",
                 proj_ocr_desc: "Multilingual OCR application and neural translation pipeline extracting and translating complex Telugu and Japanese scripts from images.",
                 proj_indra_desc: "Custom operating system architecture focusing on HDD optimization and Small Language Models (SLMs) on SSD for edge robotics.",
                 proj_sim2real_desc: "Vision-Language-Action (VLA) models making robotic hands dexterous by training purely on physics simulation for industrial pick-and-place.",
                 proj_rtos_desc: "Hard Real-Time Operating System designed for Connected Autonomous Cars (CAC) and Electric Vehicles with deterministic interrupt latency.",
                 proj_mcap_desc: "Intelligent telemetry analysis of ROS2 MCAP recordings using AI Model Context Protocol (MCP) to extract kinematic manipulation data.",
+                proj_patrol_desc: "Domestic patrol robot fusing ultrasonic and ToF LiDAR obstacle avoidance with C++ V4L2 video streaming, BLE GATT health telemetry (SpO2/BP) over MQTT, and ROS 2 TF2 tracking.",
+                proj_dispenser_desc: "ESP32 Zephyr RTOS elder-care compartment featuring stepper glide & MOSFET 12V solenoid lock, biometric/RFID access, INA219 anti-lockout power guard, and MQTT smart-plug automation.",
                 proj_all: "gh repo list YamaNarendraReddy --public",
                 contact_title_1: "Initialize", contact_title_2: "Connection", contact_seeking: "> Seeking collaborations in robotics, physical AI, and edge architecture.",
                 contact_rights: "&copy; 2026 Yama Narendra Reddy (Indra). All rights reserved.", contact_status: "System Status:", contact_online: "Online",
@@ -806,16 +869,18 @@
                 stack_cat_1: "ప్రోగ్రామింగ్ & సిస్టమ్స్", stack_cat_2: "మెషిన్ లెర్నింగ్", stack_cat_3: "హార్డ్‌వేర్ & రోబోటిక్స్", stack_cat_4: "ప్రోటోకాల్స్ & టూల్స్",
                 proj_title_1: "ఇంజనీరింగ్", proj_title_2: "వర్క్‌బెంచ్",
                 proj_subtitle: "కస్టమ్ ఆపరేటింగ్ సిస్టమ్స్, డయాగ్నస్టిక్ కంపైలర్లు, రోబోటిక్స్ మరియు సెక్యూరిటీ సాఫ్ట్‌వేర్ షోకేస్.",
-                filter_all: "అన్ని సిస్టమ్స్ (8)", filter_systems: "సిస్టమ్స్ & కంపైలర్లు", filter_robotics: "ఫిజికల్ AI & రోబోటిక్స్", filter_tools: "డెవలపర్ టూల్స్ & సెక్యూరిటీ",
-                badge_dev: "డెవలప్‌మెంట్‌లో ఉంది", badge_research: "పరిశోధన", badge_vid: "v0.2.0 • యాక్టివ్", badge_wedo: "MV3 ఎక్స్‌టెన్షన్", badge_tarka: "ఓపెన్ సోర్స్", badge_ocr: "ఓపెన్ సోర్స్",
+                filter_all: "అన్ని సిస్టమ్స్ (10)", filter_systems: "సిస్టమ్స్ & కంపైలర్లు", filter_robotics: "ఫిజికల్ AI & రోబోటిక్స్", filter_tools: "డెవలపర్ టూల్స్ & సెక్యూరిటీ",
+                badge_dev: "డెవలప్‌మెంట్‌లో ఉంది", badge_research: "పరిశోధన", badge_vid: "v0.2.0 • యాక్టివ్", badge_wedo: "MV3 ఎక్స్‌టెన్షన్", badge_tarka: "ఓపెన్ సోర్స్", badge_ocr: "ఓపెన్ సోర్స్", badge_proto: "ROS 2 + BLE", badge_zephyr: "Zephyr RTOS",
                 proj_vid_desc: "వెరిఫికేషన్-ఆధారిత రూటింగ్, రియల్ PTY టెర్మినల్ ఎగ్జిక్యూషన్ మరియు 15+ LLM ప్రొవైడర్లతో కూడిన అటానమస్ కోడింగ్ అసిస్టెంట్.",
                 proj_wedo_desc: "ఫైల్స్‌ను సేవ్ చేయడానికి ముందే గూగుల్ సేఫ్ బ్రౌజింగ్, వైరస్‌టోటల్ మరియు మాల్వేర్ స్కానింగ్ నిర్వహించే భద్రతా ఆధారిత వెబ్ డౌన్‌లోడర్.",
-                proj_tarka_desc: "భారతీయ తర్కశాస్త్రం స్ఫూర్తితో రూపొందించబడిన డయాగ్నస్టిక్ కంపైలర్; ఎగ్జిక్యూషన్‌కు ముందే మెమరీ భద్రతను రుజువు చేసే వినూత్న వ్యవస్థ.",
+                proj_tarka_desc: "భారతీయ తర్కశాస్త్రం స్ఫూర్తితో రూపొందించబడిన డయాగ్నస్టిక్ కంపైలర్; ఏదైనా C/C++ ప్రోగ్రామ్‌లో ఆప్టిమైజేషన్ లోపాలు, మెమరీ బగ్స్ మరియు అన్‌డిఫైన్డ్ బిహేవియర్‌ను గుర్తించే లాజికల్ టూల్.",
                 proj_ocr_desc: "చిత్రాల నుండి సంక్లిష్టమైన తెలుగు మరియు జపనీస్ అక్షరాలను గుర్తించి, అనువదించే బహుభాషా న్యూరల్ OCR అప్లికేషన్.",
                 proj_indra_desc: "రోబోటిక్స్ కోసం ప్రత్యేకంగా రూపొందించిన కస్టమ్ ఆపరేటింగ్ సిస్టమ్, HDD ఆప్టిమైజేషన్ మరియు SSD పై SLMs తో.",
                 proj_sim2real_desc: "సిమ్యులేషన్ ద్వారా మాత్రమే శిక్షణ పొందిన Vision-Language-Action (VLA) మోడల్స్, రోబోట్ చేతులను ఖచ్చితంగా మార్చడానికి.",
                 proj_rtos_desc: "కనెక్టెడ్ అటానమస్ కార్స్ (CAC) మరియు ఎలక్ట్రిక్ వెహికల్స్ కోసం ప్రత్యేక డిటర్మినిస్టిక్ రియల్-టైమ్ ఆపరేటింగ్ సిస్టమ్.",
                 proj_mcap_desc: "కదలికల డేటాను సేకరించేందుకు AI (MCP) ఉపయోగించి ROS2 MCAP ఫైల్స్ విశ్లేషణ.",
+                proj_patrol_desc: "అల్ట్రాసోనిక్, ToF LiDAR అబ్స్టాకిల్ అవాయిడెన్స్, C++ V4L2 లైవ్ వీడియో, MQTT పై BLE హెల్త్ టెలిమెట్రీ (SpO2/BP) మరియు ROS 2 TF2 ట్రాకింగ్ కలిగిన హోమ్ పెట్రోల్ రోబోట్.",
+                proj_dispenser_desc: "ESP32 Zephyr RTOS ఆధారిత సురక్షిత మెడిసిన్ కంపార్ట్‌మెంట్: స్టెప్పర్ గ్లైడ్, MOSFET 12V సోలినాయిడ్ లాక్, బయోమెట్రిక్/RFID యాక్సెస్ మరియు INA219 పవర్ మానిటరింగ్.",
                 proj_all: "gh repo list YamaNarendraReddy --public",
                 contact_title_1: "కనెక్షన్‌ను", contact_title_2: "ప్రారంభించండి", contact_seeking: "> రోబోటిక్స్, ఫిజికల్ AI మరియు ఎడ్జ్ ఆర్కిటెక్చర్‌లో కలిసి పనిచేయడానికి నేను ఆసక్తిగా ఉన్నాను.",
                 contact_rights: "&copy; 2026 యమ నరేంద్ర రెడ్డి (Indra). సర్వ హక్కులు ప్రత్యేకించబడినవి.", contact_status: "సిస్టమ్ స్టేటస్:", contact_online: "ఆన్‌లైన్",
@@ -836,16 +901,18 @@
                 stack_cat_1: "プログラミング＆システム", stack_cat_2: "機械学習 (ML)", stack_cat_3: "ハードウェア＆ロボティクス", stack_cat_4: "プロトコル＆ツール",
                 proj_title_1: "エンジニアリング", proj_title_2: "ワークベンチ",
                 proj_subtitle: "独自開発OS、診断コンパイラ、ロボティクスアーキテクチャ、およびセキュリティ検証済みソフトウェア。",
-                filter_all: "全システム (8)", filter_systems: "システム＆コンパイラ", filter_robotics: "フィジカルAI＆ロボティクス", filter_tools: "開発ツール＆セキュリティ",
-                badge_dev: "開発中", badge_research: "研究開発", badge_vid: "v0.2.0 • 公開中", badge_wedo: "MV3 拡張機能", badge_tarka: "オープンソース", badge_ocr: "オープンソース",
+                filter_all: "全システム (10)", filter_systems: "システム＆コンパイラ", filter_robotics: "フィジカルAI＆ロボティクス", filter_tools: "開発ツール＆セキュリティ",
+                badge_dev: "開発中", badge_research: "研究開発", badge_vid: "v0.2.0 • 公開中", badge_wedo: "MV3 拡張機能", badge_tarka: "オープンソース", badge_ocr: "オープンソース", badge_proto: "ROS 2 + BLE", badge_zephyr: "Zephyr RTOS",
                 proj_vid_desc: "検証駆動型ルーティング、リアル対話型PTYシェル実行、15以上のLLMプロバイダーを統合した自律型コーディングアシスタント。",
                 proj_wedo_desc: "保存前にGoogle Safe Browsing、VirusTotal、ローカル静的解析でマルウェアを検知するセキュリティ特化型Webダウンローダー。",
-                proj_tarka_desc: "インド論理学（タルカ・シャーストラ）にちなんで名付けられた、実行前にメモリ安全性と形式論理を検証する診断コンパイラ。",
+                proj_tarka_desc: "インド論理学（タルカ・シャーストラ）にちなんで名付けられた、あらゆるC/C++プログラムの最適化バグ・メモリバグ・未定義動作を検出する論理的診断コンパイラ。",
                 proj_ocr_desc: "画像からテルグ文字と日本語（漢字・仮名）を高精度に抽出し相互翻訳するマルチリンガルOCRシステム。",
                 proj_indra_desc: "ロボティクス向けにHDD最適化とSSD上のSLM（小規模言語モデル）に焦点を当てたカスタムOSアーキテクチャ。",
                 proj_sim2real_desc: "シミュレーションのみで学習し、ロボットハンドの精密な器用さを実現するVision-Language-Action (VLA) モデル。",
                 proj_rtos_desc: "コネクテッド自動運転車（CAC）および電気自動車（EV）向けに確定的な低遅延を保証するリアルタイムOS。",
                 proj_mcap_desc: "AI (MCP) を用いたROS2 MCAPファイルの高度な解析により、ロボット操作のキネマティクスデータを抽出。",
+                proj_patrol_desc: "超音波・ToF LiDAR障害物回避、C++ V4L2ライブ映像配信、MQTT経由のBLEヘルス計測（SpO2/血圧）、ROS 2 TF2空間追跡を統合した自律巡回ロボット。",
+                proj_dispenser_desc: "ESP32 Zephyr RTOS搭載の高齢者見守り用スマート投薬ボックス。ステッピング駆動・12Vソレノイド錠・生体/RFID認証・INA219電源監視・MQTTスマートプラグ連携を実装。",
                 proj_all: "gh repo list YamaNarendraReddy --public",
                 contact_title_1: "コネクションを", contact_title_2: "確立する", contact_seeking: "> ロボティクス、フィジカルAI、エッジアーキテクチャ分野での共同プロジェクトを募集しています。",
                 contact_rights: "&copy; 2026 Yama Narendra Reddy (Indra). All rights reserved.", contact_status: "システムステータス:", contact_online: "オンライン",
