@@ -440,7 +440,7 @@
                 <!-- Modern Interactive Category Filter -->
                 <div class="flex flex-wrap justify-center gap-2.5">
                     <button onclick="filterProjects('all', this)" class="proj-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-mono border transition-all text-white bg-crimson border-crimson shadow-[0_0_15px_rgba(217,45,32,0.3)]">
-                        <i class="fas fa-layer-group mr-1.5"></i> <span data-i18n="filter_all">All Systems (8)</span>
+                        <i class="fas fa-layer-group mr-1.5"></i> <span data-i18n="filter_all">All Systems (10)</span>
                     </button>
                     <button onclick="filterProjects('systems', this)" class="proj-filter-btn px-4 py-2 rounded-lg text-xs md:text-sm font-mono border transition-all text-gray-400 bg-card border-white/5 hover:text-white hover:border-crimson/50">
                         <i class="fas fa-server mr-1.5 text-crimson"></i> <span data-i18n="filter_systems">Systems & Compilers</span>
@@ -454,7 +454,7 @@
                 </div>
             </div>
 
-            <!-- 8 Curated Project Cards Grid -->
+            <!-- 10 Curated Project Cards Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
 
                 <!-- 1. Autonomous Home Patrol & BLE Health Telemetry Robot -->
@@ -515,7 +515,38 @@
                     </div>
                 </div>
 
-                <!-- 3. Vid CLI -->
+                <!-- 3. ROS 2 Jazzy IDS -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="robotics systems tools">
+                    <div class="h-1.5 bg-gradient-to-r from-blue-500 via-crimson to-red-600"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-blue-400 transition-colors flex items-center gap-2">
+                                <i class="fas fa-shield-halved text-blue-400 text-base"></i> ROS 2 Jazzy IDS
+                            </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-blue-500/10 text-blue-400 border border-blue-500/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
+                                <span data-i18n="badge_jazzy">ROS 2 Jazzy</span>
+                            </span>
+                        </div>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_ids_desc">
+                            Multi-tiered C++17 Intrusion Detection System for ROS 2 Jazzy Jalisco robots: detects DoS, LiDAR spoofing, and rogue node hijacking with active Safe-Stop mitigation, mlpack analytics, 3D RViz2 threat markers, and a WebSocket SOC dashboard.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">ROS 2 Jazzy</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">C++17 / mlpack</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">WebSocket SOC</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">RViz2</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">UAV / Robot Security</span>
+                            <a href="https://github.com/YamaNarendraReddy/ros2-jazzy-ids" target="_blank" class="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 transition-colors">
+                                <span>GitHub Repo</span> <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Vid CLI -->
                 <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="tools systems">
                     <div class="h-1.5 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600"></div>
                     <div class="p-6 flex flex-col flex-grow">
@@ -666,7 +697,7 @@
                     </div>
                 </div>
 
-                <!-- 8. MCAP File Analysis -->
+                <!-- 9. MCAP File Analysis -->
                 <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="robotics tools">
                     <div class="h-1.5 bg-gradient-to-r from-teal-500 via-cyan-500 to-blue-500"></div>
                     <div class="p-6 flex flex-col flex-grow">
@@ -676,7 +707,7 @@
                             </h3>
                             <span class="inline-flex items-center gap-1.5 text-[10px] bg-teal-500/10 text-teal-400 border border-teal-500/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
                                 <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
-                                <span data-i18n="badge_dev">In Dev</span>
+                                <span data-i18n="badge_research">Research</span>
                             </span>
                         </div>
                         <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_mcap_desc">
@@ -691,6 +722,35 @@
                         <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
                             <span class="text-gray-500">Robotics Telemetry</span>
                             <span class="text-teal-400/80"><i class="fas fa-wave-square mr-1"></i> Data Pipeline</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Goodix GXFP501C SPI Driver -->
+                <div class="project-card bg-card border border-white/5 rounded-xl overflow-hidden flex flex-col h-full group" data-category="systems">
+                    <div class="h-1.5 bg-gradient-to-r from-amber-600 via-orange-500 to-gray-600"></div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold font-mono group-hover:text-amber-400 transition-colors flex items-center gap-2">
+                                <i class="fas fa-fingerprint text-amber-400 text-base"></i> Goodix GXFP501C
+                            </h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 rounded-full font-mono font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                <span data-i18n="badge_hold">On Hold</span>
+                            </span>
+                        </div>
+                        <p class="text-gray-400 mb-6 flex-grow text-sm leading-relaxed" data-i18n="proj_goodix_desc">
+                            Reverse-engineering Linux SPI driver &amp; host matcher architecture for the Goodix GXFP501C (ACPI GDIX51C0) fingerprint sensor via spidev and GPIO IRQ/reset lines; currently on hold due to lack of vendor technical documentation.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Linux SPI</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">GXFP501C</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">spidev / ACPI</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 border border-white/10 text-gray-300">Reverse Eng.</span>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs font-mono">
+                            <span class="text-gray-500">Linux Kernel / Driver</span>
+                            <span class="text-amber-400/80"><i class="fas fa-pause-circle mr-1"></i> Pending Docs</span>
                         </div>
                     </div>
                 </div>
@@ -777,8 +837,8 @@
                 stack_cat_1: "Programming & Systems", stack_cat_2: "Machine Learning", stack_cat_3: "Hardware & Robotics", stack_cat_4: "Protocols & Tools",
                 proj_title_1: "Engineering", proj_title_2: "Workbench",
                 proj_subtitle: "Featured operating systems, diagnostic compilers, robotics architectures, and security-verified software.",
-                filter_all: "All Systems (8)", filter_systems: "Systems & Compilers", filter_robotics: "Physical AI & Robotics", filter_tools: "Developer Tools & Security",
-                badge_dev: "In Dev", badge_research: "Research", badge_vid: "v0.2.0 • Active", badge_tarka: "Open Source", badge_ocr: "Open Source", badge_proto: "ROS 2 + BLE", badge_zephyr: "Zephyr RTOS",
+                filter_all: "All Systems (10)", filter_systems: "Systems & Compilers", filter_robotics: "Physical AI & Robotics", filter_tools: "Developer Tools & Security",
+                badge_dev: "In Dev", badge_research: "Research", badge_hold: "On Hold", badge_jazzy: "ROS 2 Jazzy", badge_vid: "v0.2.0 • Active", badge_tarka: "Open Source", badge_ocr: "Open Source", badge_proto: "ROS 2 + BLE", badge_zephyr: "Zephyr RTOS",
                 proj_vid_desc: "Autonomous multi-model coding assistant with verification-driven routing, real interactive PTY shell execution, and 15+ LLM providers.",
                 proj_tarka_desc: "Named after Tarka-shastra (Indian science of logic), a logical diagnostic compiler and static analyzer designed to find optimization bugs, memory bugs, and undefined behavior in any C/C++ program.",
                 proj_ocr_desc: "Multilingual OCR application and neural translation pipeline extracting and translating complex Telugu and Japanese scripts from images.",
@@ -787,6 +847,8 @@
                 proj_mcap_desc: "Intelligent telemetry analysis of ROS2 MCAP recordings using AI Model Context Protocol (MCP) to extract kinematic manipulation data.",
                 proj_patrol_desc: "Domestic patrol robot fusing ultrasonic and ToF LiDAR obstacle avoidance with C++ V4L2 video streaming, BLE GATT health telemetry (SpO2/BP) over MQTT, and ROS 2 TF2 tracking.",
                 proj_dispenser_desc: "ESP32 Zephyr RTOS elder-care compartment featuring stepper glide & MOSFET 12V solenoid lock, biometric/RFID access, INA219 anti-lockout power guard, and MQTT smart-plug automation.",
+                proj_ids_desc: "Multi-tiered C++17 Intrusion Detection System for ROS 2 Jazzy Jalisco robots: detects DoS, LiDAR spoofing, and rogue node hijacking with active Safe-Stop mitigation, mlpack analytics, 3D RViz2 threat markers, and a WebSocket SOC dashboard.",
+                proj_goodix_desc: "Reverse-engineering Linux SPI driver & host matcher architecture for the Goodix GXFP501C (ACPI GDIX51C0) fingerprint sensor via spidev and GPIO IRQ/reset lines; currently on hold due to lack of vendor technical documentation.",
                 proj_all: "gh repo list YamaNarendraReddy --public",
                 contact_title_1: "Initialize", contact_title_2: "Connection", contact_seeking: "> Seeking collaborations in robotics, physical AI, and edge architecture.",
                 contact_rights: "&copy; 2026 Yama Narendra Reddy (Indra). All rights reserved.", contact_status: "System Status:", contact_online: "Online",
@@ -807,8 +869,8 @@
                 stack_cat_1: "ప్రోగ్రామింగ్ & సిస్టమ్స్", stack_cat_2: "మెషిన్ లెర్నింగ్", stack_cat_3: "హార్డ్‌వేర్ & రోబోటిక్స్", stack_cat_4: "ప్రోటోకాల్స్ & టూల్స్",
                 proj_title_1: "ఇంజనీరింగ్", proj_title_2: "వర్క్‌బెంచ్",
                 proj_subtitle: "కస్టమ్ ఆపరేటింగ్ సిస్టమ్స్, డయాగ్నస్టిక్ కంపైలర్లు, రోబోటిక్స్ మరియు సెక్యూరిటీ సాఫ్ట్‌వేర్ షోకేస్.",
-                filter_all: "అన్ని సిస్టమ్స్ (8)", filter_systems: "సిస్టమ్స్ & కంపైలర్లు", filter_robotics: "ఫిజికల్ AI & రోబోటిక్స్", filter_tools: "డెవలపర్ టూల్స్ & సెక్యూరిటీ",
-                badge_dev: "డెవలప్‌మెంట్‌లో ఉంది", badge_research: "పరిశోధన", badge_vid: "v0.2.0 • యాక్టివ్", badge_tarka: "ఓపెన్ సోర్స్", badge_ocr: "ఓపెన్ సోర్స్", badge_proto: "ROS 2 + BLE", badge_zephyr: "Zephyr RTOS",
+                filter_all: "అన్ని సిస్టమ్స్ (10)", filter_systems: "సిస్టమ్స్ & కంపైలర్లు", filter_robotics: "ఫిజికల్ AI & రోబోటిక్స్", filter_tools: "డెవలపర్ టూల్స్ & సెక్యూరిటీ",
+                badge_dev: "డెవలప్‌మెంట్‌లో ఉంది", badge_research: "పరిశోధన", badge_hold: "హోల్డ్‌లో ఉంది", badge_jazzy: "ROS 2 Jazzy", badge_vid: "v0.2.0 • యాక్టివ్", badge_tarka: "ఓపెన్ సోర్స్", badge_ocr: "ఓపెన్ సోర్స్", badge_proto: "ROS 2 + BLE", badge_zephyr: "Zephyr RTOS",
                 proj_vid_desc: "వెరిఫికేషన్-ఆధారిత రూటింగ్, రియల్ PTY టెర్మినల్ ఎగ్జిక్యూషన్ మరియు 15+ LLM ప్రొవైడర్లతో కూడిన అటానమస్ కోడింగ్ అసిస్టెంట్.",
                 proj_tarka_desc: "భారతీయ తర్కశాస్త్రం స్ఫూర్తితో రూపొందించబడిన డయాగ్నస్టిక్ కంపైలర్; ఏదైనా C/C++ ప్రోగ్రామ్‌లో ఆప్టిమైజేషన్ లోపాలు, మెమరీ బగ్స్ మరియు అన్‌డిఫైన్డ్ బిహేవియర్‌ను గుర్తించే లాజికల్ టూల్.",
                 proj_ocr_desc: "చిత్రాల నుండి సంక్లిష్టమైన తెలుగు మరియు జపనీస్ అక్షరాలను గుర్తించి, అనువదించే బహుభాషా న్యూరల్ OCR అప్లికేషన్.",
@@ -817,6 +879,8 @@
                 proj_mcap_desc: "కదలికల డేటాను సేకరించేందుకు AI (MCP) ఉపయోగించి ROS2 MCAP ఫైల్స్ విశ్లేషణ.",
                 proj_patrol_desc: "అల్ట్రాసోనిక్, ToF LiDAR అబ్స్టాకిల్ అవాయిడెన్స్, C++ V4L2 లైవ్ వీడియో, MQTT పై BLE హెల్త్ టెలిమెట్రీ (SpO2/BP) మరియు ROS 2 TF2 ట్రాకింగ్ కలిగిన హోమ్ పెట్రోల్ రోబోట్.",
                 proj_dispenser_desc: "ESP32 Zephyr RTOS ఆధారిత సురక్షిత మెడిసిన్ కంపార్ట్‌మెంట్: స్టెప్పర్ గ్లైడ్, MOSFET 12V సోలినాయిడ్ లాక్, బయోమెట్రిక్/RFID యాక్సెస్ మరియు INA219 పవర్ మానిటరింగ్.",
+                proj_ids_desc: "ROS 2 Jazzy కోసం C++17 ఇంట్రూజన్ డిటెక్షన్ సిస్టమ్ (IDS): DoS, LiDAR స్పూఫింగ్, రోగ్ నోడ్ దాడులను గుర్తించి సేఫ్-స్టాప్, mlpack అనలిటిక్స్ మరియు WebSocket SOC డ్యాష్‌బోర్డ్ అందిస్తుంది.",
+                proj_goodix_desc: "Goodix GXFP501C (ACPI GDIX51C0) ఫింగర్‌ప్రింట్ సెన్సార్ కోసం Linux SPI డ్రైవర్ రివర్స్-ఇంజనీరింగ్; వెండర్ డాక్యుమెంటేషన్ లేకపోవడం వల్ల ప్రస్తుతం హోల్డ్‌లో ఉంది.",
                 proj_all: "gh repo list YamaNarendraReddy --public",
                 contact_title_1: "కనెక్షన్‌ను", contact_title_2: "ప్రారంభించండి", contact_seeking: "> రోబోటిక్స్, ఫిజికల్ AI మరియు ఎడ్జ్ ఆర్కిటెక్చర్‌లో కలిసి పనిచేయడానికి నేను ఆసక్తిగా ఉన్నాను.",
                 contact_rights: "&copy; 2026 యమ నరేంద్ర రెడ్డి (Indra). సర్వ హక్కులు ప్రత్యేకించబడినవి.", contact_status: "సిస్టమ్ స్టేటస్:", contact_online: "ఆన్‌లైన్",
@@ -837,8 +901,8 @@
                 stack_cat_1: "プログラミング＆システム", stack_cat_2: "機械学習 (ML)", stack_cat_3: "ハードウェア＆ロボティクス", stack_cat_4: "プロトコル＆ツール",
                 proj_title_1: "エンジニアリング", proj_title_2: "ワークベンチ",
                 proj_subtitle: "独自開発OS、診断コンパイラ、ロボティクスアーキテクチャ、およびセキュリティ検証済みソフトウェア。",
-                filter_all: "全システム (8)", filter_systems: "システム＆コンパイラ", filter_robotics: "フィジカルAI＆ロボティクス", filter_tools: "開発ツール＆セキュリティ",
-                badge_dev: "開発中", badge_research: "研究開発", badge_vid: "v0.2.0 • 公開中", badge_tarka: "オープンソース", badge_ocr: "オープンソース", badge_proto: "ROS 2 + BLE", badge_zephyr: "Zephyr RTOS",
+                filter_all: "全システム (10)", filter_systems: "システム＆コンパイラ", filter_robotics: "フィジカルAI＆ロボティクス", filter_tools: "開発ツール＆セキュリティ",
+                badge_dev: "開発中", badge_research: "研究開発", badge_hold: "保留中", badge_jazzy: "ROS 2 Jazzy", badge_vid: "v0.2.0 • 公開中", badge_tarka: "オープンソース", badge_ocr: "オープンソース", badge_proto: "ROS 2 + BLE", badge_zephyr: "Zephyr RTOS",
                 proj_vid_desc: "検証駆動型ルーティング、リアル対話型PTYシェル実行、15以上のLLMプロバイダーを統合した自律型コーディングアシスタント。",
                 proj_tarka_desc: "インド論理学（タルカ・シャーストラ）にちなんで名付けられた、あらゆるC/C++プログラムの最適化バグ・メモリバグ・未定義動作を検出する論理的診断コンパイラ。",
                 proj_ocr_desc: "画像からテルグ文字と日本語（漢字・仮名）を高精度に抽出し相互翻訳するマルチリンガルOCRシステム。",
@@ -847,6 +911,8 @@
                 proj_mcap_desc: "AI (MCP) を用いたROS2 MCAPファイルの高度な解析により、ロボット操作のキネマティクスデータを抽出。",
                 proj_patrol_desc: "超音波・ToF LiDAR障害物回避、C++ V4L2ライブ映像配信、MQTT経由のBLEヘルス計測（SpO2/血圧）、ROS 2 TF2空間追跡を統合した自律巡回ロボット。",
                 proj_dispenser_desc: "ESP32 Zephyr RTOS搭載の高齢者見守り用スマート投薬ボックス。ステッピング駆動・12Vソレノイド錠・生体/RFID認証・INA219電源監視・MQTTスマートプラグ連携を実装。",
+                proj_ids_desc: "ROS 2 Jazzy向けC++17侵入検知システム(IDS)。DoS・LiDARスプーフィング・不正ノード乗っ取りを検知し、Safe-Stop制御・mlpack解析・RViz2 3D警告・WebSocket SOCダッシュボードを提供。",
+                proj_goodix_desc: "Goodix GXFP501C (ACPI GDIX51C0) 指紋センサー用Linux SPIドライバのリバースエンジニアリング。ベンダー技術資料の不足により現在保留中。",
                 proj_all: "gh repo list YamaNarendraReddy --public",
                 contact_title_1: "コネクションを", contact_title_2: "確立する", contact_seeking: "> ロボティクス、フィジカルAI、エッジアーキテクチャ分野での共同プロジェクトを募集しています。",
                 contact_rights: "&copy; 2026 Yama Narendra Reddy (Indra). All rights reserved.", contact_status: "システムステータス:", contact_online: "オンライン",
