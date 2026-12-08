@@ -227,24 +227,24 @@
             </div>
           </article>
 
-          <!-- 2. ROS 2 Jazzy IDS -->
-          <article class="card project-card" data-category="robotics systems tools">
+          <!-- 2. Kore-IDS -->
+          <article class="card card-featured project-card" data-category="systems robotics tools">
             <div class="card-top">
-              <h3 class="card-title">ROS 2 Jazzy IDS</h3>
-              <span class="pill pill-crimson" data-i18n="badge_jazzy">ROS 2 Jazzy</span>
+              <h3 class="card-title">Kore-IDS</h3>
+              <span class="pill pill-crimson" data-i18n="badge_ids">Baremetal C++20</span>
             </div>
             <p class="card-desc" data-i18n="proj_ids_desc">
-              Multi-tiered C++17 Intrusion Detection System for ROS 2 robots: detects DoS, LiDAR spoofing, and rogue node hijacking with Safe-Stop mitigation, mlpack analytics, 3D RViz2 markers, and a WebSocket SOC dashboard.
+              Deterministic zero-heap baremetal Intrusion Detection &amp; Safe-Stop System for RPi3 AArch64 MMIO and ESP32/ESP32-S3 (0.071 us latency, Kalman χ² + CUSUM, CAN/TWAI Guard, COBS+HMAC-SHA256), with Linux edge and ROS 2 Jazzy bridges.
             </p>
             <div class="tag-row">
-              <span class="tag">ROS 2 Jazzy</span>
-              <span class="tag">C++17</span>
-              <span class="tag">mlpack</span>
-              <span class="tag">RViz2</span>
+              <span class="tag">Zero-Heap C++20</span>
+              <span class="tag">RPi3 Baremetal</span>
+              <span class="tag">ESP32 / TWAI</span>
+              <span class="tag">ROS 2 / SROS2</span>
             </div>
             <div class="card-foot">
-              <span>Robotics Security</span>
-              <a href="https://github.com/YamaNarendraReddy/ros2-jazzy-ids" target="_blank" rel="noopener noreferrer" class="card-link">GitHub &nearr;</a>
+              <span>Baremetal Cyber-Physical IDS</span>
+              <a href="https://github.com/YamaNarendraReddy/kore-ids" target="_blank" rel="noopener noreferrer" class="card-link">GitHub &nearr;</a>
             </div>
           </article>
 
@@ -556,7 +556,7 @@
         filter_robotics: "Robotics & Physical AI",
         filter_tools: "Developer Tools & Vision",
         badge_shipped: "Hardware Tested",
-        badge_jazzy: "ROS 2 Jazzy",
+        badge_ids: "Baremetal C++20",
         badge_proto: "ROS 2 + BLE",
         badge_zephyr: "Zephyr RTOS",
         badge_active: "Active",
@@ -566,7 +566,7 @@
         badge_dev: "Architecture",
         badge_hold: "On Hold",
         proj_koraos_desc: "From-scratch headless arm64 Linux distribution (Mainline 6.18.67 LTS, Ubuntu 24.04 userland, BusyBox init) with C++17 korad GNOME-style glass desktop, ttyd, safe gpiod header control, and /boot/kora.conf provisioning.",
-        proj_ids_desc: "Multi-tiered C++17 Intrusion Detection System for ROS 2 robots: detects DoS, LiDAR spoofing, and rogue node hijacking with Safe-Stop mitigation, mlpack analytics, 3D RViz2 markers, and a WebSocket SOC dashboard.",
+        proj_ids_desc: "Deterministic zero-heap baremetal Intrusion Detection & Safe-Stop System for RPi3 AArch64 MMIO and ESP32/ESP32-S3 (0.071 us latency, Kalman χ² + CUSUM, CAN/TWAI Guard, COBS+HMAC-SHA256), with Linux edge and ROS 2 Jazzy bridges.",
         proj_patrol_desc: "Domestic patrol robot fusing ultrasonic and ToF LiDAR obstacle avoidance with C++ V4L2 video streaming, BLE GATT health telemetry (SpO2/BP) over MQTT, and ROS 2 TF2 spatial tracking.",
         proj_dispenser_desc: "ESP32 Zephyr RTOS elder-care medication unit featuring stepper glide, MOSFET 12V solenoid lock, biometric/RFID authentication, INA219 anti-lockout power guard, and MQTT smart-plug automation.",
         proj_vid_desc: "Autonomous multi-model coding assistant with verification-driven routing, real interactive PTY shell execution, and 15+ LLM providers for terminal workflows.",
@@ -590,7 +590,7 @@
         contact_status: "System Status: <strong style=\"color:var(--emerald);font-weight:600;\">Online</strong>",
         phrases: [
           "KoraOS — Mainline Linux 6.18.67 arm64 + korad C++17 Web Desktop",
-          "ROS 2 Jazzy IDS — C++17 Safe-Stop Threat Mitigation",
+          "Kore-IDS — Zero-Heap Baremetal Safe-Stop IDS (10.5M fps)",
           "Zephyr RTOS & Deterministic Embedded Actuation",
           "Sim-to-Real Dexterous Manipulation & Edge Vision",
           "Hardware-Software Systems for Robotics Engineering in Japan"
@@ -628,7 +628,7 @@
         filter_robotics: "ロボティクス・フィジカルAI",
         filter_tools: "開発ツール・画像認識",
         badge_shipped: "実機検証済",
-        badge_jazzy: "ROS 2 Jazzy",
+        badge_ids: "ベアメタル C++20",
         badge_proto: "ROS 2 + BLE",
         badge_zephyr: "Zephyr RTOS",
         badge_active: "公開・稼働中",
@@ -638,7 +638,7 @@
         badge_dev: "設計研究",
         badge_hold: "保留中",
         proj_koraos_desc: "Linux 6.18.67 LTS、Ubuntu 24.04ルートFS、BusyBox initによる組込み向けヘッドレスarm64 Linux。C++17製koradによるGNOME風Webデスクトップ、ttyd、安全なgpiodピン制御を搭載。",
-        proj_ids_desc: "ROS 2 Jazzyロボット向け多層C++17侵入検知システム(IDS)。DoS、LiDARスプーフィング、不正ノード乗っ取りを検知し、Safe-Stop制御・mlpack解析・RViz2可視化・SOCダッシュボードを提供。",
+        proj_ids_desc: "RPi3 AArch64 MMIOおよびESP32/ESP32-S3向け決定論的・ゼロヒープ ベアメタル侵入検知＆セーフストップシステム（平均0.071 us、カルマンχ²+CUSUM、CAN/TWAIガード、HMAC-SHA256チェーン監査、Linux/ROS 2ブリッジ統合）。",
         proj_patrol_desc: "超音波・ToF LiDAR障害物回避、C++ V4L2映像配信、MQTT経由BLE生体計測、ROS 2 TF2空間追跡を統合した見守り巡回ロボット。",
         proj_dispenser_desc: "ESP32 + Zephyr RTOSベースのスマート投薬ボックス。ステッピング駆動、MOSFET 12Vソレノイド錠、RFID認証、INA219電源保護を実装。",
         proj_vid_desc: "検証駆動型ルーティングと対話型PTYシェルを備えた自律マルチモデルCLIコーディング支援ツール。",
@@ -662,7 +662,7 @@
         contact_status: "ステータス: <strong style=\"color:var(--emerald);font-weight:600;\">稼働中</strong>",
         phrases: [
           "KoraOS — Mainline Linux 6.18.67 arm64 + korad C++17 Web環境",
-          "ROS 2 Jazzy IDS — C++17によるロボット安全停止制御",
+          "Kore-IDS — ゼロヒープ・ベアメタル安全停止IDS (10.5M fps)",
           "Zephyr RTOS &amp; 高信頼組込みファームウェア設計",
           "Sim-to-Real ロボットハンド操作・エッジビジョン",
           "日本の組込み・ロボティクス標準を目指したシステム開発"
@@ -700,7 +700,7 @@
         filter_robotics: "రోబోటిక్స్ & ఫిజికల్ AI",
         filter_tools: "టూల్స్ & విజన్",
         badge_shipped: "హార్డ్‌వేర్ టెస్టెడ్",
-        badge_jazzy: "ROS 2 Jazzy",
+        badge_ids: "బేర్‌మెటల్ C++20",
         badge_proto: "ROS 2 + BLE",
         badge_zephyr: "Zephyr RTOS",
         badge_active: "యాక్టివ్",
@@ -710,7 +710,7 @@
         badge_dev: "ఆర్కిటెక్చర్",
         badge_hold: "హోల్డ్‌లో",
         proj_koraos_desc: "Linux 6.18.67 LTS, Ubuntu 24.04 యూజర్‌ల్యాండ్, BusyBox init తో రూపొందించిన హెడ్‌లెస్ arm64 Linux; C++17 korad GNOME గ్లాస్ వెబ్ డెస్క్‌టాప్ మరియు సురక్షిత gpiod కంట్రోల్‌తో.",
-        proj_ids_desc: "ROS 2 Jazzy రోబోట్ల కోసం C++17 ఇంట్రూజన్ డిటెక్షన్ సిస్టమ్ (IDS): DoS, LiDAR స్పూఫింగ్ దాడులను గుర్తించి సేఫ్-స్టాప్, mlpack అనలిటిక్స్ మరియు WebSocket SOC డ్యాష్‌బోర్డ్ అందిస్తుంది.",
+        proj_ids_desc: "RPi3 AArch64 MMIO మరియు ESP32/ESP32-S3 కోసం జీరో-హీప్ బేర్‌మెటల్ ఇంట్రూజన్ డిటెక్షన్ & సేఫ్-స్టాప్ సిస్టమ్ (0.071 us లాటెన్సీ, కల్మాన్ χ²+CUSUM, CAN/TWAI గార్డ్, HMAC-SHA256 ఆడిట్, Linux/ROS 2 బ్రిడ్జ్‌లతో).",
         proj_patrol_desc: "అల్ట్రాసోనిక్, ToF LiDAR అవరోధ గుర్తింపు, C++ V4L2 వీడియో, BLE హెల్త్ టెలిమెట్రీ మరియు ROS 2 TF2 ట్రాకింగ్‌తో కూడిన హోమ్ పెట్రోల్ రోబోట్.",
         proj_dispenser_desc: "ESP32 Zephyr RTOS స్మార్ట్ మెడిసిన్ కంపార్ట్‌మెంట్: స్టెప్పర్ గ్లైడ్, MOSFET సోలినాయిడ్ లాక్, RFID యాక్సెస్, INA219 పవర్ గార్డ్ మరియు MQTT ఆటోమేషన్.",
         proj_vid_desc: "వెరిఫికేషన్-ఆధారిత రూటింగ్ మరియు PTY టెర్మినల్ ఎగ్జిక్యూషన్‌తో కూడిన అటానమస్ CLI కోడింగ్ అసిస్టెంట్.",
@@ -734,7 +734,7 @@
         contact_status: "సిస్టమ్ స్టేటస్: <strong style=\"color:var(--emerald);font-weight:600;\">ఆన్‌లైన్</strong>",
         phrases: [
           "KoraOS — Mainline Linux 6.18.67 arm64 + korad C++17 Web డెస్క్‌టాప్",
-          "ROS 2 Jazzy IDS — C++17 సేఫ్-స్టాప్ సెక్యూరిటీ",
+          "Kore-IDS — జీరో-హీప్ బేర్‌మెటల్ సేఫ్-స్టాప్ IDS (10.5M fps)",
           "Zephyr RTOS &amp; రియల్-టైమ్ ఎంబెడెడ్ సిస్టమ్స్",
           "Sim-to-Real రోబోట్ మేనిప్యులేషన్ &amp; ఎడ్జ్ విజన్",
           "జపాన్ రోబోటిక్స్ &amp; ఎంబెడెడ్ సిస్టమ్స్ లక్ష్యంగా ఇంజనీరింగ్"
