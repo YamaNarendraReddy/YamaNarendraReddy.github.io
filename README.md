@@ -1,14 +1,19 @@
-# 🌐 Personal Portfolio Website
+# Yama Narendra Reddy (Indra) — Portfolio
 
-This repository contains the source code for my personal portfolio website, serving as a central hub for my projects and research in **Physical AI, Robotics, IoT, and Edge Computing**.
+Static portfolio website hosted on GitHub Pages at [yamanarendrareddy.github.io](https://yamanarendrareddy.github.io), featuring:
 
-### 🔗 Live Site
-**[Visit my portfolio here](https://Yamanarendrareddy.github.io)**
+- **Main Portfolio (`/`)**: Clean dark engineering editorial interface with the **Indra** crest, trilingual support (**English / 日本語 / తెలుగు**), technical architecture stack, and selected robotics, RTOS, OS, and compiler systems.
+- **KoraOS Dedicated Page (`/KoraOS`)**: Architectural documentation, zero-initramfs boot flow, `/boot/kora.conf` Wi-Fi provisioning templates, and Raspberry Pi 3B verification for KoraOS (`GPL-2.0-only`).
 
-### 🛠️ Built With
-*   **HTML5 & CSS3** (Custom dark-theme styling with neon accents)
-*   **Vanilla JavaScript** (For the interactive node-network background and terminal typing effects)
-*   **Hosted on:** GitHub Pages
+## Structure
 
----
-*Designed to reflect the intersection of software intelligence and physical hardware.*
+```text
+.
+├── assets/style.css              # Shared obsidian/crimson/gold editorial design system
+├── index.html                    # Main trilingual portfolio page
+├── KoraOS/
+│   ├── index.html                # Dedicated yamanarendrareddy.github.io/KoraOS page
+│   └── SSH_login_success.png     # Raspberry Pi 3B hardware verification capture
+├── logo.png                      # Indra emblem
+└── .nojekyll                     # Direct static serving on GitHub Pages
+```

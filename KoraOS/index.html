@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KoraOS — Minimal Headless aarch64 Linux | Indra</title>
+  <meta name="description" content="KoraOS architecture, boot flow, /boot/kora.conf headless provisioning guide, C++17 korad Web Desktop, and GPL-2.0-only reproducible ARM64 build.">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="../" class="brand">
+          <span class="brand-mark"><img src="../logo.png" alt="Indra crest"></span>
+          <span><span class="brand-caret">&gt;</span>Indra<span style="color:var(--crimson)">_</span></span>
+        </a>
+        <span class="status-chip"><span class="status-dot"></span><span>KoraOS · GPL-2.0-only</span></span>
+      </div>
+
+      <nav class="nav-links" aria-label="KoraOS Sections">
+        <a href="#overview" data-i18n="nav_overview">Overview</a>
+        <a href="#download" data-i18n="nav_download">Download</a>
+        <a href="#boot-flow" data-i18n="nav_boot">Boot Flow</a>
+        <a href="#wifi-config" data-i18n="nav_wifi">Wi-Fi Setup</a>
+        <a href="#engineering" data-i18n="nav_eng">Engineering</a>
+        <a href="#build" data-i18n="nav_build">Build</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../" class="btn" style="padding:6px 12px;font-size:12px;" data-i18n="back_home">&larr; Portfolio</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" onclick="setLanguage('ja')">日本語</button>
+        </div>
+        <button type="button" class="mobile-toggle" id="mobile-menu-btn" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-menu">
+      <div class="container">
+        <div class="mobile-drawer-links">
+          <a href="../" onclick="closeMobileMenu()" data-i18n="back_home">&larr; Portfolio</a>
+          <a href="#overview" onclick="closeMobileMenu()" data-i18n="nav_overview">Overview</a>
+          <a href="#download" onclick="closeMobileMenu()" data-i18n="nav_download">Download</a>
+          <a href="#boot-flow" onclick="closeMobileMenu()" data-i18n="nav_boot">Boot Flow</a>
+          <a href="#wifi-config" onclick="closeMobileMenu()" data-i18n="nav_wifi">Wi-Fi Setup</a>
+          <a href="#engineering" onclick="closeMobileMenu()" data-i18n="nav_eng">Engineering</a>
+          <a href="#build" onclick="closeMobileMenu()" data-i18n="nav_build">Build</a>
+        </div>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="ja" onclick="setLanguage('ja')">日本語</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="overview">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid hero-grid-split">
+        <div>
+          <div class="eyebrow">CUSTOM EMBEDDED LINUX · AARCH64 · GPL-2.0-ONLY</div>
+          <h1 class="hero-title">KoraOS</h1>
+          <p class="hero-quote" data-i18n="hero_quote">
+            A lean, reproducible 64-bit Linux image built from scratch for Raspberry Pi, UEFI VMs, and U-Boot robotics SBCs.
+          </p>
+          <p class="hero-desc" data-i18n="hero_desc">
+            No desktop X11/Wayland overhead, no systemd, no docs/locale bloat. Just mainline Linux 6.18.67 LTS, Ubuntu 24.04 arm64 glibc userland (ROS 2 Jazzy ABI-compatible), BusyBox init + mdev hotplug, and a ~230 KB C++17 Web Desktop daemon (korad) serving telemetry, Web Terminal, File Manager, Audio, and non-destructive 40-pin GPIO controls.
+          </p>
+
+          <div class="spotlight-meta" style="margin-bottom:24px;">
+            <span class="pill pill-emerald">RPi 3B Hardware Verified</span>
+            <span class="pill pill-crimson">QEMU UEFI Verified</span>
+            <span class="pill">1,570 arm64 DTBs</span>
+            <span class="pill">2.8 GB Hybrid Image</span>
+          </div>
+
+          <div class="btn-row">
+            <a href="https://github.com/YamaNarendraReddy/KoraOS/releases/download/v1.0.0/kora-arm64.img.xz"
+               download="kora-arm64.img.xz"
+               onclick="showDownloadNote(this.href, 'hero-dl-status')"
+               class="btn btn-primary" data-i18n="cta_download">
+              Download kora-arm64.img.xz (114 MiB)
+            </a>
+            <a href="#wifi-config" class="btn" data-i18n="cta_wifi">Configure /boot/kora.conf</a>
+            <a href="https://github.com/YamaNarendraReddy/KoraOS" target="_blank" rel="noopener noreferrer" class="btn">Source on GitHub &nearr;</a>
+          </div>
+          <p id="hero-dl-status" style="display:none;margin:12px 0 0;font-family:var(--font-mono);font-size:12px;color:var(--emerald);"></p>
+        </div>
+
+        <div class="spotlight-shot">
+          <div class="spotlight-shot-bar">
+            <span>ssh root@kora.local — Raspberry Pi 3B</span>
+            <span style="color:var(--emerald);">Linux 6.18.67-kora</span>
+          </div>
+          <img src="SSH_login_success.png" alt="KoraOS interactive SSH login session on Raspberry Pi 3B">
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Download -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="dl_kicker">Release v1.0.0</div>
+            <h2 class="section-title" data-i18n="dl_title">Download KoraOS Image Directly</h2>
+            <p class="section-sub" data-i18n="dl_sub">
+              Served straight from release assets without leaving this page. Flash the <code>.img.xz</code> directly using Raspberry Pi Imager (<em>Use custom</em>) or decompress and write with <code>dd</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="spotlight">
+          <div>
+            <div class="spotlight-meta">
+              <span class="pill pill-emerald">v1.0.0</span>
+              <span class="pill">kora-arm64.img.xz (114 MiB &rarr; 2.8 GiB)</span>
+              <span class="pill pill-crimson">arm64 Multi-SBC</span>
+            </div>
+            <p class="card-desc" style="margin-bottom:16px;" data-i18n="dl_desc">
+              Includes Mainline Kernel <code>6.18.67-kora</code>, hybrid FAT32 boot (Pi 3/4/5 firmware + UEFI <code>BOOTAA64.EFI</code> + U-Boot <code>extlinux.conf</code> + 1,570 DTBs), and Ubuntu 24.04 <code>arm64</code> first-stage rootfs with <code>korad</code>, <code>ttyd</code>, <code>apt</code>, <code>sudo</code>, <code>nano</code>, <code>gpiod</code>, and <code>alsa-utils</code>.
+            </p>
+            <div class="btn-row" style="margin-bottom:14px;">
+              <a href="https://github.com/YamaNarendraReddy/KoraOS/releases/download/v1.0.0/kora-arm64.img.xz"
+                 download="kora-arm64.img.xz"
+                 onclick="showDownloadNote(this.href, 'card-dl-status')"
+                 class="btn btn-primary" data-i18n="dl_btn">
+                Download kora-arm64.img.xz (114 MiB)
+              </a>
+              <a href="https://github.com/YamaNarendraReddy/KoraOS/releases/download/v1.0.0/SHA256SUMS"
+                 download="SHA256SUMS"
+                 onclick="showDownloadNote(this.href, 'card-dl-status')"
+                 class="btn">
+                SHA256SUMS
+              </a>
+            </div>
+            <p id="card-dl-status" style="display:none;margin:0;font-family:var(--font-mono);font-size:12px;color:var(--emerald);"></p>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span>Verify Checksum &amp; Flash to microSD</span>
+              <button type="button" class="copy-btn" onclick="copyPanel('dl-flash-code', this)">Copy</button>
+            </div>
+            <pre class="code-body" id="dl-flash-code"># Verify integrity against release checksum:
+sha256sum -c SHA256SUMS
+# Expected: 3aa8a5f251a34758ac994dd2a09f2717...
+
+# Flash directly from .img.xz (or use Raspberry Pi Imager):
+xzcat kora-arm64.img.xz | sudo dd of=/dev/sdX \
+  bs=4M status=progress iflag=fullblock conv=fsync</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- System Architecture Table -->
+    <section class="section section-elevated">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="spec_kicker">System Composition</div>
+            <h2 class="section-title" data-i18n="spec_title">What Ships in the Image</h2>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="tbl_layer">Subsystem</th>
+                <th data-i18n="tbl_impl">Implementation</th>
+                <th data-i18n="tbl_purpose">Role &amp; Engineering Choice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kernel</strong></td>
+                <td><code>Linux 6.18.67-kora</code> (arm64)</td>
+                <td data-i18n="tbl_kern">Multi-platform <code>defconfig</code> + <code>kora.config</code>; storage/MMC/PCIe/NVMe/USB/EFI/GPIO built-in (zero initramfs), stripped 1,160 modules</td>
+              </tr>
+              <tr>
+                <td><strong>Boot</strong></td>
+                <td><code>BOOT</code> (256 MiB FAT32 / ESP)</td>
+                <td data-i18n="tbl_boot">Hybrid MBR+GPT: Raspberry Pi firmware (<code>start.elf</code>/<code>start_cd.elf</code>/<code>start4.elf</code>), UEFI <code>BOOTAA64.EFI</code> (<code>systemd-boot</code>), U-Boot <code>extlinux.conf</code> + 1,570 DTBs</td>
+              </tr>
+              <tr>
+                <td><strong>Userland</strong></td>
+                <td>Ubuntu 24.04 <code>noble</code> arm64 + BusyBox init</td>
+                <td data-i18n="tbl_user">Two-stage <code>debootstrap --foreign</code> matching ROS 2 Jazzy glibc, <code>mdev -d</code> USB hotplug (<code>usb0</code> tethering), dynamic active UART (<code>kora-console</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Web Desktop</strong></td>
+                <td><code>korad</code> (C++17) + <code>ttyd</code></td>
+                <td data-i18n="tbl_web">GNOME-inspired Liquid Glassmorphism UI on port 80: live SSE telemetry, GNOME Files-style browser, WebSocket terminal proxy, safe 40-pin <code>gpiod</code>, <code>alsa-utils</code></td>
+              </tr>
+              <tr>
+                <td><strong>Networking &amp; CLI</strong></td>
+                <td><code>dropbear</code> · <code>wpa_supplicant</code> · <code>avahi</code></td>
+                <td data-i18n="tbl_cli">SFTP support, <code>kora.local</code> mDNS, <code>kora-wifi-watch</code> keep-awake daemon, plus <code>apt</code>, <code>sudo</code>, <code>nano</code>, <code>curl</code>, <code>htop</code>, <code>i2c-tools</code>, <code>usbutils</code>, <code>kora-install-ros2</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boot Pipeline -->
+    <section id="boot-flow" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="boot_kicker">Deterministic Startup</div>
+            <h2 class="section-title" data-i18n="boot_title">5-Stage Zero-Initramfs Boot Flow</h2>
+          </div>
+        </div>
+
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-num">01 // FIRMWARE</div>
+            <div class="flow-title">Pi / UEFI / U-Boot</div>
+            <p class="flow-desc" data-i18n="flow_1">Selects <code>bcm*.dtb</code>, ACPI/FDT via <code>BOOTAA64.EFI</code>, or <code>extlinux.conf</code> to load <code>kernel8.img</code>.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">02 // KERNEL</div>
+            <div class="flow-title">PARTUUID Mount</div>
+            <p class="flow-desc" data-i18n="flow_2">Mounts ext4 root directly by <code>PARTUUID=4b4f5241-02</code> without an initramfs across MMC, NVMe, or virtio.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">03 // EARLY INIT</div>
+            <div class="flow-title">rcS &amp; Second Stage</div>
+            <p class="flow-desc" data-i18n="flow_3">Sets ACT LED to <code>heartbeat</code>, restores mounts after first-boot <code>debootstrap --second-stage</code>, coldplugs modules.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">04 // PROVISION</div>
+            <div class="flow-title">kora-config &amp; Net</div>
+            <p class="flow-desc" data-i18n="flow_4">Applies <code>/boot/kora.conf</code> on every boot cleanly (no <code>eval</code>), brings up Wi-Fi, wired carrier DHCP, and <code>usb0</code> hotplug.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">05 // READY</div>
+            <div class="flow-title">kora.local &amp; korad</div>
+            <p class="flow-desc" data-i18n="flow_5">Starts <code>dbus</code>, <code>avahi-daemon</code>, <code>dropbear</code>, <code>ttyd</code>, and <code>korad</code> (:80), then switches ACT LED to <code>solid ON</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wi-Fi & Headless Configuration Guide -->
+    <section id="wifi-config" class="section section-elevated">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="wifi_kicker">Headless Provisioning</div>
+            <h2 class="section-title" data-i18n="wifi_title">Configuring Wi-Fi &amp; Settings via /boot/kora.conf</h2>
+            <p class="section-sub" data-i18n="wifi_sub">
+              Before ejecting the flashed SD card (on Linux, Windows, or macOS), open the FAT32 <code>BOOT</code> drive and edit <code>kora.conf</code>. On every boot, settings re-apply without reflashing.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Configuration templates">
+          <button type="button" class="filter-btn active" onclick="showConfTab('wpa', this)">WPA2 / WPA3 Wi-Fi</button>
+          <button type="button" class="filter-btn" onclick="showConfTab('open', this)">Open Wi-Fi (No Password)</button>
+          <button type="button" class="filter-btn" onclick="showConfTab('static', this)">Static IP + SSH Key</button>
+          <button type="button" class="filter-btn" onclick="showConfTab('ssh-edit', this)">Edit on Running Pi</button>
+        </div>
+
+        <div class="cards-grid-2">
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span id="conf-filename">BOOT:/kora.conf — WPA2 / WPA3</span>
+              <button type="button" class="copy-btn" onclick="copyPanel('conf-code', this)">Copy</button>
+            </div>
+            <pre class="code-body" id="conf-code">HOSTNAME=kora
+ROOT_PASSWORD=kora
+
+WIFI_SSID=MyNetworkName
+WIFI_AUTH=wpa
+WIFI_PASSWORD=MySecretPassword
+WIFI_COUNTRY=IN
+WIFI_MODE=dhcp
+
+WEB_ENABLED=1
+WEB_PORT=80
+WEB_PIN=kora</pre>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px;" data-i18n="wifi_notes_title">Key Configuration Notes</h3>
+            <ul class="stack-list">
+              <li data-i18n="wifi_note_1"><strong>Country code (<code>WIFI_COUNTRY</code>):</strong> Always set your ISO code (<code>IN</code>, <code>US</code>, <code>JP</code>, <code>GB</code>) so <code>cfg80211</code>/<code>wpa_supplicant</code> enables regulatory channels.</li>
+              <li data-i18n="wifi_note_2"><strong>Safe parsing:</strong> <code>kora-config</code> parses <code>KEY=value</code> lines without shell <code>eval</code>, so spaces and symbols in passphrases work cleanly.</li>
+              <li data-i18n="wifi_note_3"><strong>First boot timing:</strong> Wait 2–5 minutes while the ACT LED blinks <code>heartbeat</code>; once packages finish configuring it turns <code>solid ON</code>.</li>
+              <li data-i18n="wifi_note_4"><strong>Android Termux note:</strong> Termux Bionic DNS does not resolve <code>.local</code> mDNS names; connect via IP (<code>ssh root@&lt;pi-ip&gt;</code>) or map <code>Host kora</code> in <code>~/.ssh/config</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Deep Dive -->
+    <section id="engineering" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="eng_kicker">Root-Cause Engineering</div>
+            <h2 class="section-title" data-i18n="eng_title">Real Hardware &amp; Systems Problems Solved</h2>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">Safe RPi GPIO vs. SDIO Wi-Fi</h3>
+              <span class="pill pill-crimson">pinctrl-bcm2835</span>
+            </div>
+            <p class="card-desc" data-i18n="eng_gpio">
+              On Raspberry Pi, calling <code>gpioget</code> calls <code>bcm2835_gpio_direction_input()</code> and overwrites hardware <code>ALT</code> pinmux modes. Auto-polling lines <code>0..55</code> knocked SDIO Wi-Fi (<code>GPIO34–39</code>) offline. <code>korad</code> now parses <code>gpioinfo</code> passively and blocks internal pins (<code>&ge;28</code> and <code>raspberrypi-exp*</code>).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">Firmware Symlink &amp; Power Save</h3>
+              <span class="pill">brcmfmac</span>
+            </div>
+            <p class="card-desc" data-i18n="eng_wifi">
+              Solved RPi 3B Wi-Fi drops caused by Git raw firmware symlinks during image build, enabled <code>brcmfmac.roamoff=1</code>, and added <code>kora-wifi-watch</code> to disable 802.11 power save and recover dropped links automatically.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3 class="card-title">First-Boot VFS &amp; Non-Blocking Net</h3>
+              <span class="pill pill-emerald">BusyBox init</span>
+            </div>
+            <p class="card-desc" data-i18n="eng_boot">
+              Restores <code>/proc</code>, <code>/sys</code>, <code>/dev/pts</code>, and <code>/dev/shm</code> after <code>debootstrap --second-stage</code> unmounts them on exit, and checks physical NIC carrier before running synchronous DHCP so headless Wi-Fi Pi 3 boards never stall boot.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Build & Verify -->
+    <section id="build" class="section section-elevated">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="build_kicker">Reproducible Build</div>
+            <h2 class="section-title" data-i18n="build_title">Build, Verify &amp; Emulate (Rootless Podman)</h2>
+            <p class="section-sub" data-i18n="build_sub">
+              Cross-compiled inside Ubuntu 24.04 rootless containers on x86_64 Linux with zero host <code>sudo</code> required. Licensed under <code>GPL-2.0-only</code> matching the Linux kernel.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid-2">
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span>Full Build &amp; Verification Pipeline</span>
+              <button type="button" class="copy-btn" onclick="copyPanel('build-cmds', this)">Copy</button>
+            </div>
+            <pre class="code-body" id="build-cmds"># 1. Build kernel, korad, rootfs, boot FAT, and hybrid disk image
+./scripts/build-all.sh
+
+# 2. Verify rootfs overlay, packages, DTBs, and ext4 image
+./scripts/verify-rootfs.sh && ./scripts/verify-image.sh
+
+# 3. Smoke-test full UEFI disk boot under QEMU aarch64
+./scripts/test-qemu.sh --uefi</pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-head">
+              <span>Flash to microSD &amp; Optional ROS 2 Jazzy</span>
+              <button type="button" class="copy-btn" onclick="copyPanel('flash-cmds', this)">Copy</button>
+            </div>
+            <pre class="code-body" id="flash-cmds"># Option A: Flash downloaded release (.img.xz)
+xzcat kora-arm64.img.xz | sudo dd of=/dev/sdX bs=4M status=progress iflag=fullblock conv=fsync
+
+# Option B: Flash local build (.img)
+sudo dd if=work/out/kora-arm64.img of=/dev/sdX bs=4M status=progress conv=fsync
+
+# On the booted Pi 3B/4/5 (via SSH or korad web terminal):
+kora-install-ros2
+source /opt/ros/jazzy/setup.bash</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>&copy; 2026 Yama Narendra Reddy (Indra) &middot; KoraOS (<code>GPL-2.0-only</code>)</span>
+        <span>
+          <a href="../" style="color:var(--gold);">&larr; Back to Main Portfolio</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const confTemplates = {
+      wpa: {
+        name: "BOOT:/kora.conf — WPA2 / WPA3",
+        body: `HOSTNAME=kora\nROOT_PASSWORD=kora\n\nWIFI_SSID=MyNetworkName\nWIFI_AUTH=wpa\nWIFI_PASSWORD=MySecretPassword\nWIFI_COUNTRY=IN\nWIFI_MODE=dhcp\n\nWEB_ENABLED=1\nWEB_PORT=80\nWEB_PIN=kora`
+      },
+      open: {
+        name: "BOOT:/kora.conf — Open Network (No Password)",
+        body: `HOSTNAME=kora\nROOT_PASSWORD=kora\n\nWIFI_SSID=OpenNetworkName\nWIFI_AUTH=open\nWIFI_PASSWORD=\nWIFI_COUNTRY=IN\nWIFI_MODE=dhcp\n\nWEB_ENABLED=1\nWEB_PORT=80\nWEB_PIN=kora`
+      },
+      static: {
+        name: "BOOT:/kora.conf — Static Wi-Fi IP + SSH Key",
+        body: `HOSTNAME=kora\nWIFI_SSID=MyNetworkName\nWIFI_AUTH=wpa\nWIFI_PASSWORD=MySecretPassword\nWIFI_COUNTRY=JP\nWIFI_MODE=static\nWIFI_IP=192.168.1.50/24\nWIFI_GATEWAY=192.168.1.1\n\nSSH_ENABLED=1\nSSH_PORT=22\nSSH_AUTHORIZED_KEY=ssh-ed25519 AAAA... you@host`
+      },
+      "ssh-edit": {
+        name: "On-Board SSH — Remount /boot, Edit & Reboot",
+        body: `# /boot is mounted read-only by default for FAT32 safety.\nsudo mount -o remount,rw /boot\nsudo nano /boot/kora.conf\nsudo mount -o remount,ro /boot\nsudo reboot`
+      }
+    };
+
+    function showConfTab(key, btnEl) {
+      const tpl = confTemplates[key];
+      if (!tpl) return;
+      document.getElementById('conf-filename').textContent = tpl.name;
+      document.getElementById('conf-code').textContent = tpl.body;
+      btnEl.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+    }
+
+    function copyPanel(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      });
+    }
+
+    function showDownloadNote(url, statusId) {
+      const box = document.getElementById(statusId);
+      if (box) {
+        const fname = url.split('/').pop();
+        box.textContent = 'Starting download (' + fname + ') — staying on this page.';
+        box.style.display = 'block';
+      }
+      return true;
+    }
+
+    const i18n = {
+      en: {
+        nav_overview: "Overview", nav_download: "Download", nav_boot: "Boot Flow", nav_wifi: "Wi-Fi Setup", nav_eng: "Engineering", nav_build: "Build", back_home: "← Portfolio",
+        hero_quote: "A lean, reproducible 64-bit Linux image built from scratch for Raspberry Pi, UEFI VMs, and U-Boot robotics SBCs.",
+        hero_desc: "No desktop X11/Wayland overhead, no systemd, no docs/locale bloat. Just mainline Linux 6.18.67 LTS, Ubuntu 24.04 arm64 glibc userland (ROS 2 Jazzy ABI-compatible), BusyBox init + mdev hotplug, and a ~230 KB C++17 Web Desktop daemon (korad) serving telemetry, Web Terminal, File Manager, Audio, and non-destructive 40-pin GPIO controls.",
+        cta_download: "Download kora-arm64.img.xz (114 MiB)", cta_wifi: "Configure /boot/kora.conf",
+        dl_kicker: "Release v1.0.0", dl_title: "Download KoraOS Image Directly",
+        dl_sub: "Served straight from release assets without leaving this page. Flash the <code>.img.xz</code> directly using Raspberry Pi Imager (<em>Use custom</em>) or decompress and write with <code>dd</code>.",
+        dl_desc: "Includes Mainline Kernel <code>6.18.67-kora</code>, hybrid FAT32 boot (Pi 3/4/5 firmware + UEFI <code>BOOTAA64.EFI</code> + U-Boot <code>extlinux.conf</code> + 1,570 DTBs), and Ubuntu 24.04 <code>arm64</code> first-stage rootfs with <code>korad</code>, <code>ttyd</code>, <code>apt</code>, <code>sudo</code>, <code>nano</code>, <code>gpiod</code>, and <code>alsa-utils</code>.",
+        dl_btn: "Download kora-arm64.img.xz (114 MiB)",
+        spec_kicker: "System Composition", spec_title: "What Ships in the Image",
+        tbl_layer: "Subsystem", tbl_impl: "Implementation", tbl_purpose: "Role & Engineering Choice",
+        boot_kicker: "Deterministic Startup", boot_title: "5-Stage Zero-Initramfs Boot Flow",
+        wifi_kicker: "Headless Provisioning", wifi_title: "Configuring Wi-Fi & Settings via /boot/kora.conf",
+        wifi_sub: "Before ejecting the flashed SD card (on Linux, Windows, or macOS), open the FAT32 <code>BOOT</code> drive and edit <code>kora.conf</code>. On every boot, settings re-apply without reflashing.",
+        eng_kicker: "Root-Cause Engineering", eng_title: "Real Hardware & Systems Problems Solved",
+        build_kicker: "Reproducible Build", build_title: "Build, Verify & Emulate (Rootless Podman)"
+      },
+      ja: {
+        nav_overview: "概要", nav_download: "ダウンロード", nav_boot: "起動フロー", nav_wifi: "Wi-Fi設定", nav_eng: "技術解説", nav_build: "ビルド", back_home: "← ポートフォリオ",
+        hero_quote: "Raspberry Pi、UEFI環境、U-Boot対応SBC向けにスクラッチ構築した再現可能な64bit軽量Linuxイメージ。",
+        hero_desc: "X11/Waylandやsystemdのオーバーヘッドを排し、Mainline Linux 6.18.67 LTS、Ubuntu 24.04 arm64（ROS 2 Jazzy ABI互換）、BusyBox init + mdevホットプラグ、約230 KBのC++17 Webデスクトップ（korad）で構成。ブラウザからテレメトリ、Webターミナル、ファイル管理、安全な40ピンGPIO操作が可能です。",
+        cta_download: "kora-arm64.img.xz をダウンロード (114 MiB)", cta_wifi: "/boot/kora.conf 設定方法",
+        dl_kicker: "リリース v1.0.0", dl_title: "KoraOS イメージの直接ダウンロード",
+        dl_sub: "このページから移動せずに直接ダウンロードできます。Raspberry Pi Imager（<em>カスタムイメージ</em>）なら <code>.img.xz</code> のまま書き込み可能です。",
+        dl_desc: "Mainlineカーネル <code>6.18.67-kora</code>、ハイブリッドFAT32ブート（Pi 3/4/5 + UEFI <code>BOOTAA64.EFI</code> + U-Boot + 1,570 DTB）、Ubuntu 24.04 <code>arm64</code> ルートFSを同梱しています。",
+        dl_btn: "kora-arm64.img.xz をダウンロード (114 MiB)",
+        spec_kicker: "システム構成", spec_title: "イメージ内部構成",
+        tbl_layer: "サブシステム", tbl_impl: "実装", tbl_purpose: "役割と設計判断",
+        boot_kicker: "決定論的起動シーケンス", boot_title: "initramfs不要の5段階ブートフロー",
+        wifi_kicker: "ヘッドレス初期設定", wifi_title: "/boot/kora.conf によるWi-Fi・詳細設定",
+        wifi_sub: "SDカード書き込み後、PC上でFAT32の<code>BOOT</code>領域にある<code>kora.conf</code>を編集するだけで、毎回の起動時にWi-Fi・SSH・Web PINが自動適用されます。",
+        eng_kicker: "実機トラブルシュートと設計改善", eng_title: "実機検証で解決した技術課題",
+        build_kicker: "再現可能ビルド", build_title: "Rootless Podman によるビルドとQEMU検証"
+      }
+    };
+
+    function setLanguage(lang) {
+      if (!i18n[lang]) return;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (i18n[lang][k] !== undefined) el.innerHTML = i18n[lang][k];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-menu');
+    function closeMobileMenu() { drawer.classList.remove('open'); }
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => drawer.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>
