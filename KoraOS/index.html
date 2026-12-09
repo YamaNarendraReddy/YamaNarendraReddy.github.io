@@ -3,8 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KoraOS — Minimal Headless aarch64 Linux | Indra</title>
-  <meta name="description" content="KoraOS architecture, boot flow, /boot/kora.conf headless provisioning guide, C++17 korad Web Desktop, and GPL-2.0-only reproducible ARM64 build.">
+  <title>KoraOS — Minimal Headless Raspberry Pi OS (aarch64 Linux 6.18 LTS) | Indra</title>
+  <meta name="description" content="KoraOS is a minimal headless 64-bit Raspberry Pi OS (RPiOS alternative) built from scratch on Mainline Linux 6.18.67 LTS and Ubuntu 24.04 arm64, running at 125 MB RAM on Raspberry Pi 3/4/5, UEFI, and U-Boot with the C++17 korad Web Desktop.">
+  <meta name="keywords" content="KoraOS, minimal Raspberry Pi OS, RPiOS 64-bit alternative, headless ARM64 Linux, Raspberry Pi 3 OS 125MB RAM, aarch64 Linux image, Linux 6.18 LTS Raspberry Pi, BusyBox Ubuntu 24.04, korad web desktop, ROS 2 Jazzy Raspberry Pi OS">
+  <meta name="author" content="Yama Narendra Reddy">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://yamanarendrareddy.github.io/KoraOS/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Indra — Embedded Linux, Robotics &amp; Systems Engineering">
+  <meta property="og:title" content="KoraOS — Minimal Headless aarch64 Raspberry Pi OS (125 MB RAM)">
+  <meta property="og:description" content="Reproducible 64-bit ARM Linux built from scratch on Linux 6.18 LTS + Ubuntu 24.04 glibc + BusyBox + C++17 korad Web Desktop for Raspberry Pi, UEFI, and U-Boot SBCs.">
+  <meta property="og:url" content="https://yamanarendrareddy.github.io/KoraOS/">
+  <meta property="og:image" content="https://yamanarendrareddy.github.io/KoraOS/korad_web_desktop.jpg">
+  <meta property="og:image:alt" content="Live KoraOS korad Web Desktop running on Raspberry Pi 3 Model B at 125 MB RAM">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KoraOS — Minimal Headless aarch64 Linux for Raspberry Pi &amp; ARM64 SBCs">
+  <meta name="twitter:description" content="125 MB RAM idle on Raspberry Pi 3B. Linux 6.18 LTS + Ubuntu 24.04 glibc + BusyBox + C++17 korad Web Desktop with 40-pin GPIO control.">
+  <meta name="twitter:image" content="https://yamanarendrareddy.github.io/KoraOS/korad_web_desktop.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KoraOS",
+    "operatingSystem": "Linux aarch64 / ARM64 (Raspberry Pi 3/4/5, UEFI, U-Boot)",
+    "applicationCategory": "OperatingSystem",
+    "softwareVersion": "1.0.0",
+    "description": "Minimal headless 64-bit ARM Linux OS built from scratch with Mainline Linux 6.18.67 LTS, Ubuntu 24.04 arm64 userland, BusyBox init, and C++17 korad Web Desktop.",
+    "url": "https://yamanarendrareddy.github.io/KoraOS/",
+    "downloadUrl": "https://github.com/YamaNarendraReddy/KoraOS/releases/download/v1.0.0/kora-arm64.img.xz",
+    "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "screenshot": "https://yamanarendrareddy.github.io/KoraOS/korad_web_desktop.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Yama Narendra Reddy",
+      "alternateName": "Indra",
+      "url": "https://yamanarendrareddy.github.io/"
+    }
+  }
+  </script>
   <link rel="icon" type="image/png" href="../logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,10 +137,10 @@
 
         <div class="spotlight-shot">
           <div class="spotlight-shot-bar">
-            <span>ssh root@kora.local — Raspberry Pi 3B</span>
-            <span style="color:var(--emerald);">Linux 6.18.67-kora</span>
+            <span>http://kora.local — Raspberry Pi 3B Rev 1.2 (korad)</span>
+            <span style="color:var(--emerald);">125 / 945 MB RAM</span>
           </div>
-          <img src="SSH_login_success.png" alt="KoraOS interactive SSH login session on Raspberry Pi 3B">
+          <img src="korad_web_desktop.jpg" alt="KoraOS korad Web Desktop running live on Raspberry Pi 3 Model B at 125 MB RAM with ttyd terminal and libgpiod GPIO panel">
         </div>
       </div>
     </section>
@@ -395,6 +434,48 @@ sudo dd if=work/out/kora-arm64.img of=/dev/sdX bs=4M status=progress conv=fsync
 kora-install-ros2
 source /opt/ros/jazzy/setup.bash</pre>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Hardware Screenshots -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Verified on Real Hardware</div>
+            <h2 class="section-title">Live Web Desktop, GPIO Control &amp; SSH Captures</h2>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card" style="padding:12px;">
+            <div class="spotlight-shot" style="margin:0;">
+              <div class="spotlight-shot-bar">
+                <span>GNOME-Style Files Manager</span>
+                <span>korad</span>
+              </div>
+              <img src="korad_files_manager.jpg" alt="KoraOS Files Manager browsing /home on Raspberry Pi 3B">
+            </div>
+          </article>
+          <article class="card" style="padding:12px;">
+            <div class="spotlight-shot" style="margin:0;">
+              <div class="spotlight-shot-bar">
+                <span>40-Pin GPIO Dashboard</span>
+                <span style="color:var(--emerald);">libgpiod</span>
+              </div>
+              <img src="korad_gpio_dashboard.jpg" alt="KoraOS 40-pin Raspberry Pi GPIO Live Dashboard via libgpiod">
+            </div>
+          </article>
+          <article class="card" style="padding:12px;">
+            <div class="spotlight-shot" style="margin:0;">
+              <div class="spotlight-shot-bar">
+                <span>SSH Banner · Dropbear</span>
+                <span>ssh root@kora.local</span>
+              </div>
+              <img src="SSH_login_success.png" alt="KoraOS interactive SSH login session on Raspberry Pi 3B">
+            </div>
+          </article>
         </div>
       </div>
     </section>

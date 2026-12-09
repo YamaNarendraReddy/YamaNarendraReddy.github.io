@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yamanarendrareddy.github.io/sitemap.xml

@@ -4,7 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yama Narendra Reddy (Indra) — Embedded Linux, Robotics &amp; Systems Engineering</title>
-  <meta name="description" content="Portfolio of Yama Narendra Reddy (Indra): custom embedded Linux (KoraOS), ROS 2 Jazzy robotics, Zephyr RTOS firmware, diagnostic compilers, and Physical AI.">
+  <meta name="description" content="Portfolio of Yama Narendra Reddy (Indra): KoraOS minimal headless Raspberry Pi OS (aarch64 Linux 6.18), Kore-IDS baremetal IDS for ESP32 &amp; ROS 2, Zephyr RTOS firmware, and Physical AI.">
+  <meta name="keywords" content="Yama Narendra Reddy, Indra, KoraOS, Kore-IDS, baremetal IDS, Raspberry Pi OS alternative, embedded Linux developer, ESP32, Zephyr RTOS, ROS 2 Jazzy, robotics engineer">
+  <meta name="author" content="Yama Narendra Reddy">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://yamanarendrareddy.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Indra — Embedded Linux, Robotics &amp; Systems Engineering">
+  <meta property="og:title" content="Yama Narendra Reddy (Indra) — KoraOS, Kore-IDS &amp; Embedded Systems Portfolio">
+  <meta property="og:description" content="Creator of KoraOS (minimal headless aarch64 Raspberry Pi OS at 125 MB RAM) and Kore-IDS (zero-heap baremetal IDS for ESP32, RPi3, CAN, and ROS 2).">
+  <meta property="og:url" content="https://yamanarendrareddy.github.io/">
+  <meta property="og:image" content="https://yamanarendrareddy.github.io/KoraOS/korad_web_desktop.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yama Narendra Reddy (Indra) — Embedded Linux, Robotics &amp; Systems">
+  <meta name="twitter:description" content="Creator of KoraOS (125 MB RAM aarch64 Linux) and Kore-IDS (5,792 B baremetal ESP32/ROS 2 IDS).">
+  <meta name="twitter:image" content="https://yamanarendrareddy.github.io/KoraOS/korad_web_desktop.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yama Narendra Reddy",
+    "alternateName": "Indra",
+    "url": "https://yamanarendrareddy.github.io/",
+    "sameAs": [
+      "https://github.com/YamaNarendraReddy",
+      "https://www.linkedin.com/in/yama-narendra-reddy/",
+      "https://www.upwork.com/freelancers/~0128349d60b91cf315"
+    ],
+    "knowsAbout": ["Embedded Linux", "Baremetal Firmware", "ESP32", "Raspberry Pi", "Zephyr RTOS", "ROS 2 Jazzy", "Intrusion Detection Systems", "Robotics"],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Sri Venkateswara College of Engineering and Technology (Autonomous)"
+    }
+  }
+  </script>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +61,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#about" data-i18n="nav_about">About</a>
         <a href="KoraOS/" data-i18n="nav_koraos">KoraOS</a>
+        <a href="kore-ids/">Kore-IDS</a>
         <a href="#projects" data-i18n="nav_projects">Projects</a>
         <a href="#architecture" data-i18n="nav_stack">Architecture</a>
         <a href="#contact" data-i18n="nav_connect">Contact</a>
@@ -47,6 +84,7 @@
         <div class="mobile-drawer-links">
           <a href="#about" data-i18n="nav_about" onclick="closeMobileMenu()">About</a>
           <a href="KoraOS/" data-i18n="nav_koraos" onclick="closeMobileMenu()">KoraOS</a>
+          <a href="kore-ids/" onclick="closeMobileMenu()">Kore-IDS</a>
           <a href="#projects" data-i18n="nav_projects" onclick="closeMobileMenu()">Projects</a>
           <a href="#architecture" data-i18n="nav_stack" onclick="closeMobileMenu()">Architecture</a>
           <a href="#contact" data-i18n="nav_connect" onclick="closeMobileMenu()">Contact</a>
@@ -176,10 +214,10 @@
 
           <div class="spotlight-shot">
             <div class="spotlight-shot-bar">
-              <span>ssh root@kora.local — Raspberry Pi 3B</span>
-              <span style="color:var(--emerald);">LIVE HARDWARE</span>
+              <span>http://kora.local — Raspberry Pi 3B (korad)</span>
+              <span style="color:var(--emerald);">125 MB RAM · LIVE</span>
             </div>
-            <img src="KoraOS/SSH_login_success.png" alt="KoraOS SSH login banner running on Raspberry Pi 3B">
+            <img src="KoraOS/korad_web_desktop.jpg" alt="KoraOS korad Web Desktop running live on Raspberry Pi 3B at 125 MB RAM">
           </div>
         </div>
       </div>
@@ -234,17 +272,17 @@
               <span class="pill pill-crimson" data-i18n="badge_ids">Baremetal C++20</span>
             </div>
             <p class="card-desc" data-i18n="proj_ids_desc">
-              Deterministic zero-heap baremetal Intrusion Detection &amp; Safe-Stop System for RPi3 AArch64 MMIO and ESP32/ESP32-S3 (0.071 us latency, Kalman χ² + CUSUM, CAN/TWAI Guard, COBS+HMAC-SHA256), with Linux edge and ROS 2 Jazzy bridges.
+              Zero-heap baremetal Intrusion Detection &amp; Safe-Stop SDK (#include &lt;kore-ids.h&gt;) for ESP32 (5,792 B footprint, ~9.7 us @ 240 MHz), RPi3 AArch64 MMIO, CAN/TWAI, and ROS 2 Jazzy — detecting 17 cyber-physical attack classes with HMAC-SHA256 audit chaining.
             </p>
             <div class="tag-row">
-              <span class="tag">Zero-Heap C++20</span>
+              <span class="tag">#include &lt;kore-ids.h&gt;</span>
               <span class="tag">RPi3 Baremetal</span>
-              <span class="tag">ESP32 / TWAI</span>
-              <span class="tag">ROS 2 / SROS2</span>
+              <span class="tag">ESP32 / Arduino</span>
+              <span class="tag">ROS 2 / CAN</span>
             </div>
             <div class="card-foot">
-              <span>Baremetal Cyber-Physical IDS</span>
               <a href="https://github.com/YamaNarendraReddy/kore-ids" target="_blank" rel="noopener noreferrer" class="card-link">GitHub &nearr;</a>
+              <a href="kore-ids/" class="card-link">SDK &amp; Benchmarks &rarr;</a>
             </div>
           </article>
 
@@ -566,7 +604,7 @@
         badge_dev: "Architecture",
         badge_hold: "On Hold",
         proj_koraos_desc: "From-scratch headless arm64 Linux distribution (Mainline 6.18.67 LTS, Ubuntu 24.04 userland, BusyBox init) with C++17 korad GNOME-style glass desktop, ttyd, safe gpiod header control, and /boot/kora.conf provisioning.",
-        proj_ids_desc: "Deterministic zero-heap baremetal Intrusion Detection & Safe-Stop System for RPi3 AArch64 MMIO and ESP32/ESP32-S3 (0.071 us latency, Kalman χ² + CUSUM, CAN/TWAI Guard, COBS+HMAC-SHA256), with Linux edge and ROS 2 Jazzy bridges.",
+        proj_ids_desc: "Zero-heap baremetal Intrusion Detection & Safe-Stop SDK (#include <kore-ids.h>) for ESP32 (5,792 B footprint, ~9.7 us @ 240 MHz), RPi3 AArch64 MMIO, CAN/TWAI, and ROS 2 Jazzy — detecting 17 cyber-physical attack classes with HMAC-SHA256 audit chaining.",
         proj_patrol_desc: "Domestic patrol robot fusing ultrasonic and ToF LiDAR obstacle avoidance with C++ V4L2 video streaming, BLE GATT health telemetry (SpO2/BP) over MQTT, and ROS 2 TF2 spatial tracking.",
         proj_dispenser_desc: "ESP32 Zephyr RTOS elder-care medication unit featuring stepper glide, MOSFET 12V solenoid lock, biometric/RFID authentication, INA219 anti-lockout power guard, and MQTT smart-plug automation.",
         proj_vid_desc: "Autonomous multi-model coding assistant with verification-driven routing, real interactive PTY shell execution, and 15+ LLM providers for terminal workflows.",
@@ -638,7 +676,7 @@
         badge_dev: "設計研究",
         badge_hold: "保留中",
         proj_koraos_desc: "Linux 6.18.67 LTS、Ubuntu 24.04ルートFS、BusyBox initによる組込み向けヘッドレスarm64 Linux。C++17製koradによるGNOME風Webデスクトップ、ttyd、安全なgpiodピン制御を搭載。",
-        proj_ids_desc: "RPi3 AArch64 MMIOおよびESP32/ESP32-S3向け決定論的・ゼロヒープ ベアメタル侵入検知＆セーフストップシステム（平均0.071 us、カルマンχ²+CUSUM、CAN/TWAIガード、HMAC-SHA256チェーン監査、Linux/ROS 2ブリッジ統合）。",
+        proj_ids_desc: "単一ヘッダ (#include <kore-ids.h>) で組み込めるゼロヒープ ベアメタル侵入検知＆セーフストップSDK。ESP32実機(5,792 B・約9.7 us @ 240MHz)、RPi3 AArch64、CAN/TWAI、ROS 2 Jazzy対応、17種の攻撃検知とHMAC-SHA256監査台帳を実装。",
         proj_patrol_desc: "超音波・ToF LiDAR障害物回避、C++ V4L2映像配信、MQTT経由BLE生体計測、ROS 2 TF2空間追跡を統合した見守り巡回ロボット。",
         proj_dispenser_desc: "ESP32 + Zephyr RTOSベースのスマート投薬ボックス。ステッピング駆動、MOSFET 12Vソレノイド錠、RFID認証、INA219電源保護を実装。",
         proj_vid_desc: "検証駆動型ルーティングと対話型PTYシェルを備えた自律マルチモデルCLIコーディング支援ツール。",
@@ -710,7 +748,7 @@
         badge_dev: "ఆర్కిటెక్చర్",
         badge_hold: "హోల్డ్‌లో",
         proj_koraos_desc: "Linux 6.18.67 LTS, Ubuntu 24.04 యూజర్‌ల్యాండ్, BusyBox init తో రూపొందించిన హెడ్‌లెస్ arm64 Linux; C++17 korad GNOME గ్లాస్ వెబ్ డెస్క్‌టాప్ మరియు సురక్షిత gpiod కంట్రోల్‌తో.",
-        proj_ids_desc: "RPi3 AArch64 MMIO మరియు ESP32/ESP32-S3 కోసం జీరో-హీప్ బేర్‌మెటల్ ఇంట్రూజన్ డిటెక్షన్ & సేఫ్-స్టాప్ సిస్టమ్ (0.071 us లాటెన్సీ, కల్మాన్ χ²+CUSUM, CAN/TWAI గార్డ్, HMAC-SHA256 ఆడిట్, Linux/ROS 2 బ్రిడ్జ్‌లతో).",
+        proj_ids_desc: "సింగిల్ హెడర్ (#include <kore-ids.h>) జీరో-హీప్ బేర్‌మెటల్ ఇంట్రూజన్ డిటెక్షన్ & సేఫ్-స్టాప్ SDK: ESP32 (5,792 B, ~9.7 us @ 240 MHz), RPi3 AArch64 MMIO, CAN/TWAI మరియు ROS 2 Jazzy కోసం 17 రకాల సైబర్-ఫిజికల్ దాడులను గుర్తిస్తుంది.",
         proj_patrol_desc: "అల్ట్రాసోనిక్, ToF LiDAR అవరోధ గుర్తింపు, C++ V4L2 వీడియో, BLE హెల్త్ టెలిమెట్రీ మరియు ROS 2 TF2 ట్రాకింగ్‌తో కూడిన హోమ్ పెట్రోల్ రోబోట్.",
         proj_dispenser_desc: "ESP32 Zephyr RTOS స్మార్ట్ మెడిసిన్ కంపార్ట్‌మెంట్: స్టెప్పర్ గ్లైడ్, MOSFET సోలినాయిడ్ లాక్, RFID యాక్సెస్, INA219 పవర్ గార్డ్ మరియు MQTT ఆటోమేషన్.",
         proj_vid_desc: "వెరిఫికేషన్-ఆధారిత రూటింగ్ మరియు PTY టెర్మినల్ ఎగ్జిక్యూషన్‌తో కూడిన అటానమస్ CLI కోడింగ్ అసిస్టెంట్.",
