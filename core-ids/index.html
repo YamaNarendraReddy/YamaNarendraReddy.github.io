@@ -3,39 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kore-IDS — Baremetal IDS for ESP32, Raspberry Pi 3, CAN Bus &amp; ROS 2 (#include &lt;kore-ids.h&gt;)</title>
-  <meta name="description" content="Kore-IDS is an open-source, zero-heap baremetal Intrusion Detection System (IDS) &amp; Safe Torque Off (STO) SDK (#include &lt;kore-ids.h&gt;) for ESP32, Arduino, RPi3 AArch64, CAN bus, Embedded Linux, and ROS 2 Jazzy.">
-  <meta name="keywords" content="Kore-IDS, baremetal IDS, embedded intrusion detection system, ESP32 IDS, Arduino security library, Raspberry Pi 3 baremetal security, CAN bus IDS, ROS 2 IDS, robotics cybersecurity, Safe Torque Off, Kalman filter anomaly detection, HMAC-SHA256 audit ledger, C++20 embedded security, C11 IDS">
+  <title>Core-IDS — Baremetal IDS for ESP32, Raspberry Pi 3, CAN Bus &amp; ROS 2 (#include &lt;core-ids.h&gt;)</title>
+  <meta name="description" content="Core-IDS is an open-source, zero-heap baremetal Intrusion Detection System (IDS) &amp; Safe Torque Off (STO) SDK (#include &lt;core-ids.h&gt;) for ESP32, Arduino, RPi3 AArch64, CAN bus, Embedded Linux, and ROS 2 Jazzy.">
+  <meta name="keywords" content="Core-IDS, baremetal IDS, embedded intrusion detection system, ESP32 IDS, Arduino security library, Raspberry Pi 3 baremetal security, CAN bus IDS, ROS 2 IDS, robotics cybersecurity, Safe Torque Off, Kalman filter anomaly detection, HMAC-SHA256 audit ledger, C++20 embedded security, C11 IDS">
   <meta name="author" content="Yama Narendra Reddy">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://yamanarendrareddy.github.io/kore-ids/">
+  <link rel="canonical" href="https://yamanarendrareddy.github.io/core-ids/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Indra — Embedded Linux, Robotics &amp; Systems Engineering">
-  <meta property="og:title" content="Kore-IDS — Baremetal Cyber-Physical IDS &amp; Safe-Stop SDK (#include &lt;kore-ids.h&gt;)">
+  <meta property="og:title" content="Core-IDS — Baremetal Cyber-Physical IDS &amp; Safe-Stop SDK (#include &lt;core-ids.h&gt;)">
   <meta property="og:description" content="Zero-heap C++20/C11 embedded IDS: 5,792 B footprint &amp; ~9.7 us tick latency on ESP32 (240 MHz), 17 attack &amp; fault classes across wire HMAC/AEAD, CAN/TWAI, Kalman chi-square, CUSUM, and ROS 2 GID pinning.">
-  <meta property="og:url" content="https://yamanarendrareddy.github.io/kore-ids/">
-  <meta property="og:image" content="https://yamanarendrareddy.github.io/kore-ids/esp32_hw_benchmark_serial.png">
-  <meta property="og:image:alt" content="Live ESP32-D0WDQ6 serial telemetry, intrusion buzzer trigger, and Kore-IDS host benchmark output">
+  <meta property="og:url" content="https://yamanarendrareddy.github.io/core-ids/">
+  <meta property="og:image" content="https://yamanarendrareddy.github.io/core-ids/esp32_hw_benchmark_serial.png">
+  <meta property="og:image:alt" content="Live ESP32-D0WDQ6 serial telemetry, intrusion buzzer trigger, and Core-IDS host benchmark output">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kore-IDS — Zero-Heap Baremetal IDS SDK (#include &lt;kore-ids.h&gt;)">
+  <meta name="twitter:title" content="Core-IDS — Zero-Heap Baremetal IDS SDK (#include &lt;core-ids.h&gt;)">
   <meta name="twitter:description" content="Drop-in baremetal IDS for ESP32, Arduino, RPi3 AArch64, CAN bus, and ROS 2 Jazzy. 5,792 B engine state, ~9.7 us latency on real ESP32 silicon.">
-  <meta name="twitter:image" content="https://yamanarendrareddy.github.io/kore-ids/esp32_hw_benchmark_serial.png">
+  <meta name="twitter:image" content="https://yamanarendrareddy.github.io/core-ids/esp32_hw_benchmark_serial.png">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
-    "name": "Kore-IDS (kore-ids)",
-    "alternateName": ["Kore-IDS", "kore-ids", "Baremetal IDS"],
-    "description": "Deterministic zero-heap baremetal Intrusion Detection System and Active Safe-Stop (STO) SDK (#include <kore-ids.h>) for ESP32/ESP32-S3, no-OS Raspberry Pi 3 AArch64, Embedded Linux gateways, CAN/TWAI buses, and ROS 2 Jazzy.",
-    "url": "https://yamanarendrareddy.github.io/kore-ids/",
-    "codeRepository": "https://github.com/YamaNarendraReddy/kore-ids",
+    "name": "Core-IDS (core-ids)",
+    "alternateName": ["Core-IDS", "core-ids", "Baremetal IDS"],
+    "description": "Deterministic zero-heap baremetal Intrusion Detection System and Active Safe-Stop (STO) SDK (#include <core-ids.h>) for ESP32/ESP32-S3, no-OS Raspberry Pi 3 AArch64, Embedded Linux gateways, CAN/TWAI buses, and ROS 2 Jazzy.",
+    "url": "https://yamanarendrareddy.github.io/core-ids/",
+    "codeRepository": "https://github.com/YamaNarendraReddy/core-ids",
     "license": "https://opensource.org/licenses/Apache-2.0",
     "programmingLanguage": ["C++20", "C11", "Python"],
     "runtimePlatform": ["ESP32", "Arduino", "ESP-IDF", "Raspberry Pi 3 Baremetal ARM64", "Embedded Linux", "ROS 2 Jazzy"],
-    "screenshot": "https://yamanarendrareddy.github.io/kore-ids/esp32_hw_benchmark_serial.png",
+    "screenshot": "https://yamanarendrareddy.github.io/core-ids/esp32_hw_benchmark_serial.png",
     "author": {
       "@type": "Person",
       "name": "Yama Narendra Reddy",
@@ -59,10 +59,10 @@
           <span class="brand-mark"><img src="../logo.png" alt="Indra crest"></span>
           <span><span class="brand-caret">&gt;</span>Indra<span style="color:var(--crimson)">_</span></span>
         </a>
-        <span class="status-chip"><span class="status-dot"></span><span>Kore-IDS · Apache-2.0</span></span>
+        <span class="status-chip"><span class="status-dot"></span><span>Core-IDS · Apache-2.0</span></span>
       </div>
 
-      <nav class="nav-links" aria-label="Kore-IDS Sections">
+      <nav class="nav-links" aria-label="Core-IDS Sections">
         <a href="#overview">Overview</a>
         <a href="#sdk">SDK Quickstart</a>
         <a href="#attacks">17 Attacks</a>
@@ -72,7 +72,7 @@
 
       <div class="nav-actions">
         <a href="../" class="btn" style="padding:6px 12px;font-size:12px;">&larr; Portfolio</a>
-        <a href="https://github.com/YamaNarendraReddy/kore-ids" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">GitHub &nearr;</a>
+        <a href="https://github.com/YamaNarendraReddy/core-ids" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">GitHub &nearr;</a>
         <button type="button" class="mobile-toggle" id="mobile-menu-btn" aria-label="Toggle menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -98,12 +98,12 @@
       <div class="container hero-grid hero-grid-split">
         <div>
           <div class="eyebrow">BAREMETAL IDS · ZERO-HEAP C++20 &amp; C11 · APACHE-2.0</div>
-          <h1 class="hero-title">Kore-IDS</h1>
+          <h1 class="hero-title">Core-IDS</h1>
           <p class="hero-quote">
             Deterministic baremetal Intrusion Detection &amp; Active Safe Torque Off (STO) for robotics and embedded hardware.
           </p>
           <p class="hero-desc">
-            Drop a single header (<code>#include &lt;kore-ids.h&gt;</code>) into <strong>ESP32</strong> (Arduino IDE, ESP-IDF, PlatformIO), <strong>baremetal Raspberry Pi 3 AArch64</strong>, Linux edge gateways (IndraOS-Light / Jetson), or <strong>ROS 2 Jazzy</strong>. Built with zero dynamic memory allocation on hot paths (<code>-fno-exceptions -fno-rtti</code>), fail-closed GPIO actuation cutoff, and keyed HMAC-SHA256 audit chaining.
+            Drop a single header (<code>#include &lt;core-ids.h&gt;</code>) into <strong>ESP32</strong> (Arduino IDE, ESP-IDF, PlatformIO), <strong>baremetal Raspberry Pi 3 AArch64</strong>, Linux edge gateways (IndraOS-Light / Jetson), or <strong>ROS 2 Jazzy</strong>. Built with zero dynamic memory allocation on hot paths (<code>-fno-exceptions -fno-rtti</code>), fail-closed GPIO actuation cutoff, and keyed HMAC-SHA256 audit chaining.
           </p>
 
           <div class="spotlight-meta" style="margin-bottom:24px;">
@@ -114,9 +114,9 @@
           </div>
 
           <div class="btn-row">
-            <a href="#sdk" class="btn btn-primary">#include &lt;kore-ids.h&gt; Guide</a>
-            <a href="https://github.com/YamaNarendraReddy/kore-ids" target="_blank" rel="noopener noreferrer" class="btn">Repository on GitHub &nearr;</a>
-            <a href="https://github.com/YamaNarendraReddy/kore-ids/blob/main/docs/MEMORY_AND_PERF.md" target="_blank" rel="noopener noreferrer" class="btn">Memory &amp; Perf Report &nearr;</a>
+            <a href="#sdk" class="btn btn-primary">#include &lt;core-ids.h&gt; Guide</a>
+            <a href="https://github.com/YamaNarendraReddy/core-ids" target="_blank" rel="noopener noreferrer" class="btn">Repository on GitHub &nearr;</a>
+            <a href="https://github.com/YamaNarendraReddy/core-ids/blob/main/docs/MEMORY_AND_PERF.md" target="_blank" rel="noopener noreferrer" class="btn">Memory &amp; Perf Report &nearr;</a>
           </div>
         </div>
 
@@ -125,7 +125,7 @@
             <span>/dev/ttyUSB0 — ESP32-D0WDQ6 (240 MHz) + ids_benchmark</span>
             <span style="color:var(--emerald);">LIVE SILICON</span>
           </div>
-          <img src="esp32_hw_benchmark_serial.png" alt="Live ESP32 hardware serial output showing Kore-IDS esptool flash, attack rogue/spoof/can Safe-Stop D2 buzzer alarm, 5,792 B RAM footprint, and host benchmark">
+          <img src="esp32_hw_benchmark_serial.png" alt="Live ESP32 hardware serial output showing Core-IDS esptool flash, attack rogue/spoof/can Safe-Stop D2 buzzer alarm, 5,792 B RAM footprint, and host benchmark">
         </div>
       </div>
     </section>
@@ -137,7 +137,7 @@
             <div class="section-kicker">Unified Embedded SDK</div>
             <h2 class="section-title">One Header Across Arduino IDE, ESP-IDF, C &amp; C++</h2>
             <p class="section-sub">
-              Include <code>&lt;kore-ids.h&gt;</code> in Arduino <code>.ino</code> sketches, strict ISO C11 firmware (<code>kore_ids_ctx_t</code>), ESP-IDF components (<code>EXTRA_COMPONENT_DIRS</code>), or PlatformIO projects with zero heap allocations.
+              Include <code>&lt;core-ids.h&gt;</code> in Arduino <code>.ino</code> sketches, strict ISO C11 firmware (<code>core_ids_ctx_t</code>), ESP-IDF components (<code>EXTRA_COMPONENT_DIRS</code>), or PlatformIO projects with zero heap allocations.
             </p>
           </div>
         </div>
@@ -148,9 +148,9 @@
               <span>Arduino IDE / C++20 — Rover STO &amp; Pin D2 DC Buzzer</span>
               <button type="button" class="copy-btn" onclick="copyPanel('cpp-sdk-code', this)">Copy</button>
             </div>
-            <pre class="code-body" id="cpp-sdk-code">#include &lt;kore-ids.h&gt;
+            <pre class="code-body" id="cpp-sdk-code">#include &lt;core-ids.h&gt;
 
-kore_ids::Guard ids_guard;
+core_ids::Guard ids_guard;
 
 void setup() {
   pinMode(2, OUTPUT); // Active DC Buzzer on ESP32 Pin D2 (GPIO 2)
@@ -176,14 +176,14 @@ void loop() {
               <span>Strict ISO C11 &amp; esptool CLI Flash</span>
               <button type="button" class="copy-btn" onclick="copyPanel('c-sdk-code', this)">Copy</button>
             </div>
-            <pre class="code-body" id="c-sdk-code">#include &lt;kore-ids.h&gt;
+            <pre class="code-body" id="c-sdk-code">#include &lt;core-ids.h&gt;
 
-static kore_ids_ctx_t g_ids; /* Zero-heap static buffer */
+static core_ids_ctx_t g_ids; /* Zero-heap static buffer */
 
 void ids_step(float vx, float wz, uint64_t now_us) {
-  kore_ids_drive(&amp;g_ids, vx, wz, now_us);
-  kore_ids_tick(&amp;g_ids, now_us);
-  if (kore_ids_intrusion_active(&amp;g_ids)) {
+  core_ids_drive(&amp;g_ids, vx, wz, now_us);
+  core_ids_tick(&amp;g_ids, now_us);
+  if (core_ids_intrusion_active(&amp;g_ids)) {
     /* Drive D2 buzzer HIGH &amp; latch motors LOW */
   }
 }
@@ -271,7 +271,7 @@ void ids_step(float vx, float wz, uint64_t now_us) {
               <tr>
                 <td><strong>Arduino IDE / arduino-cli</strong><br><code>esp32:esp32:esp32</code></td>
                 <td><code>328,741 B</code> Flash (<code>25%</code>)<br><code>29,168 B</code> global DRAM (<code>8%</code>)</td>
-                <td>Compiles directly via <code>#include &lt;kore-ids.h&gt;</code> &amp; <code>library.properties</code>; <code>298,512 B</code> RAM left for application code</td>
+                <td>Compiles directly via <code>#include &lt;core-ids.h&gt;</code> &amp; <code>library.properties</code>; <code>298,512 B</code> RAM left for application code</td>
               </tr>
               <tr>
                 <td><strong>Baremetal RPi3 AArch64</strong><br>No-OS BCM2837 MMIO</td>
@@ -293,7 +293,7 @@ void ids_step(float vx, float wz, uint64_t now_us) {
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="border-top:0;padding-top:0;">
-        <span>&copy; 2026 Yama Narendra Reddy (Indra) &middot; Kore-IDS (<code>Apache-2.0</code>)</span>
+        <span>&copy; 2026 Yama Narendra Reddy (Indra) &middot; Core-IDS (<code>Apache-2.0</code>)</span>
         <span>
           <a href="../" style="color:var(--gold);">&larr; Back to Main Portfolio</a>
         </span>
