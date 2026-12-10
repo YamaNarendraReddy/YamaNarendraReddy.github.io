@@ -689,7 +689,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 700;
 }
 
-/* Code / Config Panels (for KoraOS page) */
+/* Code / Config Panels (for IndraOS-Light page) */
 .code-panel {
   background: #0d0d11;
   border: 1px solid var(--border-strong);
@@ -845,4 +845,36 @@ pre.code-body {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Headless / no-monitor highlight */
+.tip-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--emerald-soft);
+  border-left: 3px solid var(--emerald);
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--emerald-soft), rgba(52, 211, 153, 0.03));
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.tip-box .tip-icon {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--emerald);
+}
+.tip-box strong { color: var(--text); font-weight: 600; }
+.tip-box code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--emerald);
+  background: rgba(52, 211, 153, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
 }

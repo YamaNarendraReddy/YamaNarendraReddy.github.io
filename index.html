@@ -4,23 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yama Narendra Reddy (Indra) — Embedded Linux, Robotics &amp; Systems Engineering</title>
-  <meta name="description" content="Portfolio of Yama Narendra Reddy (Indra): KoraOS minimal headless Raspberry Pi OS (aarch64 Linux 6.18), Kore-IDS baremetal IDS for ESP32 &amp; ROS 2, Zephyr RTOS firmware, and Physical AI.">
-  <meta name="keywords" content="Yama Narendra Reddy, Indra, KoraOS, Kore-IDS, baremetal IDS, Raspberry Pi OS alternative, embedded Linux developer, ESP32, Zephyr RTOS, ROS 2 Jazzy, robotics engineer">
+  <meta name="description" content="Portfolio of Yama Narendra Reddy (Indra): IndraOS-Light minimal headless Raspberry Pi OS (aarch64 Linux 6.18), Kore-IDS baremetal IDS for ESP32 &amp; ROS 2, Zephyr RTOS firmware, and Physical AI.">
+  <meta name="keywords" content="Yama Narendra Reddy, Indra, IndraOS-Light, Kore-IDS, baremetal IDS, Raspberry Pi OS alternative, embedded Linux developer, ESP32, Zephyr RTOS, ROS 2 Jazzy, robotics engineer">
   <meta name="author" content="Yama Narendra Reddy">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://yamanarendrareddy.github.io/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Indra — Embedded Linux, Robotics &amp; Systems Engineering">
-  <meta property="og:title" content="Yama Narendra Reddy (Indra) — KoraOS, Kore-IDS &amp; Embedded Systems Portfolio">
-  <meta property="og:description" content="Creator of KoraOS (minimal headless aarch64 Raspberry Pi OS at 125 MB RAM) and Kore-IDS (zero-heap baremetal IDS for ESP32, RPi3, CAN, and ROS 2).">
+  <meta property="og:title" content="Yama Narendra Reddy (Indra) — IndraOS-Light, Kore-IDS &amp; Embedded Systems Portfolio">
+  <meta property="og:description" content="Creator of IndraOS-Light (minimal headless aarch64 Raspberry Pi OS at 125 MB RAM) and Kore-IDS (zero-heap baremetal IDS for ESP32, RPi3, CAN, and ROS 2).">
   <meta property="og:url" content="https://yamanarendrareddy.github.io/">
-  <meta property="og:image" content="https://yamanarendrareddy.github.io/KoraOS/korad_web_desktop.jpg">
+  <meta property="og:image" content="https://yamanarendrareddy.github.io/IndraOS-Light/maya_desktop.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yama Narendra Reddy (Indra) — Embedded Linux, Robotics &amp; Systems">
-  <meta name="twitter:description" content="Creator of KoraOS (125 MB RAM aarch64 Linux) and Kore-IDS (5,792 B baremetal ESP32/ROS 2 IDS).">
-  <meta name="twitter:image" content="https://yamanarendrareddy.github.io/KoraOS/korad_web_desktop.jpg">
+  <meta name="twitter:description" content="Creator of IndraOS-Light (125 MB RAM aarch64 Linux) and Kore-IDS (5,792 B baremetal ESP32/ROS 2 IDS).">
+  <meta name="twitter:image" content="https://yamanarendrareddy.github.io/IndraOS-Light/maya_desktop.jpg">
 
   <script type="application/ld+json">
   {
@@ -60,7 +60,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#about" data-i18n="nav_about">About</a>
-        <a href="KoraOS/" data-i18n="nav_koraos">KoraOS</a>
+        <a href="IndraOS-Light/" data-i18n="nav_indraos">IndraOS-Light</a>
         <a href="kore-ids/">Kore-IDS</a>
         <a href="#projects" data-i18n="nav_projects">Projects</a>
         <a href="#architecture" data-i18n="nav_stack">Architecture</a>
@@ -83,7 +83,7 @@
       <div class="container">
         <div class="mobile-drawer-links">
           <a href="#about" data-i18n="nav_about" onclick="closeMobileMenu()">About</a>
-          <a href="KoraOS/" data-i18n="nav_koraos" onclick="closeMobileMenu()">KoraOS</a>
+          <a href="IndraOS-Light/" data-i18n="nav_indraos" onclick="closeMobileMenu()">IndraOS-Light</a>
           <a href="kore-ids/" onclick="closeMobileMenu()">Kore-IDS</a>
           <a href="#projects" data-i18n="nav_projects" onclick="closeMobileMenu()">Projects</a>
           <a href="#architecture" data-i18n="nav_stack" onclick="closeMobileMenu()">Architecture</a>
@@ -117,12 +117,17 @@
           </p>
 
           <p class="hero-desc" data-i18n="hero_desc">
-            Systems &amp; embedded robotics engineer building deterministic software close to the silicon — from mainline Linux 6.18 arm64 distributions (KoraOS) and Zephyr RTOS hardware control to ROS 2 Jazzy intrusion detection and edge computer vision.
+            Systems &amp; embedded robotics engineer building deterministic software close to the silicon — from mainline Linux 6.18 arm64 distributions (IndraOS-Light) and Zephyr RTOS hardware control to ROS 2 Jazzy intrusion detection and edge computer vision.
           </p>
+
+          <div class="tip-box" role="note">
+            <svg class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h4M7 12h7"/></svg>
+            <span data-i18n="headless_tip"><strong>No monitor or keyboard required.</strong> Open <code>http://indra.local</code> (or the board's IP) from your laptop or phone and the full <strong>Maya</strong> desktop runs in the browser.</span>
+          </div>
 
           <div class="console-box">
             <div class="console-head">
-              <div class="console-dots"><span></span><span></span><span></span><span style="width:auto;height:auto;background:none;margin-left:6px;">indra@kora: ~</span></div>
+              <div class="console-dots"><span></span><span></span><span></span><span style="width:auto;height:auto;background:none;margin-left:6px;">indra@indra.local: ~</span></div>
               <span>aarch64 · linux · ros2</span>
             </div>
             <div class="console-body">
@@ -132,8 +137,8 @@
           </div>
 
           <div class="btn-row">
-            <a href="KoraOS/" class="btn btn-primary">
-              <span data-i18n="hero_btn_koraos">Explore KoraOS</span>
+            <a href="IndraOS-Light/" class="btn btn-primary">
+              <span data-i18n="hero_btn_indraos">Explore IndraOS-Light</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
             <a href="#projects" class="btn" data-i18n="hero_btn_code">Selected Systems</a>
@@ -175,18 +180,18 @@
       </div>
     </section>
 
-    <!-- Flagship Spotlight: KoraOS -->
-    <section class="section section-elevated" id="koraos-spotlight">
+    <!-- Flagship Spotlight: IndraOS-Light -->
+    <section class="section section-elevated" id="indraos-spotlight">
       <div class="container">
         <div class="section-head">
           <div>
             <div class="section-kicker" data-i18n="spot_kicker">Flagship Systems Build</div>
-            <h2 class="section-title" data-i18n="spot_title">KoraOS — Minimal Headless aarch64 Linux</h2>
+            <h2 class="section-title" data-i18n="spot_title">IndraOS-Light — Minimal Headless aarch64 Linux</h2>
             <p class="section-sub" data-i18n="spot_sub">
               Reproducible custom ARM64 Linux built from source (Kernel 6.18.67 LTS + Ubuntu 24.04 glibc + BusyBox init) with zero desktop bloat and a C++17 Web Desktop daemon.
             </p>
           </div>
-          <a href="KoraOS/" class="btn btn-primary" data-i18n="spot_cta">Open KoraOS Page &rarr;</a>
+          <a href="IndraOS-Light/" class="btn btn-primary" data-i18n="spot_cta">Open IndraOS-Light Page &rarr;</a>
         </div>
 
         <div class="spotlight">
@@ -197,27 +202,27 @@
               <span class="pill">GPL-2.0-only</span>
             </div>
             <p class="card-desc" style="font-size:0.95rem;" data-i18n="spot_body">
-              Engineered to boot across Raspberry Pi boards, UEFI SystemReady VMs, and U-Boot SBCs from a single 2.8 GB hybrid image without an initramfs. Features headless Wi-Fi/SSH provisioning via FAT32 <code>/boot/kora.conf</code>, mDNS (<code>kora.local</code>), non-destructive 40-pin <code>gpiod</code> control, and an ultra-lightweight C++17 web daemon (<code>korad</code>).
+              Engineered to boot across Raspberry Pi boards, UEFI SystemReady VMs, and U-Boot SBCs from a single 2.8 GB hybrid image without an initramfs. Features headless Wi-Fi/SSH provisioning via FAT32 <code>/boot/indra.conf</code>, mDNS (<code>indra.local</code>), non-destructive 40-pin <code>gpiod</code> control, and an ultra-lightweight C++17 web daemon (<code>indrad</code>).
             </p>
             <div class="tag-row">
               <span class="tag">BusyBox init + mdev</span>
-              <span class="tag">korad (C++17 HTTP/SSE/WS)</span>
+              <span class="tag">indrad (C++17 HTTP/SSE/WS)</span>
               <span class="tag">systemd-boot + Pi Firmware</span>
               <span class="tag">ROS 2 Jazzy Ready</span>
             </div>
             <div class="btn-row">
-              <a href="KoraOS/#download" class="btn btn-primary" data-i18n="spot_btn_dl">Download Image (.img.xz)</a>
-              <a href="KoraOS/" class="btn" data-i18n="spot_btn_arch">Architecture &amp; Docs &rarr;</a>
-              <a href="https://github.com/YamaNarendraReddy/KoraOS" target="_blank" rel="noopener noreferrer" class="btn">GitHub &nearr;</a>
+              <a href="IndraOS-Light/#download" class="btn btn-primary" data-i18n="spot_btn_dl">Download Image (.img.xz)</a>
+              <a href="IndraOS-Light/" class="btn" data-i18n="spot_btn_arch">Architecture &amp; Docs &rarr;</a>
+              <a href="https://github.com/YamaNarendraReddy/IndraOS-Light" target="_blank" rel="noopener noreferrer" class="btn">GitHub &nearr;</a>
             </div>
           </div>
 
           <div class="spotlight-shot">
             <div class="spotlight-shot-bar">
-              <span>http://kora.local — Raspberry Pi 3B (korad)</span>
+              <span>http://indra.local — Raspberry Pi 3B (indrad)</span>
               <span style="color:var(--emerald);">125 MB RAM · LIVE</span>
             </div>
-            <img src="KoraOS/korad_web_desktop.jpg" alt="KoraOS korad Web Desktop running live on Raspberry Pi 3B at 125 MB RAM">
+            <img src="IndraOS-Light/maya_desktop.jpg" alt="IndraOS-Light indrad Web Desktop running live on Raspberry Pi 3B at 125 MB RAM">
           </div>
         </div>
       </div>
@@ -244,14 +249,14 @@
         </div>
 
         <div class="cards-grid" id="projects-grid">
-          <!-- 1. KoraOS -->
+          <!-- 1. IndraOS-Light -->
           <article class="card card-featured project-card" data-category="systems robotics">
             <div class="card-top">
-              <h3 class="card-title">KoraOS</h3>
+              <h3 class="card-title">IndraOS-Light</h3>
               <span class="pill pill-emerald" data-i18n="badge_shipped">Hardware Tested</span>
             </div>
-            <p class="card-desc" data-i18n="proj_koraos_desc">
-              From-scratch headless arm64 Linux distribution (Mainline 6.18.67 LTS, Ubuntu 24.04 userland, BusyBox init) with C++17 korad GNOME-style glass desktop, ttyd, safe gpiod header control, and /boot/kora.conf provisioning.
+            <p class="card-desc" data-i18n="proj_indraos_desc">
+              From-scratch headless arm64 Linux distribution (Mainline 6.18.67 LTS, Ubuntu 24.04 userland, BusyBox init) with C++17 indrad GNOME-style glass desktop, ttyd, safe gpiod header control, and /boot/indra.conf provisioning.
             </p>
             <div class="tag-row">
               <span class="tag">Linux 6.18</span>
@@ -260,8 +265,8 @@
               <span class="tag">GPL-2.0</span>
             </div>
             <div class="card-foot">
-              <a href="https://github.com/YamaNarendraReddy/KoraOS" target="_blank" rel="noopener noreferrer" class="card-link">GitHub &nearr;</a>
-              <a href="KoraOS/" class="card-link">Download &amp; Docs &rarr;</a>
+              <a href="https://github.com/YamaNarendraReddy/IndraOS-Light" target="_blank" rel="noopener noreferrer" class="card-link">GitHub &nearr;</a>
+              <a href="IndraOS-Light/" class="card-link">Download &amp; Docs &rarr;</a>
             </div>
           </article>
 
@@ -552,7 +557,7 @@
       <div class="footer-bottom">
         <span data-i18n="contact_rights">&copy; 2026 Yama Narendra Reddy (Indra).</span>
         <span>
-          <a href="KoraOS/" style="color:var(--gold);">yamanarendrareddy.github.io/KoraOS</a>
+          <a href="IndraOS-Light/" style="color:var(--gold);">yamanarendrareddy.github.io/IndraOS-Light</a>
           &nbsp;&middot;&nbsp;
           <span data-i18n="contact_status">System Status: <strong style="color:var(--emerald);font-weight:600;">Online</strong></span>
         </span>
@@ -565,14 +570,15 @@
       en: {
         nav_status: "Embedded · Robotics · Linux",
         nav_about: "About",
-        nav_koraos: "KoraOS",
+        nav_indraos: "IndraOS-Light",
         nav_projects: "Projects",
         nav_stack: "Architecture",
         nav_connect: "Contact",
         hero_tag: "Physical AI · Embedded Linux · Robotics",
         hero_quote: "“Software is great, but software that moves the physical world is better.”",
-        hero_desc: "Systems & embedded robotics engineer building deterministic software close to the silicon — from mainline Linux 6.18 arm64 distributions (KoraOS) and Zephyr RTOS hardware control to ROS 2 Jazzy intrusion detection and edge computer vision.",
-        hero_btn_koraos: "Explore KoraOS",
+        hero_desc: "Systems & embedded robotics engineer building deterministic software close to the silicon — from mainline Linux 6.18 arm64 distributions (IndraOS-Light) and Zephyr RTOS hardware control to ROS 2 Jazzy intrusion detection and edge computer vision.",
+        headless_tip: "<strong>No monitor or keyboard required.</strong> Open <code>http://indra.local</code> (or the board's IP) from your laptop or phone and the full <strong>Maya</strong> desktop runs in the browser.",
+        hero_btn_indraos: "Explore IndraOS-Light",
         hero_btn_code: "Selected Systems",
         spec_edu_k: "Education", spec_edu_v: "B.Tech CSE (IoT) ’27",
         spec_focus_k: "Primary Stack",
@@ -580,10 +586,10 @@
         spec_lang_k: "Languages", spec_lang_v: "TE · EN · HI · JA (Learning)",
         spec_goal_k: "Career Goal", spec_goal_v: "Japan Robotics / Embedded",
         spot_kicker: "Flagship Systems Build",
-        spot_title: "KoraOS — Minimal Headless aarch64 Linux",
+        spot_title: "IndraOS-Light — Minimal Headless aarch64 Linux",
         spot_sub: "Reproducible custom ARM64 Linux built from source (Kernel 6.18.67 LTS + Ubuntu 24.04 glibc + BusyBox init) with zero desktop bloat and a C++17 Web Desktop daemon.",
-        spot_cta: "Open KoraOS Page →",
-        spot_body: "Engineered to boot across Raspberry Pi boards, UEFI SystemReady VMs, and U-Boot SBCs from a single 2.8 GB hybrid image without an initramfs. Features headless Wi-Fi/SSH provisioning via FAT32 <code>/boot/kora.conf</code>, mDNS (<code>kora.local</code>), non-destructive 40-pin <code>gpiod</code> control, and an ultra-lightweight C++17 web daemon (<code>korad</code>).",
+        spot_cta: "Open IndraOS-Light Page →",
+        spot_body: "Engineered to boot across Raspberry Pi boards, UEFI SystemReady VMs, and U-Boot SBCs from a single 2.8 GB hybrid image without an initramfs. Features headless Wi-Fi/SSH provisioning via FAT32 <code>/boot/indra.conf</code>, mDNS (<code>indra.local</code>), non-destructive 40-pin <code>gpiod</code> control, and an ultra-lightweight C++17 web daemon (<code>indrad</code>).",
         spot_btn_dl: "Download Image (.img.xz)",
         spot_btn_arch: "Architecture & Docs →",
         proj_kicker: "Engineering Workbench",
@@ -603,7 +609,7 @@
         badge_research: "Research",
         badge_dev: "Architecture",
         badge_hold: "On Hold",
-        proj_koraos_desc: "From-scratch headless arm64 Linux distribution (Mainline 6.18.67 LTS, Ubuntu 24.04 userland, BusyBox init) with C++17 korad GNOME-style glass desktop, ttyd, safe gpiod header control, and /boot/kora.conf provisioning.",
+        proj_indraos_desc: "From-scratch headless arm64 Linux distribution (Mainline 6.18.67 LTS, Ubuntu 24.04 userland, BusyBox init) with C++17 indrad GNOME-style glass desktop, ttyd, safe gpiod header control, and /boot/indra.conf provisioning.",
         proj_ids_desc: "Zero-heap baremetal Intrusion Detection & Safe-Stop SDK (#include <kore-ids.h>) for ESP32 (5,792 B footprint, ~9.7 us @ 240 MHz), RPi3 AArch64 MMIO, CAN/TWAI, and ROS 2 Jazzy — detecting 17 cyber-physical attack classes with HMAC-SHA256 audit chaining.",
         proj_patrol_desc: "Domestic patrol robot fusing ultrasonic and ToF LiDAR obstacle avoidance with C++ V4L2 video streaming, BLE GATT health telemetry (SpO2/BP) over MQTT, and ROS 2 TF2 spatial tracking.",
         proj_dispenser_desc: "ESP32 Zephyr RTOS elder-care medication unit featuring stepper glide, MOSFET 12V solenoid lock, biometric/RFID authentication, INA219 anti-lockout power guard, and MQTT smart-plug automation.",
@@ -627,7 +633,7 @@
         contact_rights: "&copy; 2026 Yama Narendra Reddy (Indra).",
         contact_status: "System Status: <strong style=\"color:var(--emerald);font-weight:600;\">Online</strong>",
         phrases: [
-          "KoraOS — Mainline Linux 6.18.67 arm64 + korad C++17 Web Desktop",
+          "IndraOS-Light — Mainline Linux 6.18.67 arm64 + indrad C++17 Web Desktop",
           "Kore-IDS — Zero-Heap Baremetal Safe-Stop IDS (10.5M fps)",
           "Zephyr RTOS & Deterministic Embedded Actuation",
           "Sim-to-Real Dexterous Manipulation & Edge Vision",
@@ -637,14 +643,15 @@
       ja: {
         nav_status: "組込み・ロボティクス・Linux",
         nav_about: "概要",
-        nav_koraos: "KoraOS",
+        nav_indraos: "IndraOS-Light",
         nav_projects: "プロジェクト",
         nav_stack: "技術構成",
         nav_connect: "連絡先",
         hero_tag: "フィジカルAI・組込みLinux・ロボティクス",
         hero_quote: "「ソフトウェアは素晴らしい。しかし物理世界を動かすソフトウェアはさらに素晴らしい。」",
-        hero_desc: "Mainline Linux 6.18 arm64ディストリビューション（KoraOS）やZephyr RTOSによるハードウェア制御から、ROS 2 Jazzy侵入検知システム、エッジ画像認識まで、決定論的で信頼性の高い組込み・ロボットシステムを構築しています。",
-        hero_btn_koraos: "KoraOSを見る",
+        hero_desc: "Mainline Linux 6.18 arm64ディストリビューション（IndraOS-Light）やZephyr RTOSによるハードウェア制御から、ROS 2 Jazzy侵入検知システム、エッジ画像認識まで、決定論的で信頼性の高い組込み・ロボットシステムを構築しています。",
+        headless_tip: "<strong>モニターもキーボードも不要です。</strong> ノートPCやスマートフォンから <code>http://indra.local</code>（またはボードのIP）を開くだけで、<strong>Maya</strong> デスクトップをブラウザで操作できます。",
+        hero_btn_indraos: "IndraOS-Lightを見る",
         hero_btn_code: "主要プロジェクト",
         spec_edu_k: "学歴", spec_edu_v: "CSE (IoT) 専攻 ’27年卒予定",
         spec_focus_k: "主要言語",
@@ -652,10 +659,10 @@
         spec_lang_k: "言語", spec_lang_v: "英語・テルグ語・日本語(学習中)",
         spec_goal_k: "希望領域", spec_goal_v: "日本での組込み・ロボット開発",
         spot_kicker: "主要システム開発",
-        spot_title: "KoraOS — ミニマル・ヘッドレス aarch64 Linux",
-        spot_sub: "Linux Kernel 6.18.67 LTS + Ubuntu 24.04 glibc + BusyBox initで構成した再現可能なカスタムARM64 OS。C++17製Webデスクトップ（korad）を搭載。",
-        spot_cta: "KoraOS専用ページへ →",
-        spot_body: "initramfsなしで単一の2.8 GBハイブリッドイメージからRaspberry Pi 3/4/5、UEFI環境、U-Boot SBCで起動可能。FAT32上の<code>/boot/kora.conf</code>によるヘッドレスWi-Fi/SSH設定、mDNS (<code>kora.local</code>)、安全な40ピン<code>gpiod</code>制御を実装しています。",
+        spot_title: "IndraOS-Light — ミニマル・ヘッドレス aarch64 Linux",
+        spot_sub: "Linux Kernel 6.18.67 LTS + Ubuntu 24.04 glibc + BusyBox initで構成した再現可能なカスタムARM64 OS。C++17製Webデスクトップ（indrad）を搭載。",
+        spot_cta: "IndraOS-Light専用ページへ →",
+        spot_body: "initramfsなしで単一の2.8 GBハイブリッドイメージからRaspberry Pi 3/4/5、UEFI環境、U-Boot SBCで起動可能。FAT32上の<code>/boot/indra.conf</code>によるヘッドレスWi-Fi/SSH設定、mDNS (<code>indra.local</code>)、安全な40ピン<code>gpiod</code>制御を実装しています。",
         spot_btn_dl: "イメージをダウンロード (.img.xz)",
         spot_btn_arch: "アーキテクチャ詳細 →",
         proj_kicker: "エンジニアリング実績",
@@ -675,7 +682,7 @@
         badge_research: "研究開発",
         badge_dev: "設計研究",
         badge_hold: "保留中",
-        proj_koraos_desc: "Linux 6.18.67 LTS、Ubuntu 24.04ルートFS、BusyBox initによる組込み向けヘッドレスarm64 Linux。C++17製koradによるGNOME風Webデスクトップ、ttyd、安全なgpiodピン制御を搭載。",
+        proj_indraos_desc: "Linux 6.18.67 LTS、Ubuntu 24.04ルートFS、BusyBox initによる組込み向けヘッドレスarm64 Linux。C++17製indradによるGNOME風Webデスクトップ、ttyd、安全なgpiodピン制御を搭載。",
         proj_ids_desc: "単一ヘッダ (#include <kore-ids.h>) で組み込めるゼロヒープ ベアメタル侵入検知＆セーフストップSDK。ESP32実機(5,792 B・約9.7 us @ 240MHz)、RPi3 AArch64、CAN/TWAI、ROS 2 Jazzy対応、17種の攻撃検知とHMAC-SHA256監査台帳を実装。",
         proj_patrol_desc: "超音波・ToF LiDAR障害物回避、C++ V4L2映像配信、MQTT経由BLE生体計測、ROS 2 TF2空間追跡を統合した見守り巡回ロボット。",
         proj_dispenser_desc: "ESP32 + Zephyr RTOSベースのスマート投薬ボックス。ステッピング駆動、MOSFET 12Vソレノイド錠、RFID認証、INA219電源保護を実装。",
@@ -699,7 +706,7 @@
         contact_rights: "&copy; 2026 Yama Narendra Reddy (Indra).",
         contact_status: "ステータス: <strong style=\"color:var(--emerald);font-weight:600;\">稼働中</strong>",
         phrases: [
-          "KoraOS — Mainline Linux 6.18.67 arm64 + korad C++17 Web環境",
+          "IndraOS-Light — Mainline Linux 6.18.67 arm64 + indrad C++17 Web環境",
           "Kore-IDS — ゼロヒープ・ベアメタル安全停止IDS (10.5M fps)",
           "Zephyr RTOS &amp; 高信頼組込みファームウェア設計",
           "Sim-to-Real ロボットハンド操作・エッジビジョン",
@@ -709,14 +716,15 @@
       te: {
         nav_status: "ఎంబెడెడ్ · రోబోటిక్స్ · Linux",
         nav_about: "నా గురించి",
-        nav_koraos: "KoraOS",
+        nav_indraos: "IndraOS-Light",
         nav_projects: "ప్రాజెక్టులు",
         nav_stack: "టెక్ స్టాక్",
         nav_connect: "సంప్రదించండి",
         hero_tag: "ఫిజికల్ AI · ఎంబెడెడ్ Linux · రోబోటిక్స్",
         hero_quote: "“సాఫ్ట్‌వేర్ గొప్పదే, కానీ భౌతిక ప్రపంచాన్ని కదిలించే సాఫ్ట్‌వేర్ ఇంకా గొప్పది.”",
-        hero_desc: "మెయిన్‌లైన్ Linux 6.18 arm64 ఆపరేటింగ్ సిస్టమ్ (KoraOS), Zephyr RTOS హార్డ్‌వేర్ కంట్రోల్ నుండి ROS 2 Jazzy ఇంట్రూజన్ డిటెక్షన్ మరియు ఎడ్జ్ కంప్యూటర్ విజన్ వరకు రియల్-టైమ్ సిస్టమ్స్ నిర్మిస్తున్నాను.",
-        hero_btn_koraos: "KoraOS చూడండి",
+        hero_desc: "మెయిన్‌లైన్ Linux 6.18 arm64 ఆపరేటింగ్ సిస్టమ్ (IndraOS-Light), Zephyr RTOS హార్డ్‌వేర్ కంట్రోల్ నుండి ROS 2 Jazzy ఇంట్రూజన్ డిటెక్షన్ మరియు ఎడ్జ్ కంప్యూటర్ విజన్ వరకు రియల్-టైమ్ సిస్టమ్స్ నిర్మిస్తున్నాను.",
+        headless_tip: "<strong>మానిటర్ లేదా కీబోర్డ్ అవసరం లేదు.</strong> మీ ల్యాప్‌టాప్ లేదా ఫోన్ నుండి <code>http://indra.local</code> (లేదా బోర్డ్ IP) తెరవండి — <strong>Maya</strong> డెస్క్‌టాప్ బ్రౌజర్‌లో నడుస్తుంది.",
+        hero_btn_indraos: "IndraOS-Light చూడండి",
         hero_btn_code: "ప్రధాన సిస్టమ్స్",
         spec_edu_k: "విద్య", spec_edu_v: "B.Tech CSE (IoT) ’27",
         spec_focus_k: "భాషలు",
@@ -724,10 +732,10 @@
         spec_lang_k: "మాట్లాడే భాషలు", spec_lang_v: "తెలుగు · English · హిందీ · జపనీస్",
         spec_goal_k: "లక్ష్యం", spec_goal_v: "జపాన్ రోబోటిక్స్ / ఎంబెడెడ్",
         spot_kicker: "ప్రధాన సిస్టమ్స్ బిల్డ్",
-        spot_title: "KoraOS — మినిమల్ హెడ్‌లెస్ aarch64 Linux",
+        spot_title: "IndraOS-Light — మినిమల్ హెడ్‌లెస్ aarch64 Linux",
         spot_sub: "Linux Kernel 6.18.67 LTS + Ubuntu 24.04 glibc + BusyBox init తో రూపొందించిన ARM64 OS, C++17 Web డెస్క్‌టాప్‌తో.",
-        spot_cta: "KoraOS పేజీ చూడండి →",
-        spot_body: "ఒకే 2.8 GB హైబ్రిడ్ ఇమేజ్ నుండి Raspberry Pi, UEFI VMs, U-Boot SBCలపై initramfs లేకుండా బూట్ అవుతుంది. <code>/boot/kora.conf</code> ద్వారా Wi-Fi/SSH సెటప్, <code>kora.local</code> mDNS మరియు సురక్షిత 40-పిన్ GPIO నియంత్రణ కలిగి ఉంటుంది.",
+        spot_cta: "IndraOS-Light పేజీ చూడండి →",
+        spot_body: "ఒకే 2.8 GB హైబ్రిడ్ ఇమేజ్ నుండి Raspberry Pi, UEFI VMs, U-Boot SBCలపై initramfs లేకుండా బూట్ అవుతుంది. <code>/boot/indra.conf</code> ద్వారా Wi-Fi/SSH సెటప్, <code>indra.local</code> mDNS మరియు సురక్షిత 40-పిన్ GPIO నియంత్రణ కలిగి ఉంటుంది.",
         spot_btn_dl: "ఇమేజ్ డౌన్‌లోడ్ (.img.xz)",
         spot_btn_arch: "ఆర్కిటెక్చర్ & డాక్స్ →",
         proj_kicker: "ఇంజనీరింగ్ వర్క్‌బెంచ్",
@@ -747,7 +755,7 @@
         badge_research: "పరిశోధన",
         badge_dev: "ఆర్కిటెక్చర్",
         badge_hold: "హోల్డ్‌లో",
-        proj_koraos_desc: "Linux 6.18.67 LTS, Ubuntu 24.04 యూజర్‌ల్యాండ్, BusyBox init తో రూపొందించిన హెడ్‌లెస్ arm64 Linux; C++17 korad GNOME గ్లాస్ వెబ్ డెస్క్‌టాప్ మరియు సురక్షిత gpiod కంట్రోల్‌తో.",
+        proj_indraos_desc: "Linux 6.18.67 LTS, Ubuntu 24.04 యూజర్‌ల్యాండ్, BusyBox init తో రూపొందించిన హెడ్‌లెస్ arm64 Linux; C++17 indrad GNOME గ్లాస్ వెబ్ డెస్క్‌టాప్ మరియు సురక్షిత gpiod కంట్రోల్‌తో.",
         proj_ids_desc: "సింగిల్ హెడర్ (#include <kore-ids.h>) జీరో-హీప్ బేర్‌మెటల్ ఇంట్రూజన్ డిటెక్షన్ & సేఫ్-స్టాప్ SDK: ESP32 (5,792 B, ~9.7 us @ 240 MHz), RPi3 AArch64 MMIO, CAN/TWAI మరియు ROS 2 Jazzy కోసం 17 రకాల సైబర్-ఫిజికల్ దాడులను గుర్తిస్తుంది.",
         proj_patrol_desc: "అల్ట్రాసోనిక్, ToF LiDAR అవరోధ గుర్తింపు, C++ V4L2 వీడియో, BLE హెల్త్ టెలిమెట్రీ మరియు ROS 2 TF2 ట్రాకింగ్‌తో కూడిన హోమ్ పెట్రోల్ రోబోట్.",
         proj_dispenser_desc: "ESP32 Zephyr RTOS స్మార్ట్ మెడిసిన్ కంపార్ట్‌మెంట్: స్టెప్పర్ గ్లైడ్, MOSFET సోలినాయిడ్ లాక్, RFID యాక్సెస్, INA219 పవర్ గార్డ్ మరియు MQTT ఆటోమేషన్.",
@@ -771,7 +779,7 @@
         contact_rights: "&copy; 2026 యమ నరేంద్ర రెడ్డి (Indra).",
         contact_status: "సిస్టమ్ స్టేటస్: <strong style=\"color:var(--emerald);font-weight:600;\">ఆన్‌లైన్</strong>",
         phrases: [
-          "KoraOS — Mainline Linux 6.18.67 arm64 + korad C++17 Web డెస్క్‌టాప్",
+          "IndraOS-Light — Mainline Linux 6.18.67 arm64 + indrad C++17 Web డెస్క్‌టాప్",
           "Kore-IDS — జీరో-హీప్ బేర్‌మెటల్ సేఫ్-స్టాప్ IDS (10.5M fps)",
           "Zephyr RTOS &amp; రియల్-టైమ్ ఎంబెడెడ్ సిస్టమ్స్",
           "Sim-to-Real రోబోట్ మేనిప్యులేషన్ &amp; ఎడ్జ్ విజన్",
