@@ -93,8 +93,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand-mark img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform: scale(1.16);
+  object-fit: contain;
 }
 
 .brand-caret { color: var(--crimson); }
@@ -377,13 +376,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .crest-frame img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform: scale(1.14);
+  object-fit: contain;
+  transform: scale(1);
   transition: transform 0.45s ease;
 }
 
 .profile-card:hover .crest-frame img {
-  transform: scale(1.17);
+  transform: scale(1.04);
 }
 
 .crest-caption {
