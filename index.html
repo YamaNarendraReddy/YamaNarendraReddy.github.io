@@ -243,14 +243,14 @@
 
         <div class="filter-bar" role="tablist" aria-label="Project categories">
           <button type="button" class="filter-btn active" onclick="filterProjects('all', this)" data-i18n="filter_all">All Systems (11)</button>
-          <button type="button" class="filter-btn" onclick="filterProjects('systems', this)" data-i18n="filter_systems">OS, Kernel &amp; Compilers</button>
-          <button type="button" class="filter-btn" onclick="filterProjects('robotics', this)" data-i18n="filter_robotics">Robotics &amp; Physical AI</button>
-          <button type="button" class="filter-btn" onclick="filterProjects('tools', this)" data-i18n="filter_tools">Developer Tools &amp; Vision</button>
+          <button type="button" class="filter-btn" onclick="filterProjects('embedded', this)" data-i18n="filter_embedded">Embedded / IoT</button>
+          <button type="button" class="filter-btn" onclick="filterProjects('robotics', this)" data-i18n="filter_robotics">Robotics</button>
+          <button type="button" class="filter-btn" onclick="filterProjects('systems', this)" data-i18n="filter_systems">Systems (OS &amp; AI Agentic Tools)</button>
         </div>
 
         <div class="cards-grid" id="projects-grid">
           <!-- 1. IndraOS-Light -->
-          <article class="card card-featured project-card" data-category="systems robotics">
+          <article class="card card-featured project-card" data-category="systems embedded">
             <div class="card-top">
               <h3 class="card-title">IndraOS-Light</h3>
               <span class="pill pill-emerald" data-i18n="badge_shipped">Hardware Tested</span>
@@ -271,7 +271,7 @@
           </article>
 
           <!-- 2. Core-IDS -->
-          <article class="card card-featured project-card" data-category="systems robotics tools">
+          <article class="card card-featured project-card" data-category="embedded robotics">
             <div class="card-top">
               <h3 class="card-title">Core-IDS</h3>
               <span class="pill pill-crimson" data-i18n="badge_ids">Baremetal C++20</span>
@@ -292,7 +292,7 @@
           </article>
 
           <!-- 3. Home Patrol & BLE Robot -->
-          <article class="card project-card" data-category="robotics">
+          <article class="card project-card" data-category="robotics embedded">
             <div class="card-top">
               <h3 class="card-title">Home Patrol &amp; BLE Robot</h3>
               <span class="pill pill-emerald" data-i18n="badge_proto">ROS 2 + BLE</span>
@@ -313,7 +313,7 @@
           </article>
 
           <!-- 4. Smart Med Dispenser -->
-          <article class="card project-card" data-category="robotics systems">
+          <article class="card project-card" data-category="embedded">
             <div class="card-top">
               <h3 class="card-title">Smart Med Dispenser</h3>
               <span class="pill pill-crimson" data-i18n="badge_zephyr">Zephyr RTOS</span>
@@ -334,7 +334,7 @@
           </article>
 
           <!-- 5. Vid CLI -->
-          <article class="card project-card" data-category="tools systems">
+          <article class="card project-card" data-category="systems">
             <div class="card-top">
               <h3 class="card-title">Vid CLI</h3>
               <span class="pill" data-i18n="badge_active">Active</span>
@@ -374,7 +374,7 @@
           </article>
 
           <!-- 7. Telugu-Japanese OCR -->
-          <article class="card project-card" data-category="tools robotics">
+          <article class="card project-card" data-category="systems">
             <div class="card-top">
               <h3 class="card-title">Telugu-Japanese OCR</h3>
               <span class="pill" data-i18n="badge_oss">Open Source</span>
@@ -415,7 +415,7 @@
           </article>
 
           <!-- 9. MCAP File Analysis -->
-          <article class="card project-card" data-category="robotics tools">
+          <article class="card project-card" data-category="robotics systems">
             <div class="card-top">
               <h3 class="card-title">MCAP Analysis</h3>
               <span class="pill" data-i18n="badge_research">Research</span>
@@ -455,7 +455,7 @@
           </article>
 
           <!-- 11. Goodix GXFP501C -->
-          <article class="card project-card" data-category="systems">
+          <article class="card project-card" data-category="embedded systems">
             <div class="card-top">
               <h3 class="card-title">Goodix 501C-SPI</h3>
               <span class="pill pill-amber" data-i18n="badge_hold">On Hold</span>
@@ -596,9 +596,9 @@
         proj_title: "Selected Systems & Projects",
         proj_subtitle: "Operating systems, RTOS firmware, ROS 2 security tooling, compilers, and physical AI research.",
         filter_all: "All Systems (11)",
-        filter_systems: "OS, Kernel & Compilers",
-        filter_robotics: "Robotics & Physical AI",
-        filter_tools: "Developer Tools & Vision",
+        filter_embedded: "Embedded / IoT",
+        filter_robotics: "Robotics",
+        filter_systems: "Systems (OS & AI Agentic Tools)",
         badge_shipped: "Hardware Tested",
         badge_ids: "Baremetal C++20",
         badge_proto: "ROS 2 + BLE",
@@ -669,9 +669,9 @@
         proj_title: "システム &amp; プロジェクト一覧",
         proj_subtitle: "独自Linux OS、RTOSファームウェア、ROS 2セキュリティ、静的解析コンパイラ、フィジカルAI研究。",
         filter_all: "すべて (11)",
-        filter_systems: "OS・カーネル・コンパイラ",
-        filter_robotics: "ロボティクス・フィジカルAI",
-        filter_tools: "開発ツール・画像認識",
+        filter_embedded: "組込み・IoT",
+        filter_robotics: "ロボティクス",
+        filter_systems: "システム (OS・AIエージェントツール)",
         badge_shipped: "実機検証済",
         badge_ids: "ベアメタル C++20",
         badge_proto: "ROS 2 + BLE",
@@ -742,9 +742,9 @@
         proj_title: "సిస్టమ్స్ &amp; ప్రాజెక్టులు",
         proj_subtitle: "ఆపరేటింగ్ సిస్టమ్స్, RTOS ఫర్మ్‌వేర్, ROS 2 సెక్యూరిటీ, కంపైలర్లు మరియు ఫిజికల్ AI పరిశోధన.",
         filter_all: "అన్ని సిస్టమ్స్ (11)",
-        filter_systems: "OS, కర్నల్ & కంపైలర్లు",
-        filter_robotics: "రోబోటిక్స్ & ఫిజికల్ AI",
-        filter_tools: "టూల్స్ & విజన్",
+        filter_embedded: "ఎంబెడెడ్ / IoT",
+        filter_robotics: "రోబోటిక్స్",
+        filter_systems: "సిస్టమ్స్ (OS & AI ఏజెంటిక్ టూల్స్)",
         badge_shipped: "హార్డ్‌వేర్ టెస్టెడ్",
         badge_ids: "బేర్‌మెటల్ C++20",
         badge_proto: "ROS 2 + BLE",
