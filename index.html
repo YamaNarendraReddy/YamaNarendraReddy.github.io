@@ -48,6 +48,31 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+  <div id="lang-modal" class="lang-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
+    <div class="lang-modal-card">
+      <div class="lang-modal-kicker">LANGUAGE / 言語選択 / భాషను ఎంచుకోండి</div>
+      <h2 id="lang-modal-title" class="lang-modal-title">Choose your preferred language</h2>
+      <p class="lang-modal-sub">Select a tailored experience — English specs, Industry-standard Japanese, or Telugu with a touch of engineering humour.</p>
+      <div class="lang-choice-grid">
+        <button type="button" class="lang-choice-btn" onclick="chooseLanguage('en')">
+          <span class="lang-choice-code">EN · /en/</span>
+          <span class="lang-choice-name">English</span>
+          <span class="lang-choice-note">Production systems &amp; robotics engineering portfolio.</span>
+        </button>
+        <button type="button" class="lang-choice-btn" onclick="chooseLanguage('te')">
+          <span class="lang-choice-code">TE · /te/</span>
+          <span class="lang-choice-name">తెలుగు</span>
+          <span class="lang-choice-note">మన భాషలో, కొంచెం టెక్… కొంచెం ఫన్!</span>
+        </button>
+        <button type="button" class="lang-choice-btn" onclick="chooseLanguage('ja')">
+          <span class="lang-choice-code">JA · /ja/</span>
+          <span class="lang-choice-name">日本語</span>
+          <span class="lang-choice-note">日本の産業・組込みロボティクス標準仕様。</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container nav-inner">
       <div style="display:flex;align-items:center;gap:12px;">
@@ -644,35 +669,35 @@
         nav_status: "組込み・ロボティクス・Linux",
         nav_about: "概要",
         nav_indraos: "IndraOS-Light",
-        nav_projects: "プロジェクト",
+        nav_projects: "開発実績",
         nav_stack: "技術構成",
-        nav_connect: "連絡先",
+        nav_connect: "お問い合わせ",
         hero_tag: "フィジカルAI・組込みLinux・ロボティクス",
-        hero_quote: "「ソフトウェアは素晴らしい。しかし物理世界を動かすソフトウェアはさらに素晴らしい。」",
-        hero_desc: "Mainline Linux 6.18 arm64ディストリビューション（IndraOS-Light）やZephyr RTOSによるハードウェア制御から、ROS 2 Jazzy侵入検知システム、エッジ画像認識まで、決定論的で信頼性の高い組込み・ロボットシステムを構築しています。",
-        headless_tip: "<strong>モニターもキーボードも不要です。</strong> ノートPCやスマートフォンから <code>http://indra.local</code>（またはボードのIP）を開くだけで、<strong>Maya</strong> デスクトップをブラウザで操作できます。",
-        hero_btn_indraos: "IndraOS-Lightを見る",
-        hero_btn_code: "主要プロジェクト",
-        spec_edu_k: "学歴", spec_edu_v: "CSE (IoT) 専攻 ’27年卒予定",
+        hero_quote: "「ソフトウェアは素晴らしい。しかし物理世界を駆動するソフトウェアはさらに素晴らしい。」",
+        hero_desc: "Mainline Linux 6.18 arm64ディストリビューション（IndraOS-Light）およびZephyr RTOSによる実機制御から、ROS 2 Jazzy向け決定論的侵入検知（Core-IDS）、エッジ画像処理まで、産業水準の信頼性と安全性を備えた組込み・ロボットシステムを設計・実装しています。",
+        headless_tip: "<strong>モニター・キーボード不要のヘッドレス運用に対応。</strong> 同一ネットワーク上のPCまたはスマートフォンから <code>http://indra.local</code>（またはボードIP）へアクセスするだけで、ブラウザ上の <strong>Maya</strong> デスクトップから即座に制御可能です。",
+        hero_btn_indraos: "IndraOS-Light を見る",
+        hero_btn_code: "主要開発実績",
+        spec_edu_k: "学歴", spec_edu_v: "B.Tech CSE (IoT専攻) 2027年卒業予定",
         spec_focus_k: "主要言語",
-        spec_hw_k: "ターゲット",
-        spec_lang_k: "言語", spec_lang_v: "英語・テルグ語・日本語(学習中)",
-        spec_goal_k: "希望領域", spec_goal_v: "日本での組込み・ロボット開発",
-        spot_kicker: "主要システム開発",
+        spec_hw_k: "対応実機",
+        spec_lang_k: "対応言語", spec_lang_v: "英語・テルグ語・ヒンディー語・日本語(学習中)",
+        spec_goal_k: "希望領域", spec_goal_v: "日本国内での組込み・ロボティクス開発",
+        spot_kicker: "フラッグシップ基盤開発",
         spot_title: "IndraOS-Light — ミニマル・ヘッドレス aarch64 Linux",
-        spot_sub: "Linux Kernel 6.18.67 LTS + Ubuntu 24.04 glibc + BusyBox initで構成した再現可能なカスタムARM64 OS。C++17製Webデスクトップ（indrad）を搭載。",
-        spot_cta: "IndraOS-Light専用ページへ →",
-        spot_body: "initramfsなしで単一の2.8 GBハイブリッドイメージからRaspberry Pi 3/4/5、UEFI環境、U-Boot SBCで起動可能。FAT32上の<code>/boot/indra.conf</code>によるヘッドレスWi-Fi/SSH設定、mDNS (<code>indra.local</code>)、安全な40ピン<code>gpiod</code>制御を実装しています。",
+        spot_sub: "Linux Kernel 6.18.67 LTS + Ubuntu 24.04 glibc + BusyBox init により構築した再現性の高いARM64組込みOS。C++17製Webデスクトップ（indrad）を統合。",
+        spot_cta: "IndraOS-Light 詳細ページへ →",
+        spot_body: "initramfs不要の単一2.8 GBハイブリッドイメージにより、Raspberry Pi 3/4/5、UEFI環境、U-Boot SBCでの起動を実証済み。FAT32上の <code>/boot/indra.conf</code> によるヘッドレスWi-Fi/SSH構成、mDNS (<code>indra.local</code>)、および安全な40ピン <code>gpiod</code> ハードウェア制御を備えています。",
         spot_btn_dl: "イメージをダウンロード (.img.xz)",
-        spot_btn_arch: "アーキテクチャ詳細 →",
+        spot_btn_arch: "アーキテクチャ仕様 →",
         proj_kicker: "エンジニアリング実績",
-        proj_title: "システム &amp; プロジェクト一覧",
-        proj_subtitle: "独自Linux OS、RTOSファームウェア、ROS 2セキュリティ、静的解析コンパイラ、フィジカルAI研究。",
+        proj_title: "システム &amp; 開発プロジェクト",
+        proj_subtitle: "独自組込みLinux、RTOSファームウェア、ROS 2サイバー物理セキュリティ、静的解析コンパイラ、フィジカルAI研究。",
         filter_all: "すべて (11)",
         filter_embedded: "組込み・IoT",
         filter_robotics: "ロボティクス",
-        filter_systems: "システム (OS・AIエージェントツール)",
-        badge_shipped: "実機検証済",
+        filter_systems: "システム (OS・解析ツール)",
+        badge_shipped: "実機検証済み",
         badge_ids: "ベアメタル C++20",
         badge_proto: "ROS 2 + BLE",
         badge_zephyr: "Zephyr RTOS",
@@ -681,109 +706,109 @@
         badge_oss: "オープンソース",
         badge_research: "研究開発",
         badge_dev: "設計研究",
-        badge_hold: "保留中",
-        proj_indraos_desc: "Linux 6.18.67 LTS、Ubuntu 24.04ルートFS、BusyBox initによる組込み向けヘッドレスarm64 Linux。C++17製indradによるGNOME風Webデスクトップ、ttyd、安全なgpiodピン制御を搭載。",
-        proj_ids_desc: "単一ヘッダ (#include <core-ids.h>) で組み込めるゼロヒープ ベアメタル侵入検知＆セーフストップSDK。ESP32実機(5,792 B・約9.7 us @ 240MHz)、RPi3 AArch64、CAN/TWAI、ROS 2 Jazzy対応、17種の攻撃検知とHMAC-SHA256監査台帳を実装。",
-        proj_patrol_desc: "超音波・ToF LiDAR障害物回避、C++17 V4L2 mmap映像配信、IEEE-11073 BLE GATT生体計測(SpO2/血圧)のMQTT連携、ROS 2 TF2空間追跡、ESP32エッジファームウェアを統合した見守り巡回ロボット。19件のGTest/PyTestで検証済み。",
-        proj_dispenser_desc: "ESP32 + Zephyr RTOSベースの高齢者向けスマート投薬ボックス。メッセージ駆動zbusステートマシン、RFID/指紋認証ゲート、INA219フェイルセーフ電源ガード、QoS 1 MQTTスマートプラグ制御を実装。7件のztestとnative_sim CIで検証。",
-        proj_vid_desc: "検証駆動型ルーティングと対話型PTYシェルを備えた自律マルチモデルCLIコーディング支援ツール。",
-        proj_tarka_desc: "インド論理学（タルカ・シャーストラ）に着想を得たC/C++メモリ安全性・未定義動作検証用コンパイラ/静的解析器。",
-        proj_ocr_desc: "テルグ語と日本語（漢字・仮名）の文字認識および相互翻訳を行うマルチリンガルニューラルOCRパイプライン。",
-        proj_sim2real_desc: "物理シミュレーション上の強化学習・VLAポリシーを実機ロボットハンドへ転移するSim-to-Real器用操作研究。",
-        proj_mcap_desc: "Model Context Protocol (MCP) を用いてROS 2 MCAPログから運動学・テレメトリを抽出する解析基盤。",
-        proj_indra_desc: "HDD I/O最適化とエッジ向け小規模言語モデルワークフローに焦点を当てた独自OS研究。",
-        proj_goodix_desc: "Goodix GXFP501C (ACPI GDIX51C0) 指紋センサー向けLinux SPIドライバ解析。技術資料未公開のため一時保留。",
-        stack_kicker: "技術領域",
+        badge_hold: "資料待ち保留",
+        proj_indraos_desc: "Mainline Linux 6.18.67 LTS、Ubuntu 24.04ユーザ空間、BusyBox initによる組込み向けヘッドレスarm64 Linux。C++17製indradによるWebデスクトップ、ttyd、安全なgpiodピン制御を実装。",
+        proj_ids_desc: "単一ヘッダ (#include <core-ids.h>) で組み込めるゼロヒープ・ベアメタル侵入検知＆セーフストップSDK。ESP32実機(5,792 B・約9.7 us @ 240MHz)、RPi3 AArch64 MMIO、CAN/TWAI、ROS 2 Jazzyに対応し、17種のサイバー物理攻撃検知とHMAC-SHA256監査台帳を備えています。",
+        proj_patrol_desc: "超音波・ToF LiDARのセンサ融合によるフェイルセーフ障害物回避、C++17 V4L2 mmap映像配信、IEEE-11073準拠BLE GATT生体計測(SpO2/血圧)のMQTT連携、ROS 2 TF2空間追跡、ESP32エッジファームウェアを統合した家庭用見守り巡回ロボット。19件のGTest/PyTestで検証済み。",
+        proj_dispenser_desc: "ESP32 + Zephyr RTOSベースの高齢者向けスマート投薬支援ユニット。メッセージ駆動zbusステートマシン、RFID/指紋認証ゲート、INA219フェイルセーフ電源監視、QoS 1 MQTTスマートプラグ制御を実装。7件のztestおよびnative_sim CIで動作検証済み。",
+        proj_vid_desc: "検証駆動型ルーティングと対話型PTYシェル実行を備えた自律マルチモデルCLI開発支援ツール。",
+        proj_tarka_desc: "インド論理学（タルカ・シャーストラ）に着想を得た、C/C++のメモリ安全性および未定義動作を検証する診断コンパイラ・静的解析器。",
+        proj_ocr_desc: "テルグ語および日本語（漢字・仮名）の文字認識と相互翻訳を行うマルチリンガルOCRパイプライン。",
+        proj_sim2real_desc: "物理シミュレーション上で学習したVLA・強化学習方策を実機ロボットハンドへ転移するSim-to-Real器用操作研究。",
+        proj_mcap_desc: "Model Context Protocol (MCP) を活用し、ROS 2 MCAP記録データから運動学・テレメトリを自動抽出する解析基盤。",
+        proj_indra_desc: "HDD I/O最適化およびエッジ向け小規模言語モデルワークフローに焦点を当てた独自OS研究。",
+        proj_goodix_desc: "Goodix GXFP501C (ACPI GDIX51C0) 指紋センサー向けLinuxカーネルSPIドライバ解析。技術資料未公開のため一時保留。",
+        stack_kicker: "専門領域",
         stack_title: "技術アーキテクチャ &amp; スタック",
-        stack_subtitle: "ボード立ち上げ、カーネルデバッグ、リアルタイム制御ループで活用している技術群。",
+        stack_subtitle: "ボード立ち上げ、カーネルデバッグ、リアルタイム制御ループにおいて実務・開発で運用している技術群です。",
         stack_cat_1: "言語 &amp; OS",
         stack_cat_2: "組込み &amp; RTOS",
         stack_cat_3: "ロボティクス &amp; AI",
-        stack_cat_4: "バス通信 &amp; デバッグ",
+        stack_cat_4: "車載/産業バス &amp; デバッグ",
         contact_kicker: "お問い合わせ",
-        contact_title: "コンタクト",
-        contact_seeking: "日本およびインドにおける組込みシステム、Linux基盤、ロボティクス、フィジカルAI分野でのエンジニア職・共同開発のご相談をお待ちしています。",
+        contact_title: "ご連絡・ご相談",
+        contact_seeking: "日本およびインドにおける組込みシステム開発、Linux基盤、ロボティクス、フィジカルAI分野でのエンジニア採用・共同開発のご相談をお待ちしております。",
         contact_rights: "&copy; 2026 Yama Narendra Reddy (Indra).",
-        contact_status: "ステータス: <strong style=\"color:var(--emerald);font-weight:600;\">稼働中</strong>",
+        contact_status: "稼働ステータス: <strong style=\"color:var(--emerald);font-weight:600;\">オンライン</strong>",
         phrases: [
           "IndraOS-Light — Mainline Linux 6.18.67 arm64 + indrad C++17 Web環境",
           "Core-IDS — ゼロヒープ・ベアメタル安全停止IDS (10.5M fps)",
-          "Zephyr RTOS &amp; 高信頼組込みファームウェア設計",
-          "Sim-to-Real ロボットハンド操作・エッジビジョン",
-          "日本の組込み・ロボティクス標準を目指したシステム開発"
+          "Zephyr RTOS &amp; フェイルセーフ組込みファームウェア設計",
+          "Sim-to-Real ロボットハンド操作 &amp; エッジビジョン",
+          "日本の産業・介護ロボティクス標準に準拠したシステム開発"
         ]
       },
       te: {
-        nav_status: "ఎంబెడెడ్ · రోబోటిక్స్ · Linux",
+        nav_status: "ఎంబెడెడ్ · రోబోటిక్స్ · Linux (నిద్ర తక్కువ, కోడ్ ఎక్కువ)",
         nav_about: "నా గురించి",
         nav_indraos: "IndraOS-Light",
         nav_projects: "ప్రాజెక్టులు",
         nav_stack: "టెక్ స్టాక్",
         nav_connect: "సంప్రదించండి",
         hero_tag: "ఫిజికల్ AI · ఎంబెడెడ్ Linux · రోబోటిక్స్",
-        hero_quote: "“సాఫ్ట్‌వేర్ గొప్పదే, కానీ భౌతిక ప్రపంచాన్ని కదిలించే సాఫ్ట్‌వేర్ ఇంకా గొప్పది.”",
-        hero_desc: "మెయిన్‌లైన్ Linux 6.18 arm64 ఆపరేటింగ్ సిస్టమ్ (IndraOS-Light), Zephyr RTOS హార్డ్‌వేర్ కంట్రోల్ నుండి ROS 2 Jazzy ఇంట్రూజన్ డిటెక్షన్ మరియు ఎడ్జ్ కంప్యూటర్ విజన్ వరకు రియల్-టైమ్ సిస్టమ్స్ నిర్మిస్తున్నాను.",
-        headless_tip: "<strong>మానిటర్ లేదా కీబోర్డ్ అవసరం లేదు.</strong> మీ ల్యాప్‌టాప్ లేదా ఫోన్ నుండి <code>http://indra.local</code> (లేదా బోర్డ్ IP) తెరవండి — <strong>Maya</strong> డెస్క్‌టాప్ బ్రౌజర్‌లో నడుస్తుంది.",
+        hero_quote: "“సాఫ్ట్‌వేర్ రాయడం బాగుంటుంది… కానీ ఆ కోడ్‌తో ఒక రోబోట్ ఇల్లు మొత్తం తిరిగితే ఆ కిక్కే వేరు!”",
+        hero_desc: "మెయిన్‌లైన్ Linux 6.18 arm64 OS (IndraOS-Light), Zephyr RTOS హార్డ్‌వేర్ కంట్రోల్ నుండి ROS 2 Jazzy ఇంట్రూజన్ డిటెక్షన్ వరకు అన్నీ నేనే బిల్డ్ చేస్తున్నాను. (అవును, అర్ధరాత్రి 2 గంటలకు వచ్చే సెగ్‌ఫాల్ట్‌లతో సహా!)",
+        headless_tip: "<strong>మానిటర్ లేదు, కీబోర్డ్ లేదు, టెన్షన్ అసలే లేదు!</strong> మీ ల్యాప్‌టాప్ లేదా ఫోన్‌లో <code>http://indra.local</code> ఓపెన్ చేయండి చాలు — <strong>Maya</strong> డెస్క్‌టాప్ బ్రౌజర్‌లోనే రెడీగా ఉంటుంది.",
         hero_btn_indraos: "IndraOS-Light చూడండి",
-        hero_btn_code: "ప్రధాన సిస్టమ్స్",
-        spec_edu_k: "విద్య", spec_edu_v: "B.Tech CSE (IoT) ’27",
-        spec_focus_k: "భాషలు",
-        spec_hw_k: "హార్డ్‌వేర్",
-        spec_lang_k: "మాట్లాడే భాషలు", spec_lang_v: "తెలుగు · English · హిందీ · జపనీస్",
-        spec_goal_k: "లక్ష్యం", spec_goal_v: "జపాన్ రోబోటిక్స్ / ఎంబెడెడ్",
-        spot_kicker: "ప్రధాన సిస్టమ్స్ బిల్డ్",
-        spot_title: "IndraOS-Light — మినిమల్ హెడ్‌లెస్ aarch64 Linux",
-        spot_sub: "Linux Kernel 6.18.67 LTS + Ubuntu 24.04 glibc + BusyBox init తో రూపొందించిన ARM64 OS, C++17 Web డెస్క్‌టాప్‌తో.",
+        hero_btn_code: "మన సిస్టమ్స్",
+        spec_edu_k: "చదువు", spec_edu_v: "B.Tech CSE (IoT) ’27 (అసైన్‌మెంట్స్ కంటే రోబోలే ఎక్కువ)",
+        spec_focus_k: "ప్రోగ్రామింగ్",
+        spec_hw_k: "బోర్డులు",
+        spec_lang_k: "భాషలు", spec_lang_v: "తెలుగు · English · హిందీ · జపనీస్ (నేర్చుకుంటున్నా!)",
+        spec_goal_k: "టర్గెట్", spec_goal_v: "జపాన్ రోబోటిక్స్ / ఎంబెడెడ్ జాబ్!",
+        spot_kicker: "మన ఫ్లాగ్‌షిప్ బిల్డ్",
+        spot_title: "IndraOS-Light — బరువు తక్కువ, పని ఎక్కువ (aarch64 Linux)",
+        spot_sub: "Linux Kernel 6.18.67 LTS + Ubuntu 24.04 glibc + BusyBox init తో తయారు చేసిన ARM64 OS. ఇందులో ఫ్యాన్సీ డెస్క్‌టాప్ బదులు C++17 Web డెస్క్‌టాప్ (indrad) పెట్టాం!",
         spot_cta: "IndraOS-Light పేజీ చూడండి →",
-        spot_body: "ఒకే 2.8 GB హైబ్రిడ్ ఇమేజ్ నుండి Raspberry Pi, UEFI VMs, U-Boot SBCలపై initramfs లేకుండా బూట్ అవుతుంది. <code>/boot/indra.conf</code> ద్వారా Wi-Fi/SSH సెటప్, <code>indra.local</code> mDNS మరియు సురక్షిత 40-పిన్ GPIO నియంత్రణ కలిగి ఉంటుంది.",
+        spot_body: "ఒకే 2.8 GB ఇమేజ్‌తో Raspberry Pi, UEFI VMs, U-Boot బోర్డులపై initramfs లేకుండానే బూట్ అవుతుంది. SD కార్డ్‌లోని <code>/boot/indra.conf</code> లో Wi-Fi పాస్‌వర్డ్ పెడితే చాలు — <code>indra.local</code> తో కనెక్ట్ అయ్యి 40-పిన్ GPIO కంట్రోల్ చేయొచ్చు.",
         spot_btn_dl: "ఇమేజ్ డౌన్‌లోడ్ (.img.xz)",
         spot_btn_arch: "ఆర్కిటెక్చర్ & డాక్స్ →",
         proj_kicker: "ఇంజనీరింగ్ వర్క్‌బెంచ్",
         proj_title: "సిస్టమ్స్ &amp; ప్రాజెక్టులు",
-        proj_subtitle: "ఆపరేటింగ్ సిస్టమ్స్, RTOS ఫర్మ్‌వేర్, ROS 2 సెక్యూరిటీ, కంపైలర్లు మరియు ఫిజికల్ AI పరిశోధన.",
-        filter_all: "అన్ని సిస్టమ్స్ (11)",
+        proj_subtitle: "ఆపరేటింగ్ సిస్టమ్స్, RTOS ఫర్మ్‌వేర్, హ్యాకర్లను పట్టే ROS 2 సెక్యూరిటీ, కంపైలర్లు మరియు రోబోటిక్స్!",
+        filter_all: "అన్నీ చూపించు (11)",
         filter_embedded: "ఎంబెడెడ్ / IoT",
         filter_robotics: "రోబోటిక్స్",
-        filter_systems: "సిస్టమ్స్ (OS & AI ఏజెంటిక్ టూల్స్)",
-        badge_shipped: "హార్డ్‌వేర్ టెస్టెడ్",
+        filter_systems: "సిస్టమ్స్ (OS & AI టూల్స్)",
+        badge_shipped: "రియల్ బోర్డ్‌పై టెస్టెడ్",
         badge_ids: "బేర్‌మెటల్ C++20",
         badge_proto: "ROS 2 + BLE",
         badge_zephyr: "Zephyr RTOS",
-        badge_active: "యాక్టివ్",
-        badge_rework: "పునర్నిర్మాణంలో",
+        badge_active: "రన్నింగ్",
+        badge_rework: "రీ-డిజైన్ మోడ్",
         badge_oss: "ఓపెన్ సోర్స్",
-        badge_research: "పరిశోధన",
+        badge_research: "రీసెర్చ్",
         badge_dev: "ఆర్కిటెక్చర్",
-        badge_hold: "హోల్డ్‌లో",
-        proj_indraos_desc: "Linux 6.18.67 LTS, Ubuntu 24.04 యూజర్‌ల్యాండ్, BusyBox init తో రూపొందించిన హెడ్‌లెస్ arm64 Linux; C++17 indrad GNOME గ్లాస్ వెబ్ డెస్క్‌టాప్ మరియు సురక్షిత gpiod కంట్రోల్‌తో.",
-        proj_ids_desc: "సింగిల్ హెడర్ (#include <core-ids.h>) జీరో-హీప్ బేర్‌మెటల్ ఇంట్రూజన్ డిటెక్షన్ & సేఫ్-స్టాప్ SDK: ESP32 (5,792 B, ~9.7 us @ 240 MHz), RPi3 AArch64 MMIO, CAN/TWAI మరియు ROS 2 Jazzy కోసం 17 రకాల సైబర్-ఫిజికల్ దాడులను గుర్తిస్తుంది.",
-        proj_patrol_desc: "అల్ట్రాసోనిక్, ToF LiDAR అవరోధ గుర్తింపు, C++17 V4L2 mmap వీడియో, IEEE-11073 BLE GATT హెల్త్ టెలిమెట్రీ (SpO2/BP) MQTT బ్రిడ్జ్, ROS 2 TF2 ట్రాకింగ్ మరియు ESP32 ఎడ్జ్ ఫర్మ్‌వేర్‌తో కూడిన హోమ్ పెట్రోల్ రోబోట్. 19 GTest/PyTest పరీక్షలతో ధృవీకరించబడింది.",
-        proj_dispenser_desc: "ESP32 + Zephyr RTOS ఆధారిత వృద్ధుల మెడిసిన్ డిస్పెన్సర్: మెసేజ్-డ్రైవెన్ zbus స్టేట్ మెషిన్, RFID/ఫింగర్‌ప్రింట్ ఆథెంటికేషన్ గేటింగ్, INA219 ఫెయిల్-సేఫ్ పవర్ గార్డ్, QoS 1 MQTT స్మార్ట్-ప్లగ్ నియంత్రణ. 7 ztest కేసులు మరియు native_sim CI తో ధృవీకరించబడింది.",
-        proj_vid_desc: "వెరిఫికేషన్-ఆధారిత రూటింగ్ మరియు PTY టెర్మినల్ ఎగ్జిక్యూషన్‌తో కూడిన అటానమస్ CLI కోడింగ్ అసిస్టెంట్.",
-        proj_tarka_desc: "భారతీయ తర్కశాస్త్రం స్ఫూర్తితో C/C++ మెమరీ సేఫ్టీ మరియు అన్‌డిఫైన్డ్ బిహేవియర్‌ను గుర్తించే డయాగ్నస్టిక్ కంపైలర్.",
-        proj_ocr_desc: "చిత్రాల నుండి తెలుగు మరియు జపనీస్ అక్షరాలను చదివి అనువదించే న్యూరల్ OCR పైప్‌లైన్.",
-        proj_sim2real_desc: "ఫిజిక్స్ సిమ్యులేషన్‌లో శిక్షణ పొందిన VLA పాలసీలను నిజమైన రోబోట్ చేతులకు అందించే పరిశోధన.",
-        proj_mcap_desc: "Model Context Protocol (MCP) ఉపయోగించి ROS 2 MCAP రికార్డింగ్‌ల నుండి కైనమాటిక్స్ విశ్లేషణ.",
-        proj_indra_desc: "HDD I/O పనితీరు మరియు ఎడ్జ్ SLM వర్క్‌ఫ్లోలపై దృష్టి సారించే కస్టమ్ Linux OS పరిశోధన.",
-        proj_goodix_desc: "Goodix GXFP501C ఫింగర్‌ప్రింట్ సెన్సార్ కోసం Linux SPI డ్రైవర్ విశ్లేషణ; డాక్యుమెంటేషన్ లేక హోల్డ్‌లో ఉంది.",
-        stack_kicker: "నైపుణ్యాలు",
+        badge_hold: "డాక్స్ లేక ఆగింది",
+        proj_indraos_desc: "Linux 6.18.67 LTS + Ubuntu 24.04 + BusyBox init తో చేసిన హెడ్‌లెస్ arm64 Linux. బరువైన GUI బదులు C++17 indrad గ్లాస్ Web డెస్క్‌టాప్, ttyd టెర్మినల్, సురక్షిత gpiod కంట్రోల్ అన్నీ ఇందులోనే!",
+        proj_ids_desc: "కేవలం ఒక్క హెడర్ (#include <core-ids.h>) వేస్తే చాలు, జీరో-హీప్ బేర్‌మెటల్ ఇంట్రూజన్ డిటెక్షన్ రెడీ! ESP32 (5,792 B, 9.7 us), RPi3, CAN/TWAI మరియు ROS 2 Jazzy లో 17 రకాల అటాక్స్‌ని పట్టుకుని బ్రేక్ వేస్తుంది.",
+        proj_patrol_desc: "అల్ట్రాసోనిక్ + ToF LiDAR ఫ్యూజన్ (గాజు తలుపులకు గుద్దుకోకుండా!), C++17 V4L2 వీడియో, BLE ద్వారా మనుషుల SpO2/BP చెక్ చేసి MQTT లో పంపే ఇల్లు తిరిగే డిజిటల్ నర్సు బాబు! 19 GTest/PyTest పరీక్షలతో పాస్.",
+        proj_dispenser_desc: "టైమ్‌కి మందులు వేసుకోకపోతే RFID/ఫింగర్‌ప్రింట్ చెక్ చేసి, బజర్ మోగించి గుర్తుచేసే స్ట్రిక్ట్ నర్సు బాక్స్! ESP32 + Zephyr RTOS zbus, INA219 పవర్ గార్డ్ మరియు MQTT తో 7 ztest కేసులు పాస్.",
+        proj_vid_desc: "ఒక్క మోడల్ సరిపోదని 15+ LLM లను కలిపి, టెర్మినల్‌లోనే కోడ్ రాసి టెస్ట్ చేసే మన స్వంత AI అసిస్టెంట్.",
+        proj_tarka_desc: "మన ‘తర్కశాస్త్రం’ స్పూర్తితో C/C++ లోని మెమరీ బగ్స్‌ని ముందే పట్టించే స్ట్రిక్ట్ టీచర్ లాంటి కంపైలర్!",
+        proj_ocr_desc: "తెలుగు మరియు జపనీస్ (కాంజీ/కానా) అక్షరాలను చదివి అర్థం చెప్పే న్యూరల్ OCR బ్రిడ్జ్.",
+        proj_sim2real_desc: "కంప్యూటర్ గేమ్ (సిమ్యులేషన్) లో నేర్చుకున్న పనులను నిజమైన రోబోట్ చేతితో చేయించే Sim-to-Real పరిశోధన.",
+        proj_mcap_desc: "ROS 2 MCAP ఫైల్స్‌లో ఏం జరిగిందో MCP ద్వారా AI కి చెప్పి డేటా లాగే అనలిటిక్స్ టూల్.",
+        proj_indra_desc: "పాత HDD లను కూడా రాకెట్ లాగా ఫాస్ట్ చేసే కస్టమ్ Linux OS పరిశోధన.",
+        proj_goodix_desc: "Goodix GXFP501C ఫింగర్‌ప్రింట్ సెన్సార్ కోసం Linux డ్రైవర్ రాయబోయాం — కానీ కంపెనీ వాళ్లు డాక్యుమెంటేషన్ ఇవ్వక ఆగిపోయింది!",
+        stack_kicker: "ఆయుధాలు",
         stack_title: "టెక్నికల్ ఆర్కిటెక్చర్ &amp; స్టాక్",
-        stack_subtitle: "ఎంబెడెడ్ బ్రింగ్-అప్, కర్నల్ డీబగ్గింగ్ మరియు రోబోటిక్స్ కంట్రోల్‌లో ఉపయోగించే టూల్స్.",
+        stack_subtitle: "కర్నల్ డీబగ్గింగ్ నుండి రోబోటిక్స్ కంట్రోల్ వరకు రోజువారీ వాడే టూల్స్.",
         stack_cat_1: "భాషలు &amp; OS",
         stack_cat_2: "ఎంబెడెడ్ &amp; RTOS",
         stack_cat_3: "రోబోటిక్స్ &amp; AI",
         stack_cat_4: "ప్రోటోకాల్స్ &amp; డీబగ్గింగ్",
-        contact_kicker: "సంప్రదించండి",
+        contact_kicker: "మాట్లాడుకుందామా?",
         contact_title: "కనెక్ట్ అవ్వండి",
-        contact_seeking: "ఎంబెడెడ్ సిస్టమ్స్, Linux ఇంటర్నల్స్, రోబోటిక్స్ మరియు ఫిజికల్ AI ఇంజనీరింగ్ అవకాశాల కోసం సంప్రదించండి.",
+        contact_seeking: "జపాన్ లేదా ఇండియాలో ఎంబెడెడ్ సిస్టమ్స్, Linux కర్నల్, రోబోటిక్స్ మరియు ఫిజికల్ AI రోల్స్ కోసం ఎప్పుడూ సిద్ధం — ఒక మెసేజ్ పెట్టండి!",
         contact_rights: "&copy; 2026 యమ నరేంద్ర రెడ్డి (Indra).",
-        contact_status: "సిస్టమ్ స్టేటస్: <strong style=\"color:var(--emerald);font-weight:600;\">ఆన్‌లైన్</strong>",
+        contact_status: "సిస్టమ్ స్టేటస్: <strong style=\"color:var(--emerald);font-weight:600;\">ఆన్‌లైన్ (కాఫీ తాగుతూ కోడింగ్!)</strong>",
         phrases: [
-          "IndraOS-Light — Mainline Linux 6.18.67 arm64 + indrad C++17 Web డెస్క్‌టాప్",
-          "Core-IDS — జీరో-హీప్ బేర్‌మెటల్ సేఫ్-స్టాప్ IDS (10.5M fps)",
-          "Zephyr RTOS &amp; రియల్-టైమ్ ఎంబెడెడ్ సిస్టమ్స్",
-          "Sim-to-Real రోబోట్ మేనిప్యులేషన్ &amp; ఎడ్జ్ విజన్",
-          "జపాన్ రోబోటిక్స్ &amp; ఎంబెడెడ్ సిస్టమ్స్ లక్ష్యంగా ఇంజనీరింగ్"
+          "IndraOS-Light — మానిటర్ లేకపోయినా Web లో నడిచే Linux 6.18.67!",
+          "Core-IDS — హ్యాకర్లు వస్తే 9.7 మైక్రోసెకన్లలో బ్రేక్ వేసే బాడీగార్డ్",
+          "Zephyr RTOS &amp; మందులు మర్చిపోనివ్వని స్మార్ట్ డిస్పెన్సర్",
+          "Home Patrol Robot — గాజు తలుపులకు గుద్దుకోని సెన్సార్ ఫ్యూజన్",
+          "తెలుగు + టెక్ = జపాన్ రోబోటిక్స్ లక్ష్యం!"
         ]
       }
     };
@@ -817,9 +842,12 @@
       typeTimer = setTimeout(tickTypewriter, wait);
     }
 
-    function setLanguage(lang) {
+    function setLanguage(lang, persist = true) {
       if (!translations[lang]) return;
       currentLang = lang;
+      if (persist) {
+        try { localStorage.setItem('indra_lang', lang); } catch (_) {}
+      }
       document.documentElement.lang = lang;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -835,6 +863,29 @@
       deleting = false;
       clearTimeout(typeTimer);
       tickTypewriter();
+    }
+
+    function chooseLanguage(lang) {
+      setLanguage(lang, true);
+      const modal = document.getElementById('lang-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function initLanguage() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get('lang');
+      let savedLang = null;
+      try { savedLang = localStorage.getItem('indra_lang'); } catch (_) {}
+
+      if (urlLang && translations[urlLang]) {
+        setLanguage(urlLang, true);
+      } else if (savedLang && translations[savedLang]) {
+        setLanguage(savedLang, false);
+      } else {
+        tickTypewriter();
+        const modal = document.getElementById('lang-modal');
+        if (modal) modal.classList.remove('hidden');
+      }
     }
 
     function filterProjects(category, btnEl) {
@@ -853,7 +904,7 @@
       menuBtn.addEventListener('click', () => drawer.classList.toggle('open'));
     }
 
-    tickTypewriter();
+    initLanguage();
   </script>
 </body>
 </html>
