@@ -298,17 +298,17 @@
               <span class="pill pill-emerald" data-i18n="badge_proto">ROS 2 + BLE</span>
             </div>
             <p class="card-desc" data-i18n="proj_patrol_desc">
-              Domestic patrol robot fusing ultrasonic and ToF LiDAR obstacle avoidance with C++ V4L2 video streaming, BLE GATT health telemetry (SpO2/BP) over MQTT, and ROS 2 TF2 spatial tracking.
+              Domestic patrol robot fusing ultrasonic and ToF LiDAR obstacle avoidance with C++17 V4L2 mmap video streaming, IEEE-11073 BLE GATT health telemetry (SpO2/BP) over MQTT, ROS 2 TF2 spatial tracking, and ESP32 edge firmware. Verified with 19 GTest/PyTest checks.
             </p>
             <div class="tag-row">
               <span class="tag">ROS 2 Jazzy</span>
-              <span class="tag">C++ / V4L2</span>
-              <span class="tag">BLE GATT</span>
-              <span class="tag">ToF LiDAR</span>
+              <span class="tag">C++17 / V4L2</span>
+              <span class="tag">BLE GATT / MQTT</span>
+              <span class="tag">ESP32 / TF2</span>
             </div>
             <div class="card-foot">
               <span>Domestic Care Robotics</span>
-              <span>Edge Vision</span>
+              <a href="https://github.com/YamaNarendraReddy/home-patrol-ble-robot" target="_blank" rel="noopener noreferrer" class="card-link">GitHub &nearr;</a>
             </div>
           </article>
 
@@ -611,7 +611,7 @@
         badge_hold: "On Hold",
         proj_indraos_desc: "From-scratch headless arm64 Linux distribution (Mainline 6.18.67 LTS, Ubuntu 24.04 userland, BusyBox init) with C++17 indrad GNOME-style glass desktop, ttyd, safe gpiod header control, and /boot/indra.conf provisioning.",
         proj_ids_desc: "Zero-heap baremetal Intrusion Detection & Safe-Stop SDK (#include <core-ids.h>) for ESP32 (5,792 B footprint, ~9.7 us @ 240 MHz), RPi3 AArch64 MMIO, CAN/TWAI, and ROS 2 Jazzy — detecting 17 cyber-physical attack classes with HMAC-SHA256 audit chaining.",
-        proj_patrol_desc: "Domestic patrol robot fusing ultrasonic and ToF LiDAR obstacle avoidance with C++ V4L2 video streaming, BLE GATT health telemetry (SpO2/BP) over MQTT, and ROS 2 TF2 spatial tracking.",
+        proj_patrol_desc: "Domestic patrol robot fusing ultrasonic and ToF LiDAR obstacle avoidance with C++17 V4L2 mmap video streaming, IEEE-11073 BLE GATT health telemetry (SpO2/BP) over MQTT, ROS 2 TF2 spatial tracking, and ESP32 edge firmware. Verified with 19 GTest/PyTest checks.",
         proj_dispenser_desc: "ESP32 + Zephyr RTOS elder-care medication unit with a message-driven zbus state machine, RFID/fingerprint auth gating, fail-safe INA219 anti-lockout power guard, and QoS 1 MQTT smart-plug control. Hardened with 7 ztest cases and native_sim CI.",
         proj_vid_desc: "Autonomous multi-model coding assistant with verification-driven routing, real interactive PTY shell execution, and 15+ LLM providers for terminal workflows.",
         proj_tarka_desc: "Inspired by Tarka-shastra (Indian logic), a diagnostic teaching compiler and static analyzer designed to prove memory safety and catch undefined behavior in C/C++.",
@@ -684,7 +684,7 @@
         badge_hold: "保留中",
         proj_indraos_desc: "Linux 6.18.67 LTS、Ubuntu 24.04ルートFS、BusyBox initによる組込み向けヘッドレスarm64 Linux。C++17製indradによるGNOME風Webデスクトップ、ttyd、安全なgpiodピン制御を搭載。",
         proj_ids_desc: "単一ヘッダ (#include <core-ids.h>) で組み込めるゼロヒープ ベアメタル侵入検知＆セーフストップSDK。ESP32実機(5,792 B・約9.7 us @ 240MHz)、RPi3 AArch64、CAN/TWAI、ROS 2 Jazzy対応、17種の攻撃検知とHMAC-SHA256監査台帳を実装。",
-        proj_patrol_desc: "超音波・ToF LiDAR障害物回避、C++ V4L2映像配信、MQTT経由BLE生体計測、ROS 2 TF2空間追跡を統合した見守り巡回ロボット。",
+        proj_patrol_desc: "超音波・ToF LiDAR障害物回避、C++17 V4L2 mmap映像配信、IEEE-11073 BLE GATT生体計測(SpO2/血圧)のMQTT連携、ROS 2 TF2空間追跡、ESP32エッジファームウェアを統合した見守り巡回ロボット。19件のGTest/PyTestで検証済み。",
         proj_dispenser_desc: "ESP32 + Zephyr RTOSベースの高齢者向けスマート投薬ボックス。メッセージ駆動zbusステートマシン、RFID/指紋認証ゲート、INA219フェイルセーフ電源ガード、QoS 1 MQTTスマートプラグ制御を実装。7件のztestとnative_sim CIで検証。",
         proj_vid_desc: "検証駆動型ルーティングと対話型PTYシェルを備えた自律マルチモデルCLIコーディング支援ツール。",
         proj_tarka_desc: "インド論理学（タルカ・シャーストラ）に着想を得たC/C++メモリ安全性・未定義動作検証用コンパイラ/静的解析器。",
@@ -757,7 +757,7 @@
         badge_hold: "హోల్డ్‌లో",
         proj_indraos_desc: "Linux 6.18.67 LTS, Ubuntu 24.04 యూజర్‌ల్యాండ్, BusyBox init తో రూపొందించిన హెడ్‌లెస్ arm64 Linux; C++17 indrad GNOME గ్లాస్ వెబ్ డెస్క్‌టాప్ మరియు సురక్షిత gpiod కంట్రోల్‌తో.",
         proj_ids_desc: "సింగిల్ హెడర్ (#include <core-ids.h>) జీరో-హీప్ బేర్‌మెటల్ ఇంట్రూజన్ డిటెక్షన్ & సేఫ్-స్టాప్ SDK: ESP32 (5,792 B, ~9.7 us @ 240 MHz), RPi3 AArch64 MMIO, CAN/TWAI మరియు ROS 2 Jazzy కోసం 17 రకాల సైబర్-ఫిజికల్ దాడులను గుర్తిస్తుంది.",
-        proj_patrol_desc: "అల్ట్రాసోనిక్, ToF LiDAR అవరోధ గుర్తింపు, C++ V4L2 వీడియో, BLE హెల్త్ టెలిమెట్రీ మరియు ROS 2 TF2 ట్రాకింగ్‌తో కూడిన హోమ్ పెట్రోల్ రోబోట్.",
+        proj_patrol_desc: "అల్ట్రాసోనిక్, ToF LiDAR అవరోధ గుర్తింపు, C++17 V4L2 mmap వీడియో, IEEE-11073 BLE GATT హెల్త్ టెలిమెట్రీ (SpO2/BP) MQTT బ్రిడ్జ్, ROS 2 TF2 ట్రాకింగ్ మరియు ESP32 ఎడ్జ్ ఫర్మ్‌వేర్‌తో కూడిన హోమ్ పెట్రోల్ రోబోట్. 19 GTest/PyTest పరీక్షలతో ధృవీకరించబడింది.",
         proj_dispenser_desc: "ESP32 + Zephyr RTOS ఆధారిత వృద్ధుల మెడిసిన్ డిస్పెన్సర్: మెసేజ్-డ్రైవెన్ zbus స్టేట్ మెషిన్, RFID/ఫింగర్‌ప్రింట్ ఆథెంటికేషన్ గేటింగ్, INA219 ఫెయిల్-సేఫ్ పవర్ గార్డ్, QoS 1 MQTT స్మార్ట్-ప్లగ్ నియంత్రణ. 7 ztest కేసులు మరియు native_sim CI తో ధృవీకరించబడింది.",
         proj_vid_desc: "వెరిఫికేషన్-ఆధారిత రూటింగ్ మరియు PTY టెర్మినల్ ఎగ్జిక్యూషన్‌తో కూడిన అటానమస్ CLI కోడింగ్ అసిస్టెంట్.",
         proj_tarka_desc: "భారతీయ తర్కశాస్త్రం స్ఫూర్తితో C/C++ మెమరీ సేఫ్టీ మరియు అన్‌డిఫైన్డ్ బిహేవియర్‌ను గుర్తించే డయాగ్నస్టిక్ కంపైలర్.",
