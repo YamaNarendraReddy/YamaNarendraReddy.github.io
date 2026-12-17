@@ -267,7 +267,7 @@
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Project categories">
-          <button type="button" class="filter-btn active" onclick="filterProjects('all', this)" data-i18n="filter_all">All Systems (11)</button>
+          <button type="button" class="filter-btn active" onclick="filterProjects('all', this)" data-i18n="filter_all">All Systems (13)</button>
           <button type="button" class="filter-btn" onclick="filterProjects('embedded', this)" data-i18n="filter_embedded">Embedded / IoT</button>
           <button type="button" class="filter-btn" onclick="filterProjects('robotics', this)" data-i18n="filter_robotics">Robotics</button>
           <button type="button" class="filter-btn" onclick="filterProjects('systems', this)" data-i18n="filter_systems">Systems (OS &amp; AI Agentic Tools)</button>
@@ -355,6 +355,48 @@
             <div class="card-foot">
               <span>Embedded Actuation</span>
               <a href="https://github.com/YamaNarendraReddy/smart-med-dispenser" target="_blank" rel="noopener noreferrer" class="card-link">GitHub &nearr;</a>
+            </div>
+          </article>
+
+          <!-- 5. Autonomous Field Telemetry Gateway -->
+          <article class="card card-featured project-card" data-category="embedded">
+            <div class="card-top">
+              <h3 class="card-title">Autonomous Field Telemetry Gateway</h3>
+              <span class="pill pill-emerald">ESP32 · MQTT QoS 1</span>
+            </div>
+            <p class="card-desc" data-i18n="proj_telemetry_desc">
+              Zero-loss dual-core ESP32 FreeRTOS store-and-forward gateway for intermittent field networks: deterministic TelemetryRecord (zero heap churn), 512-slot LittleFS CRC-32 circular ring-log, and two-phase drain (peek &rarr; PUBACK &rarr; ack) over MQTT QoS 1 + TLS. Verified with 5 host C++17 unit tests.
+            </p>
+            <div class="tag-row">
+              <span class="tag">ESP32 / FreeRTOS</span>
+              <span class="tag">LittleFS CRC-32</span>
+              <span class="tag">MQTT QoS 1 + TLS</span>
+              <span class="tag">C++17</span>
+            </div>
+            <div class="card-foot">
+              <span>Edge IoT &amp; Agritech</span>
+              <a href="https://github.com/YamaNarendraReddy/field-telemetry-gateway" target="_blank" rel="noopener noreferrer" class="card-link">GitHub &nearr;</a>
+            </div>
+          </article>
+
+          <!-- 6. ROS 2 Jazzy Multi-Robot Fleet Monitor -->
+          <article class="card card-featured project-card" data-category="robotics">
+            <div class="card-top">
+              <h3 class="card-title">ROS 2 Jazzy Multi-Robot Fleet Monitor</h3>
+              <span class="pill pill-crimson">ROS 2 Lifecycle</span>
+            </div>
+            <p class="card-desc" data-i18n="proj_fleet_desc">
+              Supervisory ROS 2 Jazzy FleetWatchdogNode monitoring 3 namespaced robots via a 0.1 s periodic timer for heartbeat timeouts (&gt; 1.5 s), odom stalls (&gt; 2.0 s), and low battery (&lt; 20%), enforcing cmd_vel = 0 and TRANSITION_DEACTIVATE. Verified with colcon build, pytest, and live fault injection.
+            </p>
+            <div class="tag-row">
+              <span class="tag">ROS 2 Jazzy</span>
+              <span class="tag">Lifecycle Nodes</span>
+              <span class="tag">Watchdog 0.1 s</span>
+              <span class="tag">Docker</span>
+            </div>
+            <div class="card-foot">
+              <span>Fleet Safety &amp; Robotics</span>
+              <a href="https://github.com/YamaNarendraReddy/ros2-multi-robot-fleet-monitor" target="_blank" rel="noopener noreferrer" class="card-link">GitHub &nearr;</a>
             </div>
           </article>
 
@@ -620,7 +662,7 @@
         proj_kicker: "Engineering Workbench",
         proj_title: "Selected Systems & Projects",
         proj_subtitle: "Operating systems, RTOS firmware, ROS 2 security tooling, compilers, and physical AI research.",
-        filter_all: "All Systems (11)",
+        filter_all: "All Systems (13)",
         filter_embedded: "Embedded / IoT",
         filter_robotics: "Robotics",
         filter_systems: "Systems (OS & AI Agentic Tools)",
@@ -638,6 +680,8 @@
         proj_ids_desc: "Zero-heap baremetal Intrusion Detection & Safe-Stop SDK (#include <core-ids.h>) for ESP32 (5,792 B footprint, ~9.7 us @ 240 MHz), RPi3 AArch64 MMIO, CAN/TWAI, and ROS 2 Jazzy — detecting 17 cyber-physical attack classes with HMAC-SHA256 audit chaining.",
         proj_patrol_desc: "Domestic patrol robot fusing ultrasonic and ToF LiDAR obstacle avoidance with C++17 V4L2 mmap video streaming, IEEE-11073 BLE GATT health telemetry (SpO2/BP) over MQTT, ROS 2 TF2 spatial tracking, and ESP32 edge firmware. Verified with 19 GTest/PyTest checks.",
         proj_dispenser_desc: "ESP32 + Zephyr RTOS elder-care medication unit with a message-driven zbus state machine, RFID/fingerprint auth gating, fail-safe INA219 anti-lockout power guard, and QoS 1 MQTT smart-plug control. Hardened with 7 ztest cases and native_sim CI.",
+        proj_telemetry_desc: "Zero-loss dual-core ESP32 FreeRTOS store-and-forward gateway for intermittent field networks: deterministic TelemetryRecord (zero heap churn), 512-slot LittleFS CRC-32 circular ring-log, and two-phase drain (peek -> PUBACK -> ack) over MQTT QoS 1 + TLS. Verified with 5 host C++17 unit tests.",
+        proj_fleet_desc: "Supervisory ROS 2 Jazzy FleetWatchdogNode monitoring 3 namespaced robots via a 0.1 s periodic timer for heartbeat timeouts (> 1.5 s), odom stalls (> 2.0 s), and low battery (< 20%), enforcing cmd_vel = 0 and TRANSITION_DEACTIVATE. Verified with colcon build, pytest, and live fault injection.",
         proj_vid_desc: "Autonomous multi-model coding assistant with verification-driven routing, real interactive PTY shell execution, and 15+ LLM providers for terminal workflows.",
         proj_tarka_desc: "Inspired by Tarka-shastra (Indian logic), a diagnostic teaching compiler and static analyzer designed to prove memory safety and catch undefined behavior in C/C++.",
         proj_ocr_desc: "Multilingual OCR and neural translation pipeline extracting and translating complex Telugu and Japanese scripts directly from document and camera images.",
@@ -693,7 +737,7 @@
         proj_kicker: "エンジニアリング実績",
         proj_title: "システム &amp; 開発プロジェクト",
         proj_subtitle: "独自組込みLinux、RTOSファームウェア、ROS 2サイバー物理セキュリティ、静的解析コンパイラ、フィジカルAI研究。",
-        filter_all: "すべて (11)",
+        filter_all: "すべて (13)",
         filter_embedded: "組込み・IoT",
         filter_robotics: "ロボティクス",
         filter_systems: "システム (OS・解析ツール)",
@@ -711,6 +755,8 @@
         proj_ids_desc: "単一ヘッダ (#include <core-ids.h>) で組み込めるゼロヒープ・ベアメタル侵入検知＆セーフストップSDK。ESP32実機(5,792 B・約9.7 us @ 240MHz)、RPi3 AArch64 MMIO、CAN/TWAI、ROS 2 Jazzyに対応し、17種のサイバー物理攻撃検知とHMAC-SHA256監査台帳を備えています。",
         proj_patrol_desc: "超音波・ToF LiDARのセンサ融合によるフェイルセーフ障害物回避、C++17 V4L2 mmap映像配信、IEEE-11073準拠BLE GATT生体計測(SpO2/血圧)のMQTT連携、ROS 2 TF2空間追跡、ESP32エッジファームウェアを統合した家庭用見守り巡回ロボット。19件のGTest/PyTestで検証済み。",
         proj_dispenser_desc: "ESP32 + Zephyr RTOSベースの高齢者向けスマート投薬支援ユニット。メッセージ駆動zbusステートマシン、RFID/指紋認証ゲート、INA219フェイルセーフ電源監視、QoS 1 MQTTスマートプラグ制御を実装。7件のztestおよびnative_sim CIで動作検証済み。",
+        proj_telemetry_desc: "不安定な通信環境向けESP32 FreeRTOS欠損ゼロ・ストア＆フォワードゲートウェイ。固定長レコード、512スロットLittleFS CRC-32循環リングログ、MQTT QoS 1 + TLSの2相ドレイン（peek → PUBACK → ack）を実装し、C++17ホスト単体テスト5件で検証済み。",
+        proj_fleet_desc: "0.1秒周期タイマーで3台のロボットを監視するROS 2 Jazzyフリート監視ノード。ハートビート途絶(>1.5秒)・オドメトリ停止(>2.0秒)・低バッテリー(<20%)検知時にcmd_vel=0およびLifecycle DEACTIVATEを自動実行。colcon build・pytest・実障害注入テストで検証済み。",
         proj_vid_desc: "検証駆動型ルーティングと対話型PTYシェル実行を備えた自律マルチモデルCLI開発支援ツール。",
         proj_tarka_desc: "インド論理学（タルカ・シャーストラ）に着想を得た、C/C++のメモリ安全性および未定義動作を検証する診断コンパイラ・静的解析器。",
         proj_ocr_desc: "テルグ語および日本語（漢字・仮名）の文字認識と相互翻訳を行うマルチリンガルOCRパイプライン。",
@@ -766,7 +812,7 @@
         proj_kicker: "ఇంజనీరింగ్ వర్క్‌బెంచ్",
         proj_title: "సిస్టమ్స్ &amp; ప్రాజెక్టులు",
         proj_subtitle: "ఆపరేటింగ్ సిస్టమ్స్, RTOS ఫర్మ్‌వేర్, హ్యాకర్లను పట్టే ROS 2 సెక్యూరిటీ, కంపైలర్లు మరియు రోబోటిక్స్!",
-        filter_all: "అన్నీ చూపించు (11)",
+        filter_all: "అన్నీ చూపించు (13)",
         filter_embedded: "ఎంబెడెడ్ / IoT",
         filter_robotics: "రోబోటిక్స్",
         filter_systems: "సిస్టమ్స్ (OS & AI టూల్స్)",
@@ -784,6 +830,8 @@
         proj_ids_desc: "కేవలం ఒక్క హెడర్ (#include <core-ids.h>) వేస్తే చాలు, జీరో-హీప్ బేర్‌మెటల్ ఇంట్రూజన్ డిటెక్షన్ రెడీ! ESP32 (5,792 B, 9.7 us), RPi3, CAN/TWAI మరియు ROS 2 Jazzy లో 17 రకాల అటాక్స్‌ని పట్టుకుని బ్రేక్ వేస్తుంది.",
         proj_patrol_desc: "అల్ట్రాసోనిక్ + ToF LiDAR ఫ్యూజన్ (గాజు తలుపులకు గుద్దుకోకుండా!), C++17 V4L2 వీడియో, BLE ద్వారా మనుషుల SpO2/BP చెక్ చేసి MQTT లో పంపే ఇల్లు తిరిగే డిజిటల్ నర్సు బాబు! 19 GTest/PyTest పరీక్షలతో పాస్.",
         proj_dispenser_desc: "టైమ్‌కి మందులు వేసుకోకపోతే RFID/ఫింగర్‌ప్రింట్ చెక్ చేసి, బజర్ మోగించి గుర్తుచేసే స్ట్రిక్ట్ నర్సు బాక్స్! ESP32 + Zephyr RTOS zbus, INA219 పవర్ గార్డ్ మరియు MQTT తో 7 ztest కేసులు పాస్.",
+        proj_telemetry_desc: "నెట్‌వర్క్ కట్ అయినా ఒక్క డేటా ప్యాకెట్ కూడా పోకుండా LittleFS CRC-32 రింగ్-లాగ్‌లో సేవ్ చేసి, కనెక్షన్ రాగానే MQTT QoS 1 + TLS ద్వారా పంపే ESP32 FreeRTOS గేట్‌వే. 5 C++17 యూనిట్ టెస్ట్‌లతో ధృవీకరించబడింది.",
+        proj_fleet_desc: "3 రోబోట్ల హార్ట్‌బీట్, ఓడోమెట్రీ మరియు బ్యాటరీని 0.1s టైమర్‌తో పర్యవేక్షించి, లోపం వస్తే వెంటనే cmd_vel = 0 మరియు ROS 2 Lifecycle DEACTIVATE చేసే ఫ్లీట్ వాచ్‌డాగ్. colcon build, pytest మరియు లైవ్ ఫాల్ట్-ఇంజెక్షన్‌తో పాస్.",
         proj_vid_desc: "ఒక్క మోడల్ సరిపోదని 15+ LLM లను కలిపి, టెర్మినల్‌లోనే కోడ్ రాసి టెస్ట్ చేసే మన స్వంత AI అసిస్టెంట్.",
         proj_tarka_desc: "మన ‘తర్కశాస్త్రం’ స్పూర్తితో C/C++ లోని మెమరీ బగ్స్‌ని ముందే పట్టించే స్ట్రిక్ట్ టీచర్ లాంటి కంపైలర్!",
         proj_ocr_desc: "తెలుగు మరియు జపనీస్ (కాంజీ/కానా) అక్షరాలను చదివి అర్థం చెప్పే న్యూరల్ OCR బ్రిడ్జ్.",
